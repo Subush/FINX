@@ -53,12 +53,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
           _Header('Appearance'),
           Card(
             child: ListTile(
-              leading: Icon(app.themeMode == ThemeMode.dark ? Icons.dark_mode_outlined : Icons.light_mode_outlined),
+              leading: Icon(
+                app.themeMode == ThemeMode.dark
+                    ? Icons.dark_mode_outlined
+                    : Icons.light_mode_outlined,
+              ),
               title: const Text('Theme'),
-              subtitle: Text(app.themeMode == ThemeMode.dark ? 'Dark (default)' : 'Light'),
+              subtitle: Text(
+                app.themeMode == ThemeMode.dark ? 'Dark (default)' : 'Light',
+              ),
               trailing: Switch(
                 value: app.themeMode == ThemeMode.dark,
-                onChanged: (isDark) => app.setThemeMode(isDark ? ThemeMode.dark : ThemeMode.light),
+                onChanged: (isDark) =>
+                    app.setThemeMode(isDark ? ThemeMode.dark : ThemeMode.light),
               ),
             ),
           ),
@@ -71,7 +78,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ListTile(
                   leading: const Icon(Icons.repeat_rounded),
                   title: const Text('Revision Intervals'),
-                  subtitle: Text(app.revisionIntervals.map((d) => '${d}d').join(' · ')),
+                  subtitle: Text(
+                    app.revisionIntervals.map((d) => '${d}d').join(' · '),
+                  ),
                   onTap: () => _editIntervals(context, app),
                 ),
                 const Divider(height: 1),
@@ -86,24 +95,38 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   value: app.dailyDigestEnabled,
                   onChanged: (v) => app.setDailyDigest(
                     enabled: v,
-                    dueCount: syllabus.dueRevisions.length + context.read<PyqController>().dueRevisions.length,
+                    dueCount:
+                        syllabus.dueRevisions.length +
+                        context.read<PyqController>().dueRevisions.length,
                   ),
                 ),
                 const Divider(height: 1),
                 ListTile(
                   leading: const Icon(Icons.label_outline_rounded),
                   title: const Text('Tag Manager'),
-                  subtitle: Text('${syllabus.tags.length} tag(s) across topics, notes, files, PYQs'),
+                  subtitle: Text(
+                    '${syllabus.tags.length} tag(s) across topics, notes, files, PYQs',
+                  ),
                   trailing: const Icon(Icons.chevron_right_rounded, size: 18),
-                  onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const TagManagerScreen())),
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const TagManagerScreen()),
+                  ),
                 ),
                 const Divider(height: 1),
                 ListTile(
                   leading: const Icon(Icons.import_export_rounded),
                   title: const Text('Import, Converter & Data Manager'),
-                  subtitle: const Text('Strict JSON v1, Markdown outline converter, bulk delete'),
+                  subtitle: const Text(
+                    'Strict JSON v1, Markdown outline converter, bulk delete',
+                  ),
                   trailing: const Icon(Icons.chevron_right_rounded, size: 18),
-                  onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const DataManagerScreen())),
+                  onTap: () => Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => const DataManagerScreen(),
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -115,8 +138,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
             child: Column(
               children: [
                 ListTile(
-                  leading: Icon(drive.isSignedIn ? Icons.cloud_done_outlined : Icons.cloud_outlined),
-                  title: Text(drive.isSignedIn ? (drive.currentAccount?.email ?? 'Connected') : 'Connect Google Drive'),
+                  leading: Icon(
+                    drive.isSignedIn
+                        ? Icons.cloud_done_outlined
+                        : Icons.cloud_outlined,
+                  ),
+                  title: Text(
+                    drive.isSignedIn
+                        ? (drive.currentAccount?.email ?? 'Connected')
+                        : 'Connect Google Drive',
+                  ),
                   subtitle: Text(
                     drive.isSignedIn
                         ? 'My Drive/${AppConstants.driveVaultFolderName}'
@@ -134,14 +165,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   subtitle: Text(
                     'Pending: ${vault.pendingSyncCount} · Conflicts: ${vault.conflictCount} · Last: ${Formatters.relative(vault.lastSyncedAt)}',
                   ),
-                  onTap: _busy || vault.syncing ? null : () => vault.runSyncNow(),
+                  onTap: _busy || vault.syncing
+                      ? null
+                      : () => vault.runSyncNow(),
                 ),
                 if (vault.syncMessage != null)
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
                     child: Align(
                       alignment: Alignment.centerLeft,
-                      child: Text(vault.syncMessage!, style: Theme.of(context).textTheme.bodySmall),
+                      child: Text(
+                        vault.syncMessage!,
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
                     ),
                   ),
               ],
@@ -156,7 +192,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ListTile(
                   leading: const Icon(Icons.archive_outlined),
                   title: const Text('Create Full ZIP Backup'),
-                  subtitle: const Text('Exports database snapshot + local vault attachments'),
+                  subtitle: const Text(
+                    'Exports database snapshot + local vault attachments',
+                  ),
                   onTap: _busy ? null : () => _createBackup(context),
                 ),
                 const Divider(height: 1),
@@ -189,7 +227,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ListTile(
                   leading: const Icon(Icons.delete_outline_rounded),
                   title: const Text('Recycle Bin'),
-                  subtitle: Text('${syllabus.deletedNodes.length} syllabus item(s) trashed'),
+                  subtitle: Text(
+                    '${syllabus.deletedNodes.length} syllabus item(s) trashed',
+                  ),
                   trailing: const Icon(Icons.chevron_right_rounded, size: 18),
                   onTap: () => Navigator.push(
                     context,
@@ -200,8 +240,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ListTile(
                   leading: const Icon(Icons.history_rounded),
                   title: const Text('Recover Original Source Syllabus'),
-                  subtitle: const Text('Restores missing/deleted imported items without deleting your notes'),
-                  onTap: _busy ? null : () => _recoverOriginals(context, syllabus),
+                  subtitle: const Text(
+                    'Restores missing/deleted imported items without deleting your notes',
+                  ),
+                  onTap: _busy
+                      ? null
+                      : () => _recoverOriginals(context, syllabus),
                 ),
               ],
             ),
@@ -224,7 +268,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
           Center(
             child: Text(
               'FINX v${AppConstants.appVersion} · ${AppConstants.attribution}',
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w400),
+              style: Theme.of(context).textTheme.labelSmall
+                  ?.copyWith(fontWeight: FontWeight.w400),
             ),
           ),
         ],
@@ -245,7 +290,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
     } catch (e) {
       if (mounted) {
         messenger.showSnackBar(
-          SnackBar(content: Text('Google Drive sign-in unavailable offline or OAuth not configured: $e')),
+          SnackBar(
+            content: Text(
+              'Google Drive sign-in unavailable offline or OAuth not configured: $e',
+            ),
+          ),
         );
       }
     }
@@ -253,27 +302,37 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Future<void> _editIntervals(BuildContext context, AppController app) async {
     final ctrl = TextEditingController(text: app.revisionIntervals.join(', '));
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Revision Intervals (days)'),
-        content: TextField(
-          controller: ctrl,
-          decoration: const InputDecoration(hintText: 'e.g. 1, 3, 7, 14, 30'),
+    try {
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: const Text('Revision Intervals (days)'),
+          content: TextField(
+            controller: ctrl,
+            decoration: const InputDecoration(hintText: 'e.g. 1, 3, 7, 14, 30'),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: const Text('Save'),
+            ),
+          ],
         ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Save')),
-        ],
-      ),
-    );
-    if (ok == true) {
-      final list = ctrl.text
-          .split(',')
-          .map((e) => int.tryParse(e.trim()))
-          .whereType<int>()
-          .toList();
-      await app.setRevisionIntervals(list);
+      );
+      if (ok == true) {
+        final list = ctrl.text
+            .split(',')
+            .map((e) => int.tryParse(e.trim()))
+            .whereType<int>()
+            .toList();
+        await app.setRevisionIntervals(list);
+      }
+    } finally {
+      ctrl.dispose();
     }
   }
 
@@ -286,7 +345,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ShareParams(files: [XFile(res.filePath)], text: 'FINX Full Backup'),
       );
       messenger.showSnackBar(
-        SnackBar(content: Text('Backup created (${res.recordCount} rows, ${Formatters.fileSize(res.sizeBytes)})')),
+        SnackBar(
+          content: Text(
+            'Backup created (${res.recordCount} rows, ${Formatters.fileSize(res.sizeBytes)})',
+          ),
+        ),
       );
     } catch (e) {
       messenger.showSnackBar(SnackBar(content: Text('Backup failed: $e')));
@@ -298,10 +361,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Future<void> _restoreBackup(BuildContext context) async {
     final messenger = ScaffoldMessenger.of(context);
     try {
-      final picked = await FilePicker.pickFiles(type: FileType.custom, allowedExtensions: ['zip']);
+      final picked = await FilePicker.pickFiles(
+        type: FileType.custom,
+        allowedExtensions: ['zip'],
+      );
       if (picked.isEmpty || picked.first.path == null || !mounted) return;
       setState(() => _busy = true);
-      final count = await ExportService.restoreFromZipBackup(picked.first.path!);
+      final count = await ExportService.restoreFromZipBackup(
+        picked.first.path!,
+      );
       if (!context.mounted) return;
       await _reloadAll(context);
       messenger.showSnackBar(
@@ -319,7 +387,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
     setState(() => _busy = true);
     try {
       final file = await ExportService.exportMarkdownReport();
-      await SharePlus.instance.share(ShareParams(files: [XFile(file.path)], text: 'FINX Markdown Export'));
+      await SharePlus.instance.share(
+        ShareParams(files: [XFile(file.path)], text: 'FINX Markdown Export'),
+      );
     } catch (e) {
       messenger.showSnackBar(SnackBar(content: Text('Export failed: $e')));
     } finally {
@@ -332,7 +402,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
     setState(() => _busy = true);
     try {
       final file = await ExportService.exportPdfReport();
-      await SharePlus.instance.share(ShareParams(files: [XFile(file.path)], text: 'FINX PDF Progress Report'));
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [XFile(file.path)],
+          text: 'FINX PDF Progress Report',
+        ),
+      );
     } catch (e) {
       messenger.showSnackBar(SnackBar(content: Text('PDF export failed: $e')));
     } finally {
@@ -340,7 +415,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
     }
   }
 
-  Future<void> _recoverOriginals(BuildContext context, SyllabusController syllabus) async {
+  Future<void> _recoverOriginals(
+    BuildContext context,
+    SyllabusController syllabus,
+  ) async {
     final messenger = ScaffoldMessenger.of(context);
     setState(() => _busy = true);
     final restored = await syllabus.restoreAllMissingOriginals();
@@ -348,9 +426,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
       setState(() => _busy = false);
       messenger.showSnackBar(
         SnackBar(
-          content: Text(restored == 0
-              ? 'All original imported syllabus items are already present.'
-              : 'Restored $restored original syllabus item(s).'),
+          content: Text(
+            restored == 0
+                ? 'All original imported syllabus items are already present.'
+                : 'Restored $restored original syllabus item(s).',
+          ),
         ),
       );
     }

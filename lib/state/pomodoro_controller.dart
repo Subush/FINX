@@ -41,6 +41,7 @@ class PomodoroController extends ChangeNotifier {
   int _accumulatedPausedSeconds = 0;
 
   Timer? _ticker;
+  bool _completing = false;
 
   int get focusMinutes => _focusMinutes;
   int get shortBreakMinutes => _shortBreakMinutes;
@@ -117,15 +118,22 @@ class PomodoroController extends ChangeNotifier {
 
   Future<void> loadPersistedState() async {
     final prefs = await SharedPreferences.getInstance();
-    _focusMinutes = prefs.getInt('pomo_focus_min') ?? AppConstants.defaultFocusMinutes;
-    _shortBreakMinutes = prefs.getInt('pomo_short_min') ?? AppConstants.defaultShortBreakMinutes;
-    _longBreakMinutes = prefs.getInt('pomo_long_min') ?? AppConstants.defaultLongBreakMinutes;
-    _roundsBeforeLong = prefs.getInt('pomo_rounds_long') ?? AppConstants.defaultRoundsBeforeLongBreak;
+    _focusMinutes =
+        prefs.getInt('pomo_focus_min') ?? AppConstants.defaultFocusMinutes;
+    _shortBreakMinutes =
+        prefs.getInt('pomo_short_min') ?? AppConstants.defaultShortBreakMinutes;
+    _longBreakMinutes =
+        prefs.getInt('pomo_long_min') ?? AppConstants.defaultLongBreakMinutes;
+    _roundsBeforeLong =
+        prefs.getInt('pomo_rounds_long') ??
+        AppConstants.defaultRoundsBeforeLongBreak;
 
     final phaseIdx = prefs.getInt('pomo_phase') ?? 0;
-    _phase = PomodoroPhase.values[phaseIdx.clamp(0, PomodoroPhase.values.length - 1)];
+    _phase = PomodoroPhase
+        .values[phaseIdx.clamp(0, PomodoroPhase.values.length - 1)];
     final stateIdx = prefs.getInt('pomo_state') ?? 0;
-    _state = PomodoroState.values[stateIdx.clamp(0, PomodoroState.values.length - 1)];
+    _state = PomodoroState
+        .values[stateIdx.clamp(0, PomodoroState.values.length - 1)];
     _completedFocusRounds = prefs.getInt('pomo_completed_rounds') ?? 0;
     _linkedNodeId = prefs.getString('pomo_node_id');
     _linkedNodeTitle = prefs.getString('pomo_node_title');
@@ -134,9 +142,13 @@ class PomodoroController extends ChangeNotifier {
     _accumulatedPausedSeconds = prefs.getInt('pomo_acc_paused') ?? 0;
 
     final startedIso = prefs.getString('pomo_started_at');
-    _sessionStartedAt = startedIso != null ? DateTime.tryParse(startedIso) : null;
+    _sessionStartedAt = startedIso != null
+        ? DateTime.tryParse(startedIso)
+        : null;
     final resumedIso = prefs.getString('pomo_resumed_at');
-    _segmentResumedAt = resumedIso != null ? DateTime.tryParse(resumedIso) : null;
+    _segmentResumedAt = resumedIso != null
+        ? DateTime.tryParse(resumedIso)
+        : null;
     final pausedIso = prefs.getString('pomo_paused_at');
     _pausedAt = pausedIso != null ? DateTime.tryParse(pausedIso) : null;
 
@@ -181,7 +193,11 @@ class PomodoroController extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> start({String? nodeId, String? nodeTitle, String? courseId}) async {
+  Future<void> start({
+    String? nodeId,
+    String? nodeTitle,
+    String? courseId,
+  }) async {
     if (nodeId != null) {
       _linkedNodeId = nodeId;
       _linkedNodeTitle = nodeTitle;
@@ -239,7 +255,9 @@ class PomodoroController extends ChangeNotifier {
         nodeId: _linkedNodeId,
         courseId: _linkedCourseId,
         sessionType: _sessionTypeKey,
-        startedAt: (_sessionStartedAt ?? DateTime.now()).toUtc().toIso8601String(),
+        startedAt: (_sessionStartedAt ?? DateTime.now())
+            .toUtc()
+            .toIso8601String(),
         endedAt: Formatters.nowIso(),
         activeSeconds: active,
         pausedSeconds: paused,
@@ -268,7 +286,9 @@ class PomodoroController extends ChangeNotifier {
         nodeId: _linkedNodeId,
         courseId: _linkedCourseId,
         sessionType: _sessionTypeKey,
-        startedAt: (_sessionStartedAt ?? DateTime.now()).toUtc().toIso8601String(),
+        startedAt: (_sessionStartedAt ?? DateTime.now())
+            .toUtc()
+            .toIso8601String(),
         endedAt: Formatters.nowIso(),
         activeSeconds: active,
         pausedSeconds: paused,
@@ -304,33 +324,42 @@ class PomodoroController extends ChangeNotifier {
   }
 
   Future<void> _completeCurrentPhase({bool autoStartNext = false}) async {
-    final recordedActive = plannedSeconds;
-    final recordedPaused = pausedSeconds;
-    final completedLabel = phaseLabel;
-    await _studyRepo.logSession(
-      nodeId: _linkedNodeId,
-      courseId: _linkedCourseId,
-      sessionType: _sessionTypeKey,
-      startedAt: (_sessionStartedAt ?? DateTime.now()).toUtc().toIso8601String(),
-      endedAt: Formatters.nowIso(),
-      activeSeconds: recordedActive,
-      pausedSeconds: recordedPaused,
-      plannedSeconds: plannedSeconds,
-      completed: true,
-    );
-    onSessionLogged?.call();
-    _advancePhase();
-    await _persist();
-    await NotificationService.instance.showPomodoroFinished(
-      title: '$completedLabel completed',
-      body: _linkedNodeTitle != null
-          ? 'Session logged for $_linkedNodeTitle. Ready for $phaseLabel.'
-          : 'Ready for $phaseLabel.',
-    );
-    if (autoStartNext) {
-      await start();
-    } else {
-      notifyListeners();
+    if (_completing) return;
+    _completing = true;
+    _ticker?.cancel();
+    try {
+      final recordedActive = plannedSeconds;
+      final recordedPaused = pausedSeconds;
+      final completedLabel = phaseLabel;
+      await _studyRepo.logSession(
+        nodeId: _linkedNodeId,
+        courseId: _linkedCourseId,
+        sessionType: _sessionTypeKey,
+        startedAt: (_sessionStartedAt ?? DateTime.now())
+            .toUtc()
+            .toIso8601String(),
+        endedAt: Formatters.nowIso(),
+        activeSeconds: recordedActive,
+        pausedSeconds: recordedPaused,
+        plannedSeconds: plannedSeconds,
+        completed: true,
+      );
+      onSessionLogged?.call();
+      _advancePhase();
+      await _persist();
+      await NotificationService.instance.showPomodoroFinished(
+        title: '$completedLabel completed',
+        body: _linkedNodeTitle != null
+            ? 'Session logged for $_linkedNodeTitle. Ready for $phaseLabel.'
+            : 'Ready for $phaseLabel.',
+      );
+      if (autoStartNext) {
+        await start();
+      } else {
+        notifyListeners();
+      }
+    } finally {
+      _completing = false;
     }
   }
 
@@ -383,12 +412,18 @@ class PomodoroController extends ChangeNotifier {
     await prefs.setInt('pomo_acc_active', _accumulatedActiveSeconds);
     await prefs.setInt('pomo_acc_paused', _accumulatedPausedSeconds);
     if (_sessionStartedAt != null) {
-      await prefs.setString('pomo_started_at', _sessionStartedAt!.toIso8601String());
+      await prefs.setString(
+        'pomo_started_at',
+        _sessionStartedAt!.toIso8601String(),
+      );
     } else {
       await prefs.remove('pomo_started_at');
     }
     if (_segmentResumedAt != null) {
-      await prefs.setString('pomo_resumed_at', _segmentResumedAt!.toIso8601String());
+      await prefs.setString(
+        'pomo_resumed_at',
+        _segmentResumedAt!.toIso8601String(),
+      );
     } else {
       await prefs.remove('pomo_resumed_at');
     }

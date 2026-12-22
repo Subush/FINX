@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:crypto/crypto.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -42,8 +43,13 @@ class LocalStorageService {
   }
 
   static String sanitizeSegment(String raw) {
-    final cleaned = raw.trim().replaceAll(RegExp(r'[^a-zA-Z0-9_\- ]+'), '_').replaceAll(RegExp(r'\s+'), '_');
-    return cleaned.isEmpty ? 'General' : cleaned.substring(0, cleaned.length > 48 ? 48 : cleaned.length);
+    final cleaned = raw
+        .trim()
+        .replaceAll(RegExp(r'[^a-zA-Z0-9_\- ]+'), '_')
+        .replaceAll(RegExp(r'\s+'), '_');
+    return cleaned.isEmpty
+        ? 'General'
+        : cleaned.substring(0, cleaned.length > 48 ? 48 : cleaned.length);
   }
 
   static String guessMimeType(String fileName) {
@@ -76,20 +82,32 @@ class LocalStorageService {
     }
   }
 
+  /// Computes SHA-256 hex digest of a file without copying it into the vault.
+  Future<String> computeSha256(String sourcePath) async {
+    final digest = await sha256.bind(File(sourcePath).openRead()).first;
+    return digest.toString();
+  }
+
   Future<StoredFileResult> importFile({
     required String sourcePath,
     required String folderRelPath, // e.g. "First-Year_MBBS/IBMS/Anatomy"
     String? preferredFileName,
+    String? knownSha256,
   }) async {
     final src = File(sourcePath);
     final bytes = await src.readAsBytes();
-    final digest = sha256.convert(bytes).toString();
+    final digest = knownSha256 ?? sha256.convert(bytes).toString();
 
     final originalName = preferredFileName ?? p.basename(sourcePath);
-    final safeName = '${IdGen.next('f')}_${sanitizeSegment(p.basenameWithoutExtension(originalName))}${p.extension(originalName)}';
+    final safeName =
+        '${IdGen.next('f')}_${sanitizeSegment(p.basenameWithoutExtension(originalName))}${p.extension(originalName)}';
 
     final root = await getVaultRoot();
-    final safeSegments = folderRelPath.split('/').where((s) => s.isNotEmpty).map(sanitizeSegment).toList();
+    final safeSegments = folderRelPath
+        .split('/')
+        .where((s) => s.isNotEmpty)
+        .map(sanitizeSegment)
+        .toList();
     final targetDir = Directory(p.joinAll([root.path, ...safeSegments]));
     if (!await targetDir.exists()) {
       await targetDir.create(recursive: true);
@@ -114,9 +132,14 @@ class LocalStorageService {
     required String folderRelPath,
   }) async {
     final digest = sha256.convert(bytes).toString();
-    final safeName = '${IdGen.next('f')}_${sanitizeSegment(p.basenameWithoutExtension(fileName))}${p.extension(fileName)}';
+    final safeName =
+        '${IdGen.next('f')}_${sanitizeSegment(p.basenameWithoutExtension(fileName))}${p.extension(fileName)}';
     final root = await getVaultRoot();
-    final safeSegments = folderRelPath.split('/').where((s) => s.isNotEmpty).map(sanitizeSegment).toList();
+    final safeSegments = folderRelPath
+        .split('/')
+        .where((s) => s.isNotEmpty)
+        .map(sanitizeSegment)
+        .toList();
     final targetDir = Directory(p.joinAll([root.path, ...safeSegments]));
     if (!await targetDir.exists()) {
       await targetDir.create(recursive: true);

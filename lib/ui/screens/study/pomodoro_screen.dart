@@ -33,9 +33,18 @@ class PomodoroScreen extends StatelessWidget {
               // Phase selector
               SegmentedButton<PomodoroPhase>(
                 segments: const [
-                  ButtonSegment(value: PomodoroPhase.focus, label: Text('Focus')),
-                  ButtonSegment(value: PomodoroPhase.shortBreak, label: Text('Short')),
-                  ButtonSegment(value: PomodoroPhase.longBreak, label: Text('Long')),
+                  ButtonSegment(
+                    value: PomodoroPhase.focus,
+                    label: Text('Focus'),
+                  ),
+                  ButtonSegment(
+                    value: PomodoroPhase.shortBreak,
+                    label: Text('Short'),
+                  ),
+                  ButtonSegment(
+                    value: PomodoroPhase.longBreak,
+                    label: Text('Long'),
+                  ),
                 ],
                 selected: {pomo.phase},
                 onSelectionChanged: pomo.state == PomodoroState.idle
@@ -47,7 +56,9 @@ class PomodoroScreen extends StatelessWidget {
               // Linked topic selector
               Card(
                 child: ListTile(
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
                   leading: const Icon(Icons.topic_outlined, size: 20),
                   title: Text(
                     pomo.linkedNodeTitle ?? 'Link to a topic (optional)',
@@ -55,11 +66,16 @@ class PomodoroScreen extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
-                  subtitle: const Text('Study time is saved strictly excluding paused time'),
+                  subtitle: const Text(
+                    'Study time is saved strictly excluding paused time',
+                  ),
                   trailing: pomo.linkedNodeId != null
                       ? IconButton(
                           icon: const Icon(Icons.close_rounded, size: 18),
-                          onPressed: () => pomo.setLinkedTopic(nodeId: null, nodeTitle: null),
+                          onPressed: () => pomo.setLinkedTopic(
+                            nodeId: null,
+                            nodeTitle: null,
+                          ),
                         )
                       : const Icon(Icons.chevron_right_rounded, size: 18),
                   onTap: () => _showTopicPicker(context, pomo, syllabus),
@@ -82,8 +98,12 @@ class PomodoroScreen extends StatelessWidget {
                         value: pomo.progress,
                         strokeWidth: 8,
                         strokeCap: StrokeCap.round,
-                        backgroundColor: scheme.outlineVariant.withValues(alpha: 0.35),
-                        valueColor: AlwaysStoppedAnimation<Color>(scheme.primary),
+                        backgroundColor: scheme.outlineVariant.withValues(
+                          alpha: 0.35,
+                        ),
+                        valueColor: AlwaysStoppedAnimation<Color>(
+                          scheme.primary,
+                        ),
                       ),
                     ),
                     Column(
@@ -91,7 +111,8 @@ class PomodoroScreen extends StatelessWidget {
                       children: [
                         Text(
                           pomo.phaseLabel.toUpperCase(),
-                          style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          style: Theme.of(context).textTheme.labelSmall
+                              ?.copyWith(
                                 color: scheme.primary,
                                 letterSpacing: 1.2,
                               ),
@@ -99,19 +120,21 @@ class PomodoroScreen extends StatelessWidget {
                         const SizedBox(height: 8),
                         Text(
                           Formatters.timerClock(pomo.remainingSeconds),
-                          style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                          style: Theme.of(context).textTheme.headlineMedium
+                              ?.copyWith(
                                 fontSize: 54,
                                 fontWeight: FontWeight.w600,
                                 letterSpacing: -1.5,
-                                fontFeatures: const [FontFeature.tabularFigures()],
+                                fontFeatures: const [
+                                  FontFeature.tabularFigures(),
+                                ],
                               ),
                         ),
                         const SizedBox(height: 6),
                         Text(
                           'Active ${Formatters.timerClock(pomo.activeSeconds)} · Paused ${Formatters.timerClock(pomo.pausedSeconds)}',
-                          style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                                fontWeight: FontWeight.w400,
-                              ),
+                          style: Theme.of(context).textTheme.labelSmall
+                              ?.copyWith(fontWeight: FontWeight.w400),
                         ),
                       ],
                     ),
@@ -125,14 +148,17 @@ class PomodoroScreen extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: List.generate(pomo.roundsBeforeLong, (i) {
-                  final filled = i < (pomo.completedFocusRounds % pomo.roundsBeforeLong);
+                  final filled =
+                      i < (pomo.completedFocusRounds % pomo.roundsBeforeLong);
                   return Container(
                     width: 9,
                     height: 9,
                     margin: const EdgeInsets.symmetric(horizontal: 5),
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: filled ? scheme.primary : scheme.outlineVariant.withValues(alpha: 0.5),
+                      color: filled
+                          ? scheme.primary
+                          : scheme.outlineVariant.withValues(alpha: 0.5),
                     ),
                   );
                 }),
@@ -175,7 +201,9 @@ class PomodoroScreen extends StatelessWidget {
                         }
                       },
                       child: Icon(
-                        pomo.isRunning ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                        pomo.isRunning
+                            ? Icons.pause_rounded
+                            : Icons.play_arrow_rounded,
                         size: 34,
                       ),
                     ),
@@ -197,58 +225,83 @@ class PomodoroScreen extends StatelessWidget {
     );
   }
 
-  Future<void> _showDurationSettings(BuildContext context, PomodoroController pomo) async {
+  Future<void> _showDurationSettings(
+    BuildContext context,
+    PomodoroController pomo,
+  ) async {
     final fCtrl = TextEditingController(text: '${pomo.focusMinutes}');
     final sCtrl = TextEditingController(text: '${pomo.shortBreakMinutes}');
     final lCtrl = TextEditingController(text: '${pomo.longBreakMinutes}');
     final rCtrl = TextEditingController(text: '${pomo.roundsBeforeLong}');
 
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Pomodoro Durations'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(
-              controller: fCtrl,
-              keyboardType: TextInputType.number,
-              decoration: const InputDecoration(labelText: 'Focus (minutes)'),
+    try {
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: const Text('Pomodoro Durations'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: fCtrl,
+                keyboardType: TextInputType.number,
+                decoration: const InputDecoration(labelText: 'Focus (minutes)'),
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: sCtrl,
+                keyboardType: TextInputType.number,
+                decoration: const InputDecoration(
+                  labelText: 'Short break (minutes)',
+                ),
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: lCtrl,
+                keyboardType: TextInputType.number,
+                decoration: const InputDecoration(
+                  labelText: 'Long break (minutes)',
+                ),
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: rCtrl,
+                keyboardType: TextInputType.number,
+                decoration: const InputDecoration(
+                  labelText: 'Rounds before long break',
+                ),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('Cancel'),
             ),
-            const SizedBox(height: 10),
-            TextField(
-              controller: sCtrl,
-              keyboardType: TextInputType.number,
-              decoration: const InputDecoration(labelText: 'Short break (minutes)'),
-            ),
-            const SizedBox(height: 10),
-            TextField(
-              controller: lCtrl,
-              keyboardType: TextInputType.number,
-              decoration: const InputDecoration(labelText: 'Long break (minutes)'),
-            ),
-            const SizedBox(height: 10),
-            TextField(
-              controller: rCtrl,
-              keyboardType: TextInputType.number,
-              decoration: const InputDecoration(labelText: 'Rounds before long break'),
+            FilledButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: const Text('Save'),
             ),
           ],
         ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Save')),
-        ],
-      ),
-    );
-
-    if (ok == true) {
-      await pomo.updateDurations(
-        focusMinutes: int.tryParse(fCtrl.text.trim()) ?? pomo.focusMinutes,
-        shortBreakMinutes: int.tryParse(sCtrl.text.trim()) ?? pomo.shortBreakMinutes,
-        longBreakMinutes: int.tryParse(lCtrl.text.trim()) ?? pomo.longBreakMinutes,
-        roundsBeforeLong: int.tryParse(rCtrl.text.trim()) ?? pomo.roundsBeforeLong,
       );
+
+      if (ok == true) {
+        await pomo.updateDurations(
+          focusMinutes: int.tryParse(fCtrl.text.trim()) ?? pomo.focusMinutes,
+          shortBreakMinutes:
+              int.tryParse(sCtrl.text.trim()) ?? pomo.shortBreakMinutes,
+          longBreakMinutes:
+              int.tryParse(lCtrl.text.trim()) ?? pomo.longBreakMinutes,
+          roundsBeforeLong:
+              int.tryParse(rCtrl.text.trim()) ?? pomo.roundsBeforeLong,
+        );
+      }
+    } finally {
+      fCtrl.dispose();
+      sCtrl.dispose();
+      lCtrl.dispose();
+      rCtrl.dispose();
     }
   }
 
@@ -268,7 +321,10 @@ class PomodoroScreen extends StatelessWidget {
           final q = searchCtrl.text.trim().toLowerCase();
           final filtered = q.isEmpty
               ? leaves.take(60).toList()
-              : leaves.where((n) => n.title.toLowerCase().contains(q)).take(60).toList();
+              : leaves
+                    .where((n) => n.title.toLowerCase().contains(q))
+                    .take(60)
+                    .toList();
           return DraggableScrollableSheet(
             expand: false,
             initialChildSize: 0.72,
@@ -293,15 +349,25 @@ class PomodoroScreen extends StatelessWidget {
                       final n = filtered[i];
                       final crumbs = syllabus.breadcrumbFor(n.id);
                       return ListTile(
-                        title: Text(n.title, maxLines: 2, overflow: TextOverflow.ellipsis),
+                        title: Text(
+                          n.title,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                         subtitle: crumbs.length > 1
-                            ? Text(crumbs[crumbs.length - 2].title, maxLines: 1, overflow: TextOverflow.ellipsis)
+                            ? Text(
+                                crumbs[crumbs.length - 2].title,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              )
                             : null,
                         onTap: () {
                           pomo.setLinkedTopic(
                             nodeId: n.id,
                             nodeTitle: n.title,
-                            courseId: crumbs.isNotEmpty ? crumbs.first.id : null,
+                            courseId: crumbs.isNotEmpty
+                                ? crumbs.first.id
+                                : null,
                           );
                           Navigator.pop(ctx);
                         },

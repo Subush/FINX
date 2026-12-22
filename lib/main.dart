@@ -32,6 +32,15 @@ Future<void> main() async {
   final studyCtrl = StudyController(studyRepo);
   final pomoCtrl = PomodoroController(studyRepo);
 
+  void showMutationError(String message) {
+    final messenger = FinxApp.scaffoldMessengerKey.currentState;
+    messenger?.showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  syllabusCtrl.onMutationError = showMutationError;
+  pyqCtrl.onMutationError = showMutationError;
+  vaultCtrl.onMutationError = showMutationError;
+
   pomoCtrl.onSessionLogged = () {
     studyCtrl.loadSessions();
     syllabusCtrl.loadAll();

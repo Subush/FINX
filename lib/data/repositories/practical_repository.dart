@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:sqflite/sqflite.dart';
 
 import '../../core/utils/formatters.dart';
@@ -31,13 +32,22 @@ class PracticalRepository {
 
   Future<List<PracticalItem>> getDeletedItems() async {
     final db = await _db;
-    final rows = await db.query('practical_items', where: 'deleted_at IS NOT NULL', orderBy: 'deleted_at DESC');
+    final rows = await db.query(
+      'practical_items',
+      where: 'deleted_at IS NOT NULL',
+      orderBy: 'deleted_at DESC',
+    );
     return rows.map(PracticalItem.fromMap).toList();
   }
 
   Future<List<String>> getUnverifiedGaps() async {
     final db = await _db;
-    final rows = await db.query('app_meta', where: 'key = ?', whereArgs: ['practical_unverified_gaps'], limit: 1);
+    final rows = await db.query(
+      'app_meta',
+      where: 'key = ?',
+      whereArgs: ['practical_unverified_gaps'],
+      limit: 1,
+    );
     if (rows.isEmpty) return const [];
     final raw = rows.first['value'] as String;
     final decoded = jsonDecode(raw) as List<dynamic>;
@@ -117,16 +127,38 @@ class PracticalRepository {
   Future<void> softDelete(String id) async {
     final db = await _db;
     final now = Formatters.nowIso();
-    await db.update('practical_items', {'deleted_at': now, 'updated_at': now}, where: 'id = ?', whereArgs: [id]);
+    await db.update(
+      'practical_items',
+      {'deleted_at': now, 'updated_at': now},
+      where: 'id = ?',
+      whereArgs: [id],
+    );
   }
 
   Future<void> restore(String id) async {
     final db = await _db;
-    await db.update('practical_items', {'deleted_at': null, 'updated_at': Formatters.nowIso()}, where: 'id = ?', whereArgs: [id]);
+    await db.update(
+      'practical_items',
+      {'deleted_at': null, 'updated_at': Formatters.nowIso()},
+      where: 'id = ?',
+      whereArgs: [id],
+    );
   }
 
   Future<void> permanentlyDelete(String id) async {
     final db = await _db;
-    await db.delete('practical_items', where: 'id = ?', whereArgs: [id]);
+    await db.transaction((txn) async {
+      await txn.delete(
+        'entity_tags',
+        where: 'entity_type = ? AND entity_id = ?',
+        whereArgs: ['practical', id],
+      );
+      await txn.delete(
+        'checklists',
+        where: 'practical_id = ?',
+        whereArgs: [id],
+      );
+      await txn.delete('practical_items', where: 'id = ?', whereArgs: [id]);
+    });
   }
 }

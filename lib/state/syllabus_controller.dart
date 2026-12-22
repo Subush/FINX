@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../core/utils/formatters.dart';
+import '../data/models/checklist_item.dart';
 import '../data/models/hierarchy_node.dart';
 import '../data/models/node_progress.dart';
 import '../data/models/tag_item.dart';
@@ -22,6 +23,7 @@ class SyllabusController extends ChangeNotifier {
   Map<String, int> _studySecondsByNode = {};
   List<TagItem> _tags = [];
   Map<String, TagItem> _tagById = {};
+
   /// Key format: `'entityType:entityId'` -> `Set<tagId>`.
   Map<String, Set<String>> _entityTagIds = {};
   List<String> _sourceLimitations = [];
@@ -49,7 +51,8 @@ class SyllabusController extends ChangeNotifier {
 
   HierarchyNode? byId(String? id) => id == null ? null : _nodeById[id];
 
-  ProgressStats progressOf(String nodeId) => _progressMap[nodeId] ?? ProgressStats.empty;
+  ProgressStats progressOf(String nodeId) =>
+      _progressMap[nodeId] ?? ProgressStats.empty;
 
   int directStudySecondsOf(String nodeId) => _studySecondsByNode[nodeId] ?? 0;
 
@@ -72,7 +75,11 @@ class SyllabusController extends ChangeNotifier {
       completed += s.completed;
       inProgress += s.inProgress;
     }
-    return ProgressStats(total: total, completed: completed, inProgress: inProgress);
+    return ProgressStats(
+      total: total,
+      completed: completed,
+      inProgress: inProgress,
+    );
   }
 
   List<HierarchyNode> breadcrumbFor(String nodeId) {
@@ -90,7 +97,9 @@ class SyllabusController extends ChangeNotifier {
     if (nodeId == null) return 'General/Quick_Capture';
     final crumbs = breadcrumbFor(nodeId);
     if (crumbs.isEmpty) return 'General';
-    final selected = crumbs.length > 3 ? [crumbs.first, crumbs[1], crumbs.last] : crumbs;
+    final selected = crumbs.length > 3
+        ? [crumbs.first, crumbs[1], crumbs.last]
+        : crumbs;
     return selected.map((c) => c.title).join('/');
   }
 
@@ -99,7 +108,11 @@ class SyllabusController extends ChangeNotifier {
 
   List<HierarchyNode> get weakTopics {
     final list = leafTopics
-        .where((n) => n.status == 'needs_revision' || (n.status == 'not_started' && n.priority == 'A+'))
+        .where(
+          (n) =>
+              n.status == 'needs_revision' ||
+              (n.status == 'not_started' && n.priority == 'A+'),
+        )
         .toList();
     list.sort((a, b) {
       final revA = a.status == 'needs_revision' ? 0 : 1;
@@ -121,13 +134,27 @@ class SyllabusController extends ChangeNotifier {
 
   List<HierarchyNode> get studyNextRecommendations {
     final now = DateTime.now().toUtc();
-    final candidates = leafTopics.where((n) => n.status != 'completed').toList();
+    final candidates = leafTopics
+        .where((n) => n.status != 'completed')
+        .toList();
     candidates.sort((a, b) {
-      final aDue = a.nextRevisionAt != null && (DateTime.tryParse(a.nextRevisionAt!)?.isBefore(now) ?? false) ? 0 : 1;
-      final bDue = b.nextRevisionAt != null && (DateTime.tryParse(b.nextRevisionAt!)?.isBefore(now) ?? false) ? 0 : 1;
+      final aDue =
+          a.nextRevisionAt != null &&
+              (DateTime.tryParse(a.nextRevisionAt!)?.isBefore(now) ?? false)
+          ? 0
+          : 1;
+      final bDue =
+          b.nextRevisionAt != null &&
+              (DateTime.tryParse(b.nextRevisionAt!)?.isBefore(now) ?? false)
+          ? 0
+          : 1;
       if (aDue != bDue) return aDue.compareTo(bDue);
-      final aNeed = a.status == 'needs_revision' ? 0 : (a.status == 'learning' ? 1 : 2);
-      final bNeed = b.status == 'needs_revision' ? 0 : (b.status == 'learning' ? 1 : 2);
+      final aNeed = a.status == 'needs_revision'
+          ? 0
+          : (a.status == 'learning' ? 1 : 2);
+      final bNeed = b.status == 'needs_revision'
+          ? 0
+          : (b.status == 'learning' ? 1 : 2);
       if (aNeed != bNeed) return aNeed.compareTo(bNeed);
       return _priorityRank(a.priority).compareTo(_priorityRank(b.priority));
     });
@@ -160,7 +187,8 @@ class SyllabusController extends ChangeNotifier {
 
   // ---- Cached Tag Helpers ----
 
-  static String _entityKey(String entityType, String entityId) => '$entityType:$entityId';
+  static String _entityKey(String entityType, String entityId) =>
+      '$entityType:$entityId';
 
   Set<String> tagIdsFor(String entityType, String entityId) =>
       _entityTagIds[_entityKey(entityType, entityId)] ?? const <String>{};
@@ -173,14 +201,22 @@ class SyllabusController extends ChangeNotifier {
     return list;
   }
 
-  bool entityMatchesTagFilter(String entityType, String entityId, Set<String> selectedTagIds) {
+  bool entityMatchesTagFilter(
+    String entityType,
+    String entityId,
+    Set<String> selectedTagIds,
+  ) {
     if (selectedTagIds.isEmpty) return true;
     final ids = _entityTagIds[_entityKey(entityType, entityId)];
     if (ids == null || ids.isEmpty) return false;
     return selectedTagIds.every(ids.contains);
   }
 
-  bool entityHasTagNameMatch(String entityType, String entityId, String rawQuery) {
+  bool entityHasTagNameMatch(
+    String entityType,
+    String entityId,
+    String rawQuery,
+  ) {
     final q = rawQuery.trim().toLowerCase().replaceFirst(RegExp(r'^#'), '');
     if (q.isEmpty) return false;
     final list = tagsFor(entityType, entityId);
@@ -219,13 +255,22 @@ class SyllabusController extends ChangeNotifier {
       _loading = true;
       notifyListeners();
     }
-    _nodes = await _repo.getAllNodes();
-    _archivedNodes = await _repo.getArchivedNodes();
-    _deletedNodes = await _repo.getDeletedNodes();
-    _studySecondsByNode = await _studyRepo.getActiveSecondsByNode();
-    _tags = await _repo.getAllTags();
-    _entityTagIds = await _repo.getAllEntityTagsMap();
-    _sourceLimitations = await _repo.getSourceLimitations();
+    final results = await Future.wait<Object?>([
+      _repo.getAllNodes(),
+      _repo.getArchivedNodes(),
+      _repo.getDeletedNodes(),
+      _studyRepo.getActiveSecondsByNode(),
+      _repo.getAllTags(),
+      _repo.getAllEntityTagsMap(),
+      _repo.getSourceLimitations(),
+    ]);
+    _nodes = results[0] as List<HierarchyNode>;
+    _archivedNodes = results[1] as List<HierarchyNode>;
+    _deletedNodes = results[2] as List<HierarchyNode>;
+    _studySecondsByNode = results[3] as Map<String, int>;
+    _tags = results[4] as List<TagItem>;
+    _entityTagIds = results[5] as Map<String, Set<String>>;
+    _sourceLimitations = results[6] as List<String>;
     _rebuildTagIndex();
     _rebuildIndexes();
     _loading = false;
@@ -322,7 +367,11 @@ class SyllabusController extends ChangeNotifier {
     }
   }
 
-  Future<void> updateStatus(String nodeId, String status, {List<int>? intervals}) async {
+  Future<void> updateStatus(
+    String nodeId,
+    String status, {
+    List<int>? intervals,
+  }) async {
     final idx = _nodes.indexWhere((n) => n.id == nodeId);
     if (idx == -1) return;
     final previous = _nodes[idx];
@@ -333,7 +382,9 @@ class SyllabusController extends ChangeNotifier {
     if (status == 'needs_revision') {
       nextRev = now.add(const Duration(days: 1)).toIso8601String();
     } else if (status == 'well_prepared' || status == 'completed') {
-      final list = (intervals != null && intervals.isNotEmpty) ? intervals : const [1, 3, 7, 14, 30];
+      final list = (intervals != null && intervals.isNotEmpty)
+          ? intervals
+          : const [1, 3, 7, 14, 30];
       final days = list[revCount.clamp(0, list.length - 1)];
       nextRev = now.add(Duration(days: days)).toIso8601String();
       if (status == 'completed') revCount += 1;
@@ -343,14 +394,20 @@ class SyllabusController extends ChangeNotifier {
       status: status,
       nextRevisionAt: nextRev,
       revisionCount: revCount,
-      lastStudiedAt: status == 'not_started' ? previous.lastStudiedAt : now.toIso8601String(),
+      lastStudiedAt: status == 'not_started'
+          ? previous.lastStudiedAt
+          : now.toIso8601String(),
       updatedAt: now.toIso8601String(),
     );
     _rebuildIndexes();
     notifyListeners();
 
     try {
-      await _repo.updateStatus(nodeId, status, revisionIntervalsDays: intervals);
+      await _repo.updateStatus(
+        nodeId,
+        status,
+        revisionIntervalsDays: intervals,
+      );
     } catch (e) {
       final restoreIdx = _nodes.indexWhere((n) => n.id == nodeId);
       if (restoreIdx != -1) {
@@ -367,7 +424,10 @@ class SyllabusController extends ChangeNotifier {
     if (idx == -1) return;
     final previous = _nodes[idx];
     final nextDt = DateTime.now().toUtc().add(duration).toIso8601String();
-    final updated = previous.copyWith(nextRevisionAt: nextDt, updatedAt: Formatters.nowIso());
+    final updated = previous.copyWith(
+      nextRevisionAt: nextDt,
+      updatedAt: Formatters.nowIso(),
+    );
     _nodes[idx] = updated;
     _nodeById[nodeId] = updated;
     notifyListeners();
@@ -401,7 +461,10 @@ class SyllabusController extends ChangeNotifier {
     if (idx == -1) return;
     final previous = _nodes[idx];
     final next = !previous.isBookmarked;
-    _nodes[idx] = previous.copyWith(isBookmarked: next, updatedAt: Formatters.nowIso());
+    _nodes[idx] = previous.copyWith(
+      isBookmarked: next,
+      updatedAt: Formatters.nowIso(),
+    );
     _nodeById[nodeId] = _nodes[idx];
     notifyListeners();
     try {
@@ -422,7 +485,8 @@ class SyllabusController extends ChangeNotifier {
     if (ok) {
       final idx = _nodes.indexWhere((n) => n.id == nodeId);
       if (idx != -1) {
-        final maxSibling = childrenOf(newParentId).fold<int>(-1, (m, e) => e.orderIndex > m ? e.orderIndex : m);
+        final maxSibling = childrenOf(newParentId)
+            .fold<int>(-1, (m, e) => e.orderIndex > m ? e.orderIndex : m);
         _nodes[idx] = _nodes[idx].copyWith(
           parentId: newParentId,
           clearParent: newParentId == null,
@@ -438,10 +502,19 @@ class SyllabusController extends ChangeNotifier {
     return ok;
   }
 
-  Future<void> reorderChildren(String? parentId, int oldIndex, int newIndex) async {
+  Future<void> reorderChildren(
+    String? parentId,
+    int oldIndex,
+    int newIndex,
+  ) async {
     final list = List<HierarchyNode>.from(childrenOf(parentId));
     if (newIndex > oldIndex) newIndex -= 1;
-    if (oldIndex < 0 || oldIndex >= list.length || newIndex < 0 || newIndex >= list.length) return;
+    if (oldIndex < 0 ||
+        oldIndex >= list.length ||
+        newIndex < 0 ||
+        newIndex >= list.length) {
+      return;
+    }
     final moved = list.removeAt(oldIndex);
     list.insert(newIndex, moved);
     final orderedIds = list.map((e) => e.id).toList();
@@ -530,7 +603,11 @@ class SyllabusController extends ChangeNotifier {
     }
   }
 
-  Future<void> bulkSetTag(List<String> nodeIds, String tagId, bool attach) async {
+  Future<void> bulkSetTag(
+    List<String> nodeIds,
+    String tagId,
+    bool attach,
+  ) async {
     for (final id in nodeIds) {
       await toggleEntityTag(tagId, 'node', id, attach: attach);
     }
@@ -555,7 +632,10 @@ class SyllabusController extends ChangeNotifier {
     await loadAll();
   }
 
-  Future<int> deleteChildrenOf(String parentId, {bool permanent = false}) async {
+  Future<int> deleteChildrenOf(
+    String parentId, {
+    bool permanent = false,
+  }) async {
     final count = await _repo.deleteChildrenOf(parentId, permanent: permanent);
     await loadAll();
     return count;
@@ -594,7 +674,8 @@ class SyllabusController extends ChangeNotifier {
   Future<TagItem> createTag(String name, {String colorHex = '#64A6AB'}) async {
     final tag = await _repo.createTag(name, colorHex: colorHex);
     if (!_tagById.containsKey(tag.id)) {
-      _tags = [..._tags, tag]..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+      _tags = [..._tags, tag]
+        ..sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
       _rebuildTagIndex();
       notifyListeners();
     }
@@ -621,7 +702,9 @@ class SyllabusController extends ChangeNotifier {
 
   Future<void> deleteTag(String tagId) async {
     final prevTags = List<TagItem>.from(_tags);
-    final prevEntityTags = _entityTagIds.map((k, v) => MapEntry(k, Set<String>.from(v)));
+    final prevEntityTags = _entityTagIds.map(
+      (k, v) => MapEntry(k, Set<String>.from(v)),
+    );
     _tags = _tags.where((t) => t.id != tagId).toList();
     for (final s in _entityTagIds.values) {
       s.remove(tagId);
@@ -691,6 +774,26 @@ class SyllabusController extends ChangeNotifier {
       _reportError('update tag', e);
     }
   }
+
+  // ---- Checklists ----
+
+  Future<List<ChecklistItem>> getChecklistsForNode(String nodeId) =>
+      _repo.getChecklistsForNode(nodeId);
+
+  Future<ChecklistItem> addChecklistItem({
+    String? nodeId,
+    String? practicalId,
+    required String text,
+  }) => _repo.addChecklistItem(
+    nodeId: nodeId,
+    practicalId: practicalId,
+    text: text,
+  );
+
+  Future<void> toggleChecklistItem(String id, bool checked) =>
+      _repo.toggleChecklistItem(id, checked);
+
+  Future<void> deleteChecklistItem(String id) => _repo.deleteChecklistItem(id);
 
   SyllabusRepository get repository => _repo;
 }

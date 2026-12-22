@@ -44,9 +44,19 @@ Future<void> openAttachmentItem(
         mainAxisSize: MainAxisSize.min,
         children: [
           ListTile(
-            leading: Icon(item.isPdf ? Icons.picture_as_pdf_outlined : Icons.insert_drive_file_outlined),
-            title: Text(item.fileName, maxLines: 1, overflow: TextOverflow.ellipsis),
-            subtitle: Text('${Formatters.fileSize(item.fileSize)} · ${linked?.title ?? 'Unlinked'}'),
+            leading: Icon(
+              item.isPdf
+                  ? Icons.picture_as_pdf_outlined
+                  : Icons.insert_drive_file_outlined,
+            ),
+            title: Text(
+              item.fileName,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+            subtitle: Text(
+              '${Formatters.fileSize(item.fileSize)} · ${linked?.title ?? 'Unlinked'}',
+            ),
           ),
           const Divider(),
           ListTile(
@@ -70,8 +80,15 @@ Future<void> openAttachmentItem(
             onTap: () => Navigator.pop(ctx, 'tags'),
           ),
           ListTile(
-            leading: Icon(Icons.delete_outline_rounded, size: 20, color: Theme.of(ctx).colorScheme.error),
-            title: Text('Move to Recycle Bin', style: TextStyle(color: Theme.of(ctx).colorScheme.error)),
+            leading: Icon(
+              Icons.delete_outline_rounded,
+              size: 20,
+              color: Theme.of(ctx).colorScheme.error,
+            ),
+            title: Text(
+              'Move to Recycle Bin',
+              style: TextStyle(color: Theme.of(ctx).colorScheme.error),
+            ),
             onTap: () => Navigator.pop(ctx, 'delete'),
           ),
         ],
@@ -87,17 +104,28 @@ Future<void> openAttachmentItem(
       );
     case 'rename':
       final ctrl = TextEditingController(text: item.fileName);
-      final newName = await showDialog<String>(
-        context: context,
-        builder: (ctx) => AlertDialog(
-          title: const Text('Rename File'),
-          content: TextField(controller: ctrl, autofocus: true),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
-            FilledButton(onPressed: () => Navigator.pop(ctx, ctrl.text.trim()), child: const Text('Rename')),
-          ],
-        ),
-      );
+      String? newName;
+      try {
+        newName = await showDialog<String>(
+          context: context,
+          builder: (ctx) => AlertDialog(
+            title: const Text('Rename File'),
+            content: TextField(controller: ctrl, autofocus: true),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: const Text('Cancel'),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(ctx, ctrl.text.trim()),
+                child: const Text('Rename'),
+              ),
+            ],
+          ),
+        );
+      } finally {
+        ctrl.dispose();
+      }
       if (newName != null && newName.isNotEmpty) {
         await vault.updateAttachment(item.copyWith(fileName: newName));
       }
@@ -109,14 +137,22 @@ Future<void> openAttachmentItem(
         noneLabel: 'Unlinked (General Vault)',
       );
       if (picked) {
-        await vault.updateAttachment(item.copyWith(nodeId: nodeId, clearNodeId: nodeId == null));
+        await vault.updateAttachment(
+          item.copyWith(nodeId: nodeId, clearNodeId: nodeId == null),
+        );
       }
     case 'tags':
-      await showTagPickerSheet(context: context, entityType: 'attachment', entityId: item.id);
+      await showTagPickerSheet(
+        context: context,
+        entityType: 'attachment',
+        entityId: item.id,
+      );
     case 'delete':
       await vault.softDeleteAttachment(item.id);
       if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Moved to Recycle Bin')));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('Moved to Recycle Bin')));
       }
   }
 }

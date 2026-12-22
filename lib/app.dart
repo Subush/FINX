@@ -8,6 +8,9 @@ import 'ui/shell/main_shell.dart';
 class FinxApp extends StatelessWidget {
   const FinxApp({super.key});
 
+  static final GlobalKey<ScaffoldMessengerState> scaffoldMessengerKey =
+      GlobalKey<ScaffoldMessengerState>();
+
   @override
   Widget build(BuildContext context) {
     final app = context.watch<AppController>();
@@ -15,14 +18,15 @@ class FinxApp extends StatelessWidget {
     return MaterialApp(
       title: 'FINX',
       debugShowCheckedModeBanner: false,
+      scaffoldMessengerKey: scaffoldMessengerKey,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
       themeMode: app.themeMode,
       home: !app.initialized
           ? const _SplashScreen()
           : app.initError != null
-              ? _ErrorScreen(error: app.initError!)
-              : const MainShell(),
+          ? _ErrorScreen(error: app.initError!)
+          : const MainShell(),
     );
   }
 }
@@ -39,7 +43,8 @@ class _SplashScreen extends StatelessWidget {
           children: [
             Text(
               'FINX',
-              style: Theme.of(context).textTheme.headlineMedium?.copyWith(letterSpacing: 2),
+              style: Theme.of(context).textTheme.headlineMedium
+                  ?.copyWith(letterSpacing: 2),
             ),
             const SizedBox(height: 16),
             const SizedBox(

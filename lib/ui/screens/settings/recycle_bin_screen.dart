@@ -17,10 +17,12 @@ class RecycleBinScreen extends StatelessWidget {
     final prac = context.watch<PracticalController>();
     final vault = context.watch<VaultController>();
 
-    final total = syllabus.deletedNodes.length +
+    final total =
+        syllabus.deletedNodes.length +
         pyq.deletedQuestions.length +
         prac.deletedItems.length +
-        vault.deletedNotes.length;
+        vault.deletedNotes.length +
+        vault.deletedAttachments.length;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Recycle Bin')),
@@ -28,18 +30,26 @@ class RecycleBinScreen extends StatelessWidget {
           ? const EmptyState(
               icon: Icons.delete_outline_rounded,
               title: 'Recycle Bin is empty',
-              subtitle: 'Deleted items appear here so you can restore them anytime.',
+              subtitle:
+                  'Deleted items appear here so you can restore them anytime.',
             )
           : ListView(
               padding: const EdgeInsets.all(16),
               children: [
                 if (syllabus.deletedNodes.isNotEmpty) ...[
-                  Text('Syllabus (${syllabus.deletedNodes.length})', style: Theme.of(context).textTheme.titleSmall),
+                  Text(
+                    'Syllabus (${syllabus.deletedNodes.length})',
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
                   const SizedBox(height: 8),
                   for (final n in syllabus.deletedNodes)
                     Card(
                       child: ListTile(
-                        title: Text(n.title, maxLines: 1, overflow: TextOverflow.ellipsis),
+                        title: Text(
+                          n.title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                         subtitle: Text(n.nodeType),
                         trailing: Row(
                           mainAxisSize: MainAxisSize.min,
@@ -51,8 +61,12 @@ class RecycleBinScreen extends StatelessWidget {
                             ),
                             IconButton(
                               tooltip: 'Delete permanently',
-                              icon: Icon(Icons.delete_forever_outlined, color: Theme.of(context).colorScheme.error),
-                              onPressed: () => syllabus.permanentlyDeleteNode(n.id),
+                              icon: Icon(
+                                Icons.delete_forever_outlined,
+                                color: Theme.of(context).colorScheme.error,
+                              ),
+                              onPressed: () =>
+                                  syllabus.permanentlyDeleteNode(n.id),
                             ),
                           ],
                         ),
@@ -61,18 +75,31 @@ class RecycleBinScreen extends StatelessWidget {
                   const SizedBox(height: 14),
                 ],
                 if (pyq.deletedQuestions.isNotEmpty) ...[
-                  Text('Questions (${pyq.deletedQuestions.length})', style: Theme.of(context).textTheme.titleSmall),
+                  Text(
+                    'Questions (${pyq.deletedQuestions.length})',
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
                   const SizedBox(height: 8),
                   for (final q in pyq.deletedQuestions)
                     Card(
                       child: ListTile(
-                        title: Text(q.questionText, maxLines: 1, overflow: TextOverflow.ellipsis),
+                        title: Text(
+                          q.questionText,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                         trailing: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            IconButton(icon: const Icon(Icons.restore_rounded), onPressed: () => pyq.restore(q.id)),
                             IconButton(
-                              icon: Icon(Icons.delete_forever_outlined, color: Theme.of(context).colorScheme.error),
+                              icon: const Icon(Icons.restore_rounded),
+                              onPressed: () => pyq.restore(q.id),
+                            ),
+                            IconButton(
+                              icon: Icon(
+                                Icons.delete_forever_outlined,
+                                color: Theme.of(context).colorScheme.error,
+                              ),
                               onPressed: () => pyq.permanentlyDelete(q.id),
                             ),
                           ],
@@ -82,18 +109,31 @@ class RecycleBinScreen extends StatelessWidget {
                   const SizedBox(height: 14),
                 ],
                 if (prac.deletedItems.isNotEmpty) ...[
-                  Text('Practicals (${prac.deletedItems.length})', style: Theme.of(context).textTheme.titleSmall),
+                  Text(
+                    'Practicals (${prac.deletedItems.length})',
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
                   const SizedBox(height: 8),
                   for (final p in prac.deletedItems)
                     Card(
                       child: ListTile(
-                        title: Text(p.title, maxLines: 1, overflow: TextOverflow.ellipsis),
+                        title: Text(
+                          p.title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                         trailing: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            IconButton(icon: const Icon(Icons.restore_rounded), onPressed: () => prac.restore(p.id)),
                             IconButton(
-                              icon: Icon(Icons.delete_forever_outlined, color: Theme.of(context).colorScheme.error),
+                              icon: const Icon(Icons.restore_rounded),
+                              onPressed: () => prac.restore(p.id),
+                            ),
+                            IconButton(
+                              icon: Icon(
+                                Icons.delete_forever_outlined,
+                                color: Theme.of(context).colorScheme.error,
+                              ),
                               onPressed: () => prac.permanentlyDelete(p.id),
                             ),
                           ],
@@ -103,20 +143,71 @@ class RecycleBinScreen extends StatelessWidget {
                   const SizedBox(height: 14),
                 ],
                 if (vault.deletedNotes.isNotEmpty) ...[
-                  Text('Notes (${vault.deletedNotes.length})', style: Theme.of(context).textTheme.titleSmall),
+                  Text(
+                    'Notes (${vault.deletedNotes.length})',
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
                   const SizedBox(height: 8),
                   for (final note in vault.deletedNotes)
                     Card(
                       child: ListTile(
-                        title: Text(note.title, maxLines: 1, overflow: TextOverflow.ellipsis),
+                        title: Text(
+                          note.title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                         trailing: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             IconButton(
-                                icon: const Icon(Icons.restore_rounded), onPressed: () => vault.restoreNote(note.id)),
+                              icon: const Icon(Icons.restore_rounded),
+                              onPressed: () => vault.restoreNote(note.id),
+                            ),
                             IconButton(
-                              icon: Icon(Icons.delete_forever_outlined, color: Theme.of(context).colorScheme.error),
-                              onPressed: () => vault.permanentlyDeleteNote(note.id),
+                              icon: Icon(
+                                Icons.delete_forever_outlined,
+                                color: Theme.of(context).colorScheme.error,
+                              ),
+                              onPressed: () =>
+                                  vault.permanentlyDeleteNote(note.id),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  const SizedBox(height: 14),
+                ],
+                if (vault.deletedAttachments.isNotEmpty) ...[
+                  Text(
+                    'Files (${vault.deletedAttachments.length})',
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
+                  const SizedBox(height: 8),
+                  for (final att in vault.deletedAttachments)
+                    Card(
+                      child: ListTile(
+                        title: Text(
+                          att.fileName,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        subtitle: Text(att.category),
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            IconButton(
+                              tooltip: 'Restore',
+                              icon: const Icon(Icons.restore_rounded),
+                              onPressed: () => vault.restoreAttachment(att.id),
+                            ),
+                            IconButton(
+                              tooltip: 'Delete permanently',
+                              icon: Icon(
+                                Icons.delete_forever_outlined,
+                                color: Theme.of(context).colorScheme.error,
+                              ),
+                              onPressed: () =>
+                                  vault.permanentlyDeleteAttachment(att.id),
                             ),
                           ],
                         ),

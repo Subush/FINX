@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:archive/archive.dart';
+import 'package:archive/archive_io.dart';
 import 'package:crypto/crypto.dart';
 import 'package:path/path.dart' as p;
 import 'package:pdf/pdf.dart';
@@ -67,37 +67,49 @@ class ExportService {
       totalRows += rows.length;
     }
 
-    final archive = Archive();
-    final jsonBytes = utf8.encode(const JsonEncoder.withIndent('  ').convert(dump));
-    archive.addFile(ArchiveFile('finx_backup.json', jsonBytes.length, jsonBytes));
-
-    // Include local vault attachments if present
     final vaultRoot = await LocalStorageService.instance.getVaultRoot();
-    if (await vaultRoot.exists()) {
-      await for (final entity in vaultRoot.list(recursive: true)) {
-        if (entity is File) {
-          final rel = p.relative(entity.path, from: vaultRoot.path).replaceAll('\\', '/');
-          // Avoid nesting old backups inside new backups
-          if (rel.startsWith('Backups/')) continue;
-          final fBytes = await entity.readAsBytes();
-          archive.addFile(ArchiveFile('vault/$rel', fBytes.length, fBytes));
-        }
-      }
-    }
-
-    final zipBytes = ZipEncoder().encode(archive);
-    final stamp = DateTime.now().toUtc().toIso8601String().replaceAll(':', '-').split('.').first;
+    final stamp = DateTime.now()
+        .toUtc()
+        .toIso8601String()
+        .replaceAll(':', '-')
+        .split('.')
+        .first;
     final fileName = 'FINX_Backup_$stamp.zip';
     final backupDir = Directory(p.join(vaultRoot.path, 'Backups'));
     if (!await backupDir.exists()) await backupDir.create(recursive: true);
     final outFile = File(p.join(backupDir.path, fileName));
-    await outFile.writeAsBytes(zipBytes, flush: true);
 
-    final digest = sha256.convert(zipBytes).toString();
+    final jsonBytes = utf8.encode(
+      const JsonEncoder.withIndent('  ').convert(dump),
+    );
+    final encoder = ZipFileEncoder();
+    encoder.create(outFile.path);
+    try {
+      encoder.addArchiveFile(
+        ArchiveFile('finx_backup.json', jsonBytes.length, jsonBytes),
+      );
+      if (await vaultRoot.exists()) {
+        await for (final entity in vaultRoot.list(recursive: true)) {
+          if (entity is File) {
+            final rel = p
+                .relative(entity.path, from: vaultRoot.path)
+                .replaceAll('\\', '/');
+            // Avoid nesting old backups inside new backups
+            if (rel.startsWith('Backups/')) continue;
+            await encoder.addFile(entity, 'vault/$rel');
+          }
+        }
+      }
+    } finally {
+      await encoder.close();
+    }
+
+    final sizeBytes = await outFile.length();
+    final digest = (await sha256.bind(outFile.openRead()).first).toString();
     return BackupResult(
       filePath: outFile.path,
       sha256: digest,
-      sizeBytes: zipBytes.length,
+      sizeBytes: sizeBytes,
       recordCount: totalRows,
     );
   }
@@ -109,9 +121,13 @@ class ExportService {
 
     final jsonEntry = archive.findFile('finx_backup.json');
     if (jsonEntry == null) {
-      throw const FormatException('Invalid FINX backup: missing finx_backup.json');
+      throw const FormatException(
+        'Invalid FINX backup: missing finx_backup.json',
+      );
     }
-    final dump = jsonDecode(utf8.decode(jsonEntry.content as List<int>)) as Map<String, dynamic>;
+    final dump = jsonDecode(
+      utf8.decode(jsonEntry.content as List<int>),
+    ) as Map<String, dynamic>;
     final tables = dump['tables'] as Map<String, dynamic>? ?? const {};
 
     final db = await AppDatabase.instance.database;
@@ -124,7 +140,11 @@ class ExportService {
         await txn.delete(table);
         for (final raw in rows) {
           final map = Map<String, Object?>.from(raw as Map);
-          await txn.insert(table, map, conflictAlgorithm: ConflictAlgorithm.replace);
+          await txn.insert(
+            table,
+            map,
+            conflictAlgorithm: ConflictAlgorithm.replace,
+          );
           restoredRows++;
         }
       }
@@ -164,7 +184,9 @@ class ExportService {
     final notes = await vRepo.getAllNotes();
     final sessions = await sRepo.getAllSessions(limit: 500);
 
-    final totalStudySec = sessions.where((s) => s.isStudyType).fold<int>(0, (a, b) => a + b.activeSeconds);
+    final totalStudySec = sessions
+        .where((s) => s.isStudyType)
+        .fold<int>(0, (a, b) => a + b.activeSeconds);
     final qDone = questions.where((q) => q.isCompleted).length;
     final pDone = practicals.where((p) => p.isCompleted).length;
 
@@ -172,9 +194,13 @@ class ExportService {
       ..writeln('# FINX — Study Progress & Notes Export')
       ..writeln()
       ..writeln('- Exported: `${Formatters.dateTime(Formatters.nowIso())}`')
-      ..writeln('- Total active study time: **${Formatters.durationFromSeconds(totalStudySec)}**')
+      ..writeln(
+        '- Total active study time: **${Formatters.durationFromSeconds(totalStudySec)}**',
+      )
       ..writeln('- PYQ / Questions completed: **$qDone / ${questions.length}**')
-      ..writeln('- Practical stations completed: **$pDone / ${practicals.length}**')
+      ..writeln(
+        '- Practical stations completed: **$pDone / ${practicals.length}**',
+      )
       ..writeln()
       ..writeln('## Syllabus Progress')
       ..writeln();
@@ -188,7 +214,9 @@ class ExportService {
       for (final n in children[parentId] ?? const []) {
         final st = stats[n.id] ?? ProgressStats.empty;
         final indent = '  ' * depth;
-        final badge = st.total > 0 ? ' — ${Formatters.percent(st.ratio)} (${st.completed}/${st.total})' : '';
+        final badge = st.total > 0
+            ? ' — ${Formatters.percent(st.ratio)} (${st.completed}/${st.total})'
+            : '';
         buf.writeln('$indent- **${n.title}** `[${n.nodeType}]`$badge');
         if (depth < 4) writeTree(n.id, depth + 1);
       }
@@ -200,7 +228,9 @@ class ExportService {
       buf.writeln('\n## Personal Notes (${notes.length})\n');
       for (final note in notes) {
         buf.writeln('### ${note.title}');
-        buf.writeln('*Type: ${note.noteType} · Updated: ${Formatters.shortDate(note.updatedAt)}*\n');
+        buf.writeln(
+          '*Type: ${note.noteType} · Updated: ${Formatters.shortDate(note.updatedAt)}*\n',
+        );
         buf.writeln(note.content);
         buf.writeln('\n---\n');
       }
@@ -211,7 +241,12 @@ class ExportService {
     final vaultRoot = await LocalStorageService.instance.getVaultRoot();
     final exportDir = Directory(p.join(vaultRoot.path, 'Exports'));
     if (!await exportDir.exists()) await exportDir.create(recursive: true);
-    final outFile = File(p.join(exportDir.path, 'FINX_Export_${DateTime.now().millisecondsSinceEpoch}.md'));
+    final outFile = File(
+      p.join(
+        exportDir.path,
+        'FINX_Export_${DateTime.now().millisecondsSinceEpoch}.md',
+      ),
+    );
     await outFile.writeAsString(buf.toString(), flush: true);
     return outFile;
   }
@@ -228,11 +263,21 @@ class ExportService {
     final questions = await qRepo.getAllQuestions();
     final practicals = await pRepo.getAllItems();
     final sessions = await sRepo.getAllSessions(limit: 500);
-    final totalSec = sessions.where((s) => s.isStudyType).fold<int>(0, (a, b) => a + b.activeSeconds);
+    final totalSec = sessions
+        .where((s) => s.isStudyType)
+        .fold<int>(0, (a, b) => a + b.activeSeconds);
 
     final doc = pw.Document();
     final majorNodes = nodes
-        .where((n) => ['course', 'programme', 'system', 'unit', 'subject'].contains(n.nodeType))
+        .where(
+          (n) => [
+            'course',
+            'programme',
+            'system',
+            'unit',
+            'subject',
+          ].contains(n.nodeType),
+        )
         .toList();
 
     doc.addPage(
@@ -240,25 +285,48 @@ class ExportService {
         pageFormat: PdfPageFormat.a4,
         margin: const pw.EdgeInsets.all(32),
         build: (ctx) => [
-          pw.Text('FINX — Study Progress Report', style: pw.TextStyle(fontSize: 20, fontWeight: pw.FontWeight.bold)),
+          pw.Text(
+            'FINX — Study Progress Report',
+            style: pw.TextStyle(fontSize: 20, fontWeight: pw.FontWeight.bold),
+          ),
           pw.SizedBox(height: 6),
-          pw.Text('Generated ${Formatters.dateTime(Formatters.nowIso())}  |  ${AppConstants.attribution}',
-              style: const pw.TextStyle(fontSize: 10, color: PdfColors.grey700)),
+          pw.Text(
+            'Generated ${Formatters.dateTime(Formatters.nowIso())}  |  ${AppConstants.attribution}',
+            style: const pw.TextStyle(fontSize: 10, color: PdfColors.grey700),
+          ),
           pw.Divider(),
           pw.SizedBox(height: 10),
-          pw.Text('Active Study Time: ${Formatters.durationFromSeconds(totalSec)}'),
-          pw.Text('Questions Completed: ${questions.where((q) => q.isCompleted).length} / ${questions.length}'),
-          pw.Text('Practicals Completed: ${practicals.where((p) => p.isCompleted).length} / ${practicals.length}'),
+          pw.Text(
+            'Active Study Time: ${Formatters.durationFromSeconds(totalSec)}',
+          ),
+          pw.Text(
+            'Questions Completed: ${questions.where((q) => q.isCompleted).length} / ${questions.length}',
+          ),
+          pw.Text(
+            'Practicals Completed: ${practicals.where((p) => p.isCompleted).length} / ${practicals.length}',
+          ),
           pw.SizedBox(height: 16),
-          pw.Text('Hierarchy Summary', style: pw.TextStyle(fontSize: 14, fontWeight: pw.FontWeight.bold)),
+          pw.Text(
+            'Hierarchy Summary',
+            style: pw.TextStyle(fontSize: 14, fontWeight: pw.FontWeight.bold),
+          ),
           pw.SizedBox(height: 8),
           pw.TableHelper.fromTextArray(
             headers: ['Item', 'Type', 'Completed', 'Remaining', 'Progress'],
             data: majorNodes.map((n) {
               final s = stats[n.id] ?? ProgressStats.empty;
-              return [n.title, n.nodeType, '${s.completed}', '${s.remaining}', Formatters.percent(s.ratio)];
+              return [
+                n.title,
+                n.nodeType,
+                '${s.completed}',
+                '${s.remaining}',
+                Formatters.percent(s.ratio),
+              ];
             }).toList(),
-            headerStyle: pw.TextStyle(fontWeight: pw.FontWeight.bold, fontSize: 10),
+            headerStyle: pw.TextStyle(
+              fontWeight: pw.FontWeight.bold,
+              fontSize: 10,
+            ),
             cellStyle: const pw.TextStyle(fontSize: 9.5),
           ),
         ],
@@ -269,7 +337,12 @@ class ExportService {
     final vaultRoot = await LocalStorageService.instance.getVaultRoot();
     final exportDir = Directory(p.join(vaultRoot.path, 'Exports'));
     if (!await exportDir.exists()) await exportDir.create(recursive: true);
-    final outFile = File(p.join(exportDir.path, 'FINX_Report_${DateTime.now().millisecondsSinceEpoch}.pdf'));
+    final outFile = File(
+      p.join(
+        exportDir.path,
+        'FINX_Report_${DateTime.now().millisecondsSinceEpoch}.pdf',
+      ),
+    );
     await outFile.writeAsBytes(pdfBytes, flush: true);
     return outFile;
   }

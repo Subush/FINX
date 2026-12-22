@@ -28,7 +28,9 @@ class HomeScreen extends StatelessWidget {
     final study = context.watch<StudyController>();
     final pyq = context.watch<PyqController>();
     final prac = context.watch<PracticalController>();
-    final pomo = context.watch<PomodoroController>();
+    final pomoRunning = context.select<PomodoroController, bool>(
+      (p) => p.isRunning,
+    );
     final scheme = Theme.of(context).colorScheme;
     final brightness = Theme.of(context).brightness;
 
@@ -54,8 +56,8 @@ class HomeScreen extends StatelessWidget {
           IconButton(
             tooltip: 'Pomodoro',
             icon: Icon(
-              pomo.isRunning ? Icons.timer_rounded : Icons.timer_outlined,
-              color: pomo.isRunning ? scheme.primary : null,
+              pomoRunning ? Icons.timer_rounded : Icons.timer_outlined,
+              color: pomoRunning ? scheme.primary : null,
             ),
             onPressed: () => Navigator.push(
               context,
@@ -106,7 +108,10 @@ class HomeScreen extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Text('Today', style: Theme.of(context).textTheme.labelMedium),
+                        Text(
+                          'Today',
+                          style: Theme.of(context).textTheme.labelMedium,
+                        ),
                         const Spacer(),
                         Text(
                           '${Formatters.durationFromSeconds(todaySec)} / ${Formatters.durationFromSeconds(goalSec)}',
@@ -115,7 +120,11 @@ class HomeScreen extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: 10),
-                    FinxProgressBar(stats: goalStats, height: 6, showCounts: false),
+                    FinxProgressBar(
+                      stats: goalStats,
+                      height: 6,
+                      showCounts: false,
+                    ),
                     const SizedBox(height: 12),
                     Row(
                       children: [
@@ -126,15 +135,22 @@ class HomeScreen extends StatelessWidget {
                         const Spacer(),
                         TextButton.icon(
                           style: TextButton.styleFrom(
-                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 6,
+                            ),
                             minimumSize: Size.zero,
                             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                           ),
                           icon: const Icon(Icons.play_arrow_rounded, size: 18),
-                          label: Text(pomo.isRunning ? 'Open Timer' : 'Start Focus'),
+                          label: Text(
+                            pomoRunning ? 'Open Timer' : 'Start Focus',
+                          ),
                           onPressed: () => Navigator.push(
                             context,
-                            MaterialPageRoute(builder: (_) => const PomodoroScreen()),
+                            MaterialPageRoute(
+                              builder: (_) => const PomodoroScreen(),
+                            ),
                           ),
                         ),
                       ],
@@ -154,7 +170,10 @@ class HomeScreen extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        Text('Overview', style: Theme.of(context).textTheme.titleSmall),
+                        Text(
+                          'Overview',
+                          style: Theme.of(context).textTheme.titleSmall,
+                        ),
                         const Spacer(),
                         TextButton(
                           style: TextButton.styleFrom(
@@ -168,18 +187,25 @@ class HomeScreen extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: 12),
-                    _ProgressRow(label: 'Syllabus Topics', stats: overallSyllabus),
+                    _ProgressRow(
+                      label: 'Syllabus Topics',
+                      stats: overallSyllabus,
+                    ),
                     const SizedBox(height: 12),
                     _ProgressRow(
                       label: 'PYQ & Questions',
                       stats: overallPyq,
-                      color: brightness == Brightness.dark ? AppColors.infoDark : AppColors.infoLight,
+                      color: brightness == Brightness.dark
+                          ? AppColors.infoDark
+                          : AppColors.infoLight,
                     ),
                     const SizedBox(height: 12),
                     _ProgressRow(
                       label: 'Practical Stations',
                       stats: overallPrac,
-                      color: brightness == Brightness.dark ? AppColors.warningDark : AppColors.warningLight,
+                      color: brightness == Brightness.dark
+                          ? AppColors.warningDark
+                          : AppColors.warningLight,
                     ),
                   ],
                 ),
@@ -198,7 +224,9 @@ class HomeScreen extends StatelessWidget {
                           borderRadius: BorderRadius.circular(14),
                           onTap: () => Navigator.push(
                             context,
-                            MaterialPageRoute(builder: (_) => const PlannerScreen()),
+                            MaterialPageRoute(
+                              builder: (_) => const PlannerScreen(),
+                            ),
                           ),
                           child: Padding(
                             padding: const EdgeInsets.all(14),
@@ -207,21 +235,28 @@ class HomeScreen extends StatelessWidget {
                               children: [
                                 Text(
                                   '${due.length}',
-                                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .headlineSmall
+                                      ?.copyWith(
                                         color: brightness == Brightness.dark
                                             ? AppColors.warningDark
                                             : AppColors.warningLight,
                                       ),
                                 ),
                                 const SizedBox(height: 2),
-                                Text('Due for revision', style: Theme.of(context).textTheme.bodySmall),
+                                Text(
+                                  'Due for revision',
+                                  style: Theme.of(context).textTheme.bodySmall,
+                                ),
                               ],
                             ),
                           ),
                         ),
                       ),
                     ),
-                  if (due.isNotEmpty && weak.isNotEmpty) const SizedBox(width: 10),
+                  if (due.isNotEmpty && weak.isNotEmpty)
+                    const SizedBox(width: 10),
                   if (weak.isNotEmpty)
                     Expanded(
                       child: Card(
@@ -229,7 +264,9 @@ class HomeScreen extends StatelessWidget {
                           borderRadius: BorderRadius.circular(14),
                           onTap: () => Navigator.push(
                             context,
-                            MaterialPageRoute(builder: (_) => const PlannerScreen()),
+                            MaterialPageRoute(
+                              builder: (_) => const PlannerScreen(),
+                            ),
                           ),
                           child: Padding(
                             padding: const EdgeInsets.all(14),
@@ -238,14 +275,20 @@ class HomeScreen extends StatelessWidget {
                               children: [
                                 Text(
                                   '${weak.length}',
-                                  style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .headlineSmall
+                                      ?.copyWith(
                                         color: brightness == Brightness.dark
                                             ? AppColors.dangerDark
                                             : AppColors.dangerLight,
                                       ),
                                 ),
                                 const SizedBox(height: 2),
-                                Text('High-priority / weak', style: Theme.of(context).textTheme.bodySmall),
+                                Text(
+                                  'High-priority / weak',
+                                  style: Theme.of(context).textTheme.bodySmall,
+                                ),
                               ],
                             ),
                           ),
@@ -265,71 +308,109 @@ class HomeScreen extends StatelessWidget {
                 onAction: () => app.setTab(1),
               ),
               const SizedBox(height: 8),
-              ...studyNext.take(5).map((node) => Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: Card(
-                      child: ListTile(
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                        title: Text(
-                          node.title,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500),
-                        ),
-                        subtitle: Padding(
-                          padding: const EdgeInsets.only(top: 4),
-                          child: Row(
-                            children: [
-                              if (node.priority != null) ...[
-                                PriorityBadge(priority: node.priority, compact: true),
-                                const SizedBox(width: 8),
-                              ],
-                              Expanded(
-                                child: Text(
-                                  syllabus.breadcrumbFor(node.id).length > 1
-                                      ? syllabus.breadcrumbFor(node.id)[syllabus.breadcrumbFor(node.id).length - 2].title
-                                      : Formatters.nodeTypeLabel(node.nodeType),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: Theme.of(context).textTheme.bodySmall,
-                                ),
-                              ),
-                            ],
+              ...studyNext
+                  .take(5)
+                  .map(
+                    (node) => Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: Card(
+                        child: ListTile(
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
                           ),
-                        ),
-                        trailing: const Icon(Icons.chevron_right_rounded, size: 20),
-                        onTap: () => Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => TopicWorkspaceScreen(nodeId: node.id),
+                          title: Text(
+                            node.title,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(context).textTheme.bodyMedium
+                                ?.copyWith(fontWeight: FontWeight.w500),
+                          ),
+                          subtitle: Padding(
+                            padding: const EdgeInsets.only(top: 4),
+                            child: Row(
+                              children: [
+                                if (node.priority != null) ...[
+                                  PriorityBadge(
+                                    priority: node.priority,
+                                    compact: true,
+                                  ),
+                                  const SizedBox(width: 8),
+                                ],
+                                Expanded(
+                                  child: Text(
+                                    syllabus.breadcrumbFor(node.id).length > 1
+                                        ? syllabus
+                                              .breadcrumbFor(node.id)[syllabus
+                                                      .breadcrumbFor(node.id)
+                                                      .length -
+                                                  2]
+                                              .title
+                                        : Formatters.nodeTypeLabel(
+                                            node.nodeType,
+                                          ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodySmall,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          trailing: const Icon(
+                            Icons.chevron_right_rounded,
+                            size: 20,
+                          ),
+                          onTap: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) =>
+                                  TopicWorkspaceScreen(nodeId: node.id),
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  )),
+                  ),
             ],
 
             if (recent.isNotEmpty) ...[
               const SizedBox(height: 12),
               const _SectionHeader(title: 'Recently Opened'),
               const SizedBox(height: 8),
-              ...recent.take(4).map((node) => Padding(
-                    padding: const EdgeInsets.only(bottom: 6),
-                    child: Card(
-                      child: ListTile(
-                        dense: true,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                        leading: const Icon(Icons.history_rounded, size: 18),
-                        title: Text(node.title, maxLines: 1, overflow: TextOverflow.ellipsis),
-                        subtitle: Text(Formatters.relative(node.lastOpenedAt),
-                            style: Theme.of(context).textTheme.bodySmall),
-                        onTap: () => Navigator.push(
-                          context,
-                          MaterialPageRoute(builder: (_) => TopicWorkspaceScreen(nodeId: node.id)),
+              ...recent
+                  .take(4)
+                  .map(
+                    (node) => Padding(
+                      padding: const EdgeInsets.only(bottom: 6),
+                      child: Card(
+                        child: ListTile(
+                          dense: true,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          leading: const Icon(Icons.history_rounded, size: 18),
+                          title: Text(
+                            node.title,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                          subtitle: Text(
+                            Formatters.relative(node.lastOpenedAt),
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
+                          onTap: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) =>
+                                  TopicWorkspaceScreen(nodeId: node.id),
+                            ),
+                          ),
                         ),
                       ),
                     ),
-                  )),
+                  ),
             ],
           ],
         ),
@@ -361,7 +442,12 @@ class _ProgressRow extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 5),
-        FinxProgressBar(stats: stats, height: 5, showCounts: false, color: color),
+        FinxProgressBar(
+          stats: stats,
+          height: 5,
+          showCounts: false,
+          color: color,
+        ),
       ],
     );
   }

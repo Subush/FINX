@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:sqflite/sqflite.dart';
 
 import '../../core/utils/formatters.dart';
@@ -50,7 +51,12 @@ class SyllabusRepository {
 
   Future<HierarchyNode?> getNode(String id) async {
     final db = await _db;
-    final rows = await db.query('hierarchy_nodes', where: 'id = ?', whereArgs: [id], limit: 1);
+    final rows = await db.query(
+      'hierarchy_nodes',
+      where: 'id = ?',
+      whereArgs: [id],
+      limit: 1,
+    );
     if (rows.isEmpty) return null;
     return HierarchyNode.fromMap(rows.first);
   }
@@ -69,13 +75,18 @@ class SyllabusRepository {
       'SELECT COALESCE(MAX(order_index), -1) as max_idx FROM hierarchy_nodes WHERE parent_id IS ?',
       [parentId],
     );
-    final nextOrder = ((maxOrderRes.first['max_idx'] as num?)?.toInt() ?? -1) + 1;
+    final nextOrder =
+        ((maxOrderRes.first['max_idx'] as num?)?.toInt() ?? -1) + 1;
     final node = HierarchyNode(
       id: IdGen.next('node'),
       parentId: parentId,
-      nodeType: nodeType.trim().isEmpty ? 'topic' : nodeType.trim().toLowerCase(),
+      nodeType: nodeType.trim().isEmpty
+          ? 'topic'
+          : nodeType.trim().toLowerCase(),
       title: title.trim(),
-      description: (description != null && description.trim().isNotEmpty) ? description.trim() : null,
+      description: (description != null && description.trim().isNotEmpty)
+          ? description.trim()
+          : null,
       orderIndex: nextOrder,
       priority: (priority != null && priority.isNotEmpty) ? priority : null,
       status: 'not_started',
@@ -98,7 +109,11 @@ class SyllabusRepository {
     );
   }
 
-  Future<void> updateStatus(String nodeId, String status, {List<int>? revisionIntervalsDays}) async {
+  Future<void> updateStatus(
+    String nodeId,
+    String status, {
+    List<int>? revisionIntervalsDays,
+  }) async {
     final db = await _db;
     final now = DateTime.now().toUtc();
     final existing = await getNode(nodeId);
@@ -109,7 +124,8 @@ class SyllabusRepository {
     if (status == 'needs_revision') {
       nextRev = now.add(const Duration(days: 1)).toIso8601String();
     } else if (status == 'well_prepared' || status == 'completed') {
-      final intervals = (revisionIntervalsDays != null && revisionIntervalsDays.isNotEmpty)
+      final intervals =
+          (revisionIntervalsDays != null && revisionIntervalsDays.isNotEmpty)
           ? revisionIntervalsDays
           : const [1, 3, 7, 14, 30];
       final days = intervals[revCount.clamp(0, intervals.length - 1)];
@@ -123,7 +139,9 @@ class SyllabusRepository {
         'status': status,
         'next_revision_at': nextRev,
         'revision_count': revCount,
-        'last_studied_at': status == 'not_started' ? existing.lastStudiedAt : now.toIso8601String(),
+        'last_studied_at': status == 'not_started'
+            ? existing.lastStudiedAt
+            : now.toIso8601String(),
         'updated_at': now.toIso8601String(),
       },
       where: 'id = ?',
@@ -157,7 +175,10 @@ class SyllabusRepository {
     final db = await _db;
     // Cycle guard: ensure newParentId is not a descendant of nodeId.
     if (newParentId != null) {
-      final all = await getAllNodes(includeArchived: true, includeDeleted: true);
+      final all = await getAllNodes(
+        includeArchived: true,
+        includeDeleted: true,
+      );
       final parentById = {for (final n in all) n.id: n.parentId};
       String? cursor = newParentId;
       while (cursor != null) {
@@ -199,12 +220,18 @@ class SyllabusRepository {
   }
 
   /// Duplicate a node (and optionally its entire subtree) with fresh IDs and zero fake progress.
-  Future<HierarchyNode?> duplicateNode(String nodeId, {bool includeChildren = true}) async {
+  Future<HierarchyNode?> duplicateNode(
+    String nodeId, {
+    bool includeChildren = true,
+  }) async {
     final original = await getNode(nodeId);
     if (original == null) return null;
     final db = await _db;
     final now = Formatters.nowIso();
-    final all = await getAllNodes(includeArchived: false, includeDeleted: false);
+    final all = await getAllNodes(
+      includeArchived: false,
+      includeDeleted: false,
+    );
     final childrenMap = <String, List<HierarchyNode>>{};
     for (final n in all) {
       if (n.parentId != null) {
@@ -214,7 +241,11 @@ class SyllabusRepository {
 
     HierarchyNode? rootCopy;
     await db.transaction((txn) async {
-      Future<void> cloneSubtree(HierarchyNode src, String? newParentId, bool isRoot) async {
+      Future<void> cloneSubtree(
+        HierarchyNode src,
+        String? newParentId,
+        bool isRoot,
+      ) async {
         final copy = HierarchyNode(
           id: IdGen.next('node'),
           parentId: newParentId,
@@ -270,6 +301,7 @@ class SyllabusRepository {
         collect(cid);
       }
     }
+
     collect(nodeId);
     final now = Formatters.nowIso();
     await db.transaction((txn) async {
@@ -310,8 +342,20 @@ class SyllabusRepository {
 
   Future<void> permanentlyDeleteNode(String nodeId) async {
     final db = await _db;
-    await db.delete('hierarchy_nodes', where: 'id = ?', whereArgs: [nodeId]);
-    await db.delete('question_node_links', where: 'node_id = ?', whereArgs: [nodeId]);
+    await db.transaction((txn) async {
+      await txn.delete(
+        'question_node_links',
+        where: 'node_id = ?',
+        whereArgs: [nodeId],
+      );
+      await txn.delete(
+        'entity_tags',
+        where: 'entity_type = ? AND entity_id = ?',
+        whereArgs: ['node', nodeId],
+      );
+      await txn.delete('checklists', where: 'node_id = ?', whereArgs: [nodeId]);
+      await txn.delete('hierarchy_nodes', where: 'id = ?', whereArgs: [nodeId]);
+    });
   }
 
   Future<bool> restoreOriginalFromArchive(String nodeId) async {
@@ -392,9 +436,19 @@ class SyllabusRepository {
   Future<TagItem> createTag(String name, {String colorHex = '#64A6AB'}) async {
     final db = await _db;
     final clean = name.trim();
-    final existing = await db.query('tags', where: 'LOWER(name) = LOWER(?)', whereArgs: [clean], limit: 1);
+    final existing = await db.query(
+      'tags',
+      where: 'LOWER(name) = LOWER(?)',
+      whereArgs: [clean],
+      limit: 1,
+    );
     if (existing.isNotEmpty) return TagItem.fromMap(existing.first);
-    final tag = TagItem(id: IdGen.next('tag'), name: clean, colorHex: colorHex, createdAt: Formatters.nowIso());
+    final tag = TagItem(
+      id: IdGen.next('tag'),
+      name: clean,
+      colorHex: colorHex,
+      createdAt: Formatters.nowIso(),
+    );
     await db.insert('tags', tag.toMap());
     return tag;
   }
@@ -422,19 +476,23 @@ class SyllabusRepository {
     if (sourceTagId == targetTagId) return;
     final db = await _db;
     await db.transaction((txn) async {
-      final rows = await txn.query('entity_tags', where: 'tag_id = ?', whereArgs: [sourceTagId]);
+      final rows = await txn.query(
+        'entity_tags',
+        where: 'tag_id = ?',
+        whereArgs: [sourceTagId],
+      );
       for (final r in rows) {
-        await txn.insert(
-          'entity_tags',
-          {
-            'tag_id': targetTagId,
-            'entity_type': r['entity_type'],
-            'entity_id': r['entity_id'],
-          },
-          conflictAlgorithm: ConflictAlgorithm.ignore,
-        );
+        await txn.insert('entity_tags', {
+          'tag_id': targetTagId,
+          'entity_type': r['entity_type'],
+          'entity_id': r['entity_id'],
+        }, conflictAlgorithm: ConflictAlgorithm.ignore);
       }
-      await txn.delete('entity_tags', where: 'tag_id = ?', whereArgs: [sourceTagId]);
+      await txn.delete(
+        'entity_tags',
+        where: 'tag_id = ?',
+        whereArgs: [sourceTagId],
+      );
       await txn.delete('tags', where: 'id = ?', whereArgs: [sourceTagId]);
     });
   }
@@ -459,42 +517,36 @@ class SyllabusRepository {
     return map;
   }
 
-  Future<Map<String, Map<String, int>>> getTagUsageCounts() async {
+  Future<List<TagItem>> getTagsForEntity(
+    String entityType,
+    String entityId,
+  ) async {
     final db = await _db;
-    final rows = await db.rawQuery('''
-      SELECT tag_id, entity_type, COUNT(*) AS cnt
-      FROM entity_tags
-      GROUP BY tag_id, entity_type
-    ''');
-    final result = <String, Map<String, int>>{};
-    for (final r in rows) {
-      final tid = r['tag_id'] as String;
-      final et = r['entity_type'] as String;
-      final cnt = (r['cnt'] as num?)?.toInt() ?? 0;
-      result.putIfAbsent(tid, () => <String, int>{})[et] = cnt;
-    }
-    return result;
-  }
-
-  Future<List<TagItem>> getTagsForEntity(String entityType, String entityId) async {
-    final db = await _db;
-    final rows = await db.rawQuery('''
+    final rows = await db.rawQuery(
+      '''
       SELECT t.* FROM tags t
       INNER JOIN entity_tags et ON et.tag_id = t.id
       WHERE et.entity_type = ? AND et.entity_id = ?
       ORDER BY t.name COLLATE NOCASE ASC
-    ''', [entityType, entityId]);
+    ''',
+      [entityType, entityId],
+    );
     return rows.map(TagItem.fromMap).toList();
   }
 
-  Future<void> setEntityTag(String tagId, String entityType, String entityId, bool attach) async {
+  Future<void> setEntityTag(
+    String tagId,
+    String entityType,
+    String entityId,
+    bool attach,
+  ) async {
     final db = await _db;
     if (attach) {
-      await db.insert(
-        'entity_tags',
-        {'tag_id': tagId, 'entity_type': entityType, 'entity_id': entityId},
-        conflictAlgorithm: ConflictAlgorithm.ignore,
-      );
+      await db.insert('entity_tags', {
+        'tag_id': tagId,
+        'entity_type': entityType,
+        'entity_id': entityId,
+      }, conflictAlgorithm: ConflictAlgorithm.ignore);
     } else {
       await db.delete(
         'entity_tags',
@@ -527,7 +579,9 @@ class SyllabusRepository {
         final node = HierarchyNode(
           id: IdGen.next('node'),
           parentId: parentId,
-          nodeType: nodeType.trim().isEmpty ? 'subtopic' : nodeType.trim().toLowerCase(),
+          nodeType: nodeType.trim().isEmpty
+              ? 'subtopic'
+              : nodeType.trim().toLowerCase(),
           title: t,
           orderIndex: nextOrder++,
           priority: (priority != null && priority.isNotEmpty) ? priority : null,
@@ -538,11 +592,11 @@ class SyllabusRepository {
         );
         await txn.insert('hierarchy_nodes', node.toMap());
         for (final tid in tagIds) {
-          await txn.insert(
-            'entity_tags',
-            {'tag_id': tid, 'entity_type': 'node', 'entity_id': node.id},
-            conflictAlgorithm: ConflictAlgorithm.ignore,
-          );
+          await txn.insert('entity_tags', {
+            'tag_id': tid,
+            'entity_type': 'node',
+            'entity_id': node.id,
+          }, conflictAlgorithm: ConflictAlgorithm.ignore);
         }
         created.add(node);
       }
@@ -550,7 +604,10 @@ class SyllabusRepository {
     return created;
   }
 
-  Future<void> bulkUpdatePriority(List<String> nodeIds, String? priority) async {
+  Future<void> bulkUpdatePriority(
+    List<String> nodeIds,
+    String? priority,
+  ) async {
     if (nodeIds.isEmpty) return;
     final db = await _db;
     final now = Formatters.nowIso();
@@ -599,6 +656,7 @@ class SyllabusRepository {
         collect(cid);
       }
     }
+
     for (final id in nodeIds) {
       collect(id);
     }
@@ -615,7 +673,10 @@ class SyllabusRepository {
     });
   }
 
-  Future<int> deleteChildrenOf(String parentId, {bool permanent = false}) async {
+  Future<int> deleteChildrenOf(
+    String parentId, {
+    bool permanent = false,
+  }) async {
     final db = await _db;
     final all = await getAllNodes(includeArchived: true, includeDeleted: false);
     final childrenMap = <String, List<String>>{};
@@ -631,6 +692,7 @@ class SyllabusRepository {
         collect(cid);
       }
     }
+
     for (final cid in childrenMap[parentId] ?? const <String>[]) {
       collect(cid);
     }
@@ -640,8 +702,16 @@ class SyllabusRepository {
       for (final id in toDelete) {
         if (permanent) {
           await txn.delete('hierarchy_nodes', where: 'id = ?', whereArgs: [id]);
-          await txn.delete('question_node_links', where: 'node_id = ?', whereArgs: [id]);
-          await txn.delete('entity_tags', where: 'entity_type = ? AND entity_id = ?', whereArgs: ['node', id]);
+          await txn.delete(
+            'question_node_links',
+            where: 'node_id = ?',
+            whereArgs: [id],
+          );
+          await txn.delete(
+            'entity_tags',
+            where: 'entity_type = ? AND entity_id = ?',
+            whereArgs: ['node', id],
+          );
         } else {
           await txn.update(
             'hierarchy_nodes',
@@ -660,19 +730,25 @@ class SyllabusRepository {
     final db = await _db;
     final now = Formatters.nowIso();
     if (permanent) {
-      final count = (await db.rawQuery('SELECT COUNT(*) AS c FROM hierarchy_nodes')).first['c'] as int;
+      final count =
+          (await db.rawQuery('SELECT COUNT(*) AS c FROM hierarchy_nodes'))
+                  .first['c']
+              as int;
       await db.transaction((txn) async {
         await txn.delete('hierarchy_nodes');
         await txn.delete('question_node_links');
-        await txn.delete('entity_tags', where: 'entity_type = ?', whereArgs: ['node']);
+        await txn.delete(
+          'entity_tags',
+          where: 'entity_type = ?',
+          whereArgs: ['node'],
+        );
       });
       return count;
     } else {
-      return db.update(
-        'hierarchy_nodes',
-        {'deleted_at': now, 'updated_at': now},
-        where: 'deleted_at IS NULL',
-      );
+      return db.update('hierarchy_nodes', {
+        'deleted_at': now,
+        'updated_at': now,
+      }, where: 'deleted_at IS NULL');
     }
   }
 

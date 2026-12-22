@@ -41,13 +41,17 @@ class PlannerScreen extends StatelessWidget {
             tooltip: 'Send revision reminder',
             icon: const Icon(Icons.notifications_outlined),
             onPressed: () async {
-              await NotificationService.instance.showRevisionReminder(dueCount: totalDue);
+              await NotificationService.instance.showRevisionReminder(
+                dueCount: totalDue,
+              );
               if (context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text(totalDue == 0
-                        ? 'No revisions due today.'
-                        : 'Reminder sent for $totalDue due item(s).'),
+                    content: Text(
+                      totalDue == 0
+                          ? 'No revisions due today.'
+                          : 'Reminder sent for $totalDue due item(s).',
+                    ),
                   ),
                 );
               }
@@ -67,7 +71,10 @@ class PlannerScreen extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      Text('Study Goals', style: Theme.of(context).textTheme.titleSmall),
+                      Text(
+                        'Study Goals',
+                        style: Theme.of(context).textTheme.titleSmall,
+                      ),
                       const Spacer(),
                       TextButton(
                         onPressed: () => _editGoals(context, app),
@@ -76,20 +83,30 @@ class PlannerScreen extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 8),
-                  Text('Daily · ${Formatters.durationFromSeconds(study.todaySeconds)} / ${Formatters.durationFromSeconds(dailyGoalSec)}',
-                      style: Theme.of(context).textTheme.bodySmall),
+                  Text(
+                    'Daily · ${Formatters.durationFromSeconds(study.todaySeconds)} / ${Formatters.durationFromSeconds(dailyGoalSec)}',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
                   const SizedBox(height: 6),
                   FinxProgressBar(
-                    stats: ProgressStats(total: dailyGoalSec, completed: study.todaySeconds.clamp(0, dailyGoalSec)),
+                    stats: ProgressStats(
+                      total: dailyGoalSec,
+                      completed: study.todaySeconds.clamp(0, dailyGoalSec),
+                    ),
                     height: 5,
                     showCounts: false,
                   ),
                   const SizedBox(height: 14),
-                  Text('Weekly · ${Formatters.durationFromSeconds(study.weekSeconds)} / ${Formatters.durationFromSeconds(weeklyGoalSec)}',
-                      style: Theme.of(context).textTheme.bodySmall),
+                  Text(
+                    'Weekly · ${Formatters.durationFromSeconds(study.weekSeconds)} / ${Formatters.durationFromSeconds(weeklyGoalSec)}',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
                   const SizedBox(height: 6),
                   FinxProgressBar(
-                    stats: ProgressStats(total: weeklyGoalSec, completed: study.weekSeconds.clamp(0, weeklyGoalSec)),
+                    stats: ProgressStats(
+                      total: weeklyGoalSec,
+                      completed: study.weekSeconds.clamp(0, weeklyGoalSec),
+                    ),
                     height: 5,
                     showCounts: false,
                   ),
@@ -104,7 +121,9 @@ class PlannerScreen extends StatelessWidget {
             child: SwitchListTile(
               title: const Text('Daily Revision Digest'),
               subtitle: Text(
-                app.dailyDigestEnabled ? 'Daily offline reminder at $digestTimeStr' : 'Off — tap time to configure',
+                app.dailyDigestEnabled
+                    ? 'Daily offline reminder at $digestTimeStr'
+                    : 'Off — tap time to configure',
               ),
               value: app.dailyDigestEnabled,
               secondary: IconButton(
@@ -113,7 +132,10 @@ class PlannerScreen extends StatelessWidget {
                 onPressed: () async {
                   final picked = await showTimePicker(
                     context: context,
-                    initialTime: TimeOfDay(hour: app.dailyDigestHour, minute: app.dailyDigestMinute),
+                    initialTime: TimeOfDay(
+                      hour: app.dailyDigestHour,
+                      minute: app.dailyDigestMinute,
+                    ),
                   );
                   if (picked != null) {
                     await app.setDailyDigest(
@@ -125,13 +147,17 @@ class PlannerScreen extends StatelessWidget {
                   }
                 },
               ),
-              onChanged: (v) => app.setDailyDigest(enabled: v, dueCount: totalDue),
+              onChanged: (v) =>
+                  app.setDailyDigest(enabled: v, dueCount: totalDue),
             ),
           ),
           const SizedBox(height: 18),
 
           // Due Syllabus Topics (tracked independently from PYQs)
-          Text('Due Syllabus Topics (${dueTopics.length})', style: Theme.of(context).textTheme.titleSmall),
+          Text(
+            'Due Syllabus Topics (${dueTopics.length})',
+            style: Theme.of(context).textTheme.titleSmall,
+          ),
           const SizedBox(height: 8),
           if (dueTopics.isEmpty)
             Card(
@@ -144,63 +170,94 @@ class PlannerScreen extends StatelessWidget {
               ),
             )
           else
-            ...dueTopics.take(15).map((n) => Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: Card(
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(14, 10, 10, 8),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          InkWell(
-                            onTap: () => Navigator.push(
-                              context,
-                              MaterialPageRoute(builder: (_) => TopicWorkspaceScreen(nodeId: n.id)),
+            ...dueTopics
+                .take(15)
+                .map(
+                  (n) => Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Card(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(14, 10, 10, 8),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            InkWell(
+                              onTap: () => Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) =>
+                                      TopicWorkspaceScreen(nodeId: n.id),
+                                ),
+                              ),
+                              child: Row(
+                                children: [
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          n.title,
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                        Text(
+                                          'Due ${Formatters.shortDate(n.nextRevisionAt)}',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodySmall,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  const Icon(
+                                    Icons.chevron_right_rounded,
+                                    size: 18,
+                                  ),
+                                ],
+                              ),
                             ),
-                            child: Row(
+                            const SizedBox(height: 6),
+                            Row(
                               children: [
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Text(n.title, maxLines: 2, overflow: TextOverflow.ellipsis),
-                                      Text('Due ${Formatters.shortDate(n.nextRevisionAt)}',
-                                          style: Theme.of(context).textTheme.bodySmall),
-                                    ],
+                                TextButton.icon(
+                                  icon: const Icon(
+                                    Icons.check_rounded,
+                                    size: 16,
+                                  ),
+                                  label: const Text('Mark Revised'),
+                                  onPressed: () => syllabus.updateStatus(
+                                    n.id,
+                                    'completed',
+                                    intervals: app.revisionIntervals,
                                   ),
                                 ),
-                                const Icon(Icons.chevron_right_rounded, size: 18),
+                                TextButton.icon(
+                                  icon: const Icon(
+                                    Icons.snooze_rounded,
+                                    size: 16,
+                                  ),
+                                  label: const Text('Snooze 1d'),
+                                  onPressed: () => syllabus.snoozeNodeRevision(
+                                    n.id,
+                                    const Duration(days: 1),
+                                  ),
+                                ),
                               ],
                             ),
-                          ),
-                          const SizedBox(height: 6),
-                          Row(
-                            children: [
-                              TextButton.icon(
-                                icon: const Icon(Icons.check_rounded, size: 16),
-                                label: const Text('Mark Revised'),
-                                onPressed: () => syllabus.updateStatus(
-                                  n.id,
-                                  'completed',
-                                  intervals: app.revisionIntervals,
-                                ),
-                              ),
-                              TextButton.icon(
-                                icon: const Icon(Icons.snooze_rounded, size: 16),
-                                label: const Text('Snooze 1d'),
-                                onPressed: () => syllabus.snoozeNodeRevision(n.id, const Duration(days: 1)),
-                              ),
-                            ],
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                )),
+                ),
           const SizedBox(height: 18),
 
           // Due PYQs (separate section — zero double-counting)
-          Text('Due PYQs (${duePyqs.length})', style: Theme.of(context).textTheme.titleSmall),
+          Text(
+            'Due PYQs (${duePyqs.length})',
+            style: Theme.of(context).textTheme.titleSmall,
+          ),
           const SizedBox(height: 8),
           if (duePyqs.isEmpty)
             Card(
@@ -213,109 +270,173 @@ class PlannerScreen extends StatelessWidget {
               ),
             )
           else
-            ...duePyqs.take(15).map((q) => Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: Card(
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(14, 10, 10, 8),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          InkWell(
-                            onTap: () => Navigator.push(
-                              context,
-                              MaterialPageRoute(builder: (_) => QuestionEditorScreen(existing: q)),
-                            ),
-                            child: Row(
-                              children: [
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Text(q.questionText, maxLines: 2, overflow: TextOverflow.ellipsis),
-                                      Text('Due ${Formatters.shortDate(q.nextRevisionAt)}',
-                                          style: Theme.of(context).textTheme.bodySmall),
-                                    ],
-                                  ),
+            ...duePyqs
+                .take(15)
+                .map(
+                  (q) => Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Card(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(14, 10, 10, 8),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            InkWell(
+                              onTap: () => Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) =>
+                                      QuestionEditorScreen(existing: q),
                                 ),
-                                const Icon(Icons.chevron_right_rounded, size: 18),
+                              ),
+                              child: Row(
+                                children: [
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          q.questionText,
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                        Text(
+                                          'Due ${Formatters.shortDate(q.nextRevisionAt)}',
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .bodySmall,
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  const Icon(
+                                    Icons.chevron_right_rounded,
+                                    size: 18,
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Row(
+                              children: [
+                                TextButton.icon(
+                                  icon: const Icon(
+                                    Icons.check_rounded,
+                                    size: 16,
+                                  ),
+                                  label: const Text('Mark Revised'),
+                                  onPressed: () async {
+                                    final intervals = app.revisionIntervals;
+                                    final days =
+                                        intervals[q.revisionCount.clamp(
+                                          0,
+                                          intervals.length - 1,
+                                        )];
+                                    final nextDt = DateTime.now().add(
+                                      Duration(days: days),
+                                    );
+                                    await pyq.updateRevision(
+                                      q.id,
+                                      nextRevisionAt: nextDt
+                                          .toUtc()
+                                          .toIso8601String(),
+                                      revisionCount: q.revisionCount + 1,
+                                    );
+                                    await NotificationService.instance
+                                        .scheduleRevisionNotification(
+                                          id: NotificationService.stableIdForEntity(
+                                            q.id,
+                                          ),
+                                          title: 'PYQ Revision Due',
+                                          body: q.questionText,
+                                          scheduledAt: nextDt,
+                                        );
+                                  },
+                                ),
+                                TextButton.icon(
+                                  icon: const Icon(
+                                    Icons.snooze_rounded,
+                                    size: 16,
+                                  ),
+                                  label: const Text('Snooze 1d'),
+                                  onPressed: () async {
+                                    final nextDt = DateTime.now().add(
+                                      const Duration(days: 1),
+                                    );
+                                    await pyq.updateRevision(
+                                      q.id,
+                                      nextRevisionAt: nextDt
+                                          .toUtc()
+                                          .toIso8601String(),
+                                    );
+                                    await NotificationService.instance
+                                        .scheduleRevisionNotification(
+                                          id: NotificationService.stableIdForEntity(
+                                            q.id,
+                                          ),
+                                          title: 'PYQ Revision Due',
+                                          body: q.questionText,
+                                          scheduledAt: nextDt,
+                                        );
+                                  },
+                                ),
                               ],
                             ),
-                          ),
-                          const SizedBox(height: 6),
-                          Row(
-                            children: [
-                              TextButton.icon(
-                                icon: const Icon(Icons.check_rounded, size: 16),
-                                label: const Text('Mark Revised'),
-                                onPressed: () async {
-                                  final intervals = app.revisionIntervals;
-                                  final days = intervals[q.revisionCount.clamp(0, intervals.length - 1)];
-                                  final nextDt = DateTime.now().add(Duration(days: days));
-                                  await pyq.updateRevision(
-                                    q.id,
-                                    nextRevisionAt: nextDt.toUtc().toIso8601String(),
-                                    revisionCount: q.revisionCount + 1,
-                                  );
-                                  await NotificationService.instance.scheduleRevisionNotification(
-                                    id: NotificationService.stableIdForEntity(q.id),
-                                    title: 'PYQ Revision Due',
-                                    body: q.questionText,
-                                    scheduledAt: nextDt,
-                                  );
-                                },
-                              ),
-                              TextButton.icon(
-                                icon: const Icon(Icons.snooze_rounded, size: 16),
-                                label: const Text('Snooze 1d'),
-                                onPressed: () async {
-                                  final nextDt = DateTime.now().add(const Duration(days: 1));
-                                  await pyq.updateRevision(
-                                    q.id,
-                                    nextRevisionAt: nextDt.toUtc().toIso8601String(),
-                                  );
-                                  await NotificationService.instance.scheduleRevisionNotification(
-                                    id: NotificationService.stableIdForEntity(q.id),
-                                    title: 'PYQ Revision Due',
-                                    body: q.questionText,
-                                    scheduledAt: nextDt,
-                                  );
-                                },
-                              ),
-                            ],
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                )),
+                ),
           const SizedBox(height: 18),
 
-          Text('Weak / High-Priority Topics (${weak.length})', style: Theme.of(context).textTheme.titleSmall),
+          Text(
+            'Weak / High-Priority Topics (${weak.length})',
+            style: Theme.of(context).textTheme.titleSmall,
+          ),
           const SizedBox(height: 8),
-          ...weak.take(15).map((n) => Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: Card(
-                  child: ListTile(
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                    title: Text(n.title, maxLines: 2, overflow: TextOverflow.ellipsis),
-                    subtitle: Row(
-                      children: [
-                        if (n.priority != null) ...[
-                          PriorityBadge(priority: n.priority, compact: true),
-                          const SizedBox(width: 8),
+          ...weak
+              .take(15)
+              .map(
+                (n) => Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Card(
+                    child: ListTile(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      title: Text(
+                        n.title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      subtitle: Row(
+                        children: [
+                          if (n.priority != null) ...[
+                            PriorityBadge(priority: n.priority, compact: true),
+                            const SizedBox(width: 8),
+                          ],
+                          Text(
+                            n.status.replaceAll('_', ' '),
+                            style: Theme.of(context).textTheme.bodySmall,
+                          ),
                         ],
-                        Text(n.status.replaceAll('_', ' '), style: Theme.of(context).textTheme.bodySmall),
-                      ],
-                    ),
-                    trailing: const Icon(Icons.chevron_right_rounded, size: 18),
-                    onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (_) => TopicWorkspaceScreen(nodeId: n.id)),
+                      ),
+                      trailing: const Icon(
+                        Icons.chevron_right_rounded,
+                        size: 18,
+                      ),
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => TopicWorkspaceScreen(nodeId: n.id),
+                        ),
+                      ),
                     ),
                   ),
                 ),
-              )),
+              ),
         ],
       ),
     );
@@ -324,37 +445,53 @@ class PlannerScreen extends StatelessWidget {
   Future<void> _editGoals(BuildContext context, AppController app) async {
     final dCtrl = TextEditingController(text: '${app.dailyGoalMinutes}');
     final wCtrl = TextEditingController(text: '${app.weeklyGoalMinutes}');
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Study Goals'),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(
-              controller: dCtrl,
-              keyboardType: TextInputType.number,
-              decoration: const InputDecoration(labelText: 'Daily goal (minutes)'),
+    try {
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: const Text('Study Goals'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: dCtrl,
+                keyboardType: TextInputType.number,
+                decoration: const InputDecoration(
+                  labelText: 'Daily goal (minutes)',
+                ),
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: wCtrl,
+                keyboardType: TextInputType.number,
+                decoration: const InputDecoration(
+                  labelText: 'Weekly goal (minutes)',
+                ),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('Cancel'),
             ),
-            const SizedBox(height: 10),
-            TextField(
-              controller: wCtrl,
-              keyboardType: TextInputType.number,
-              decoration: const InputDecoration(labelText: 'Weekly goal (minutes)'),
+            FilledButton(
+              onPressed: () => Navigator.pop(ctx, true),
+              child: const Text('Save'),
             ),
           ],
         ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Save')),
-        ],
-      ),
-    );
-    if (ok == true) {
-      await app.setGoals(
-        dailyMinutes: int.tryParse(dCtrl.text.trim()) ?? app.dailyGoalMinutes,
-        weeklyMinutes: int.tryParse(wCtrl.text.trim()) ?? app.weeklyGoalMinutes,
       );
+      if (ok == true) {
+        await app.setGoals(
+          dailyMinutes: int.tryParse(dCtrl.text.trim()) ?? app.dailyGoalMinutes,
+          weeklyMinutes:
+              int.tryParse(wCtrl.text.trim()) ?? app.weeklyGoalMinutes,
+        );
+      }
+    } finally {
+      dCtrl.dispose();
+      wCtrl.dispose();
     }
   }
 }

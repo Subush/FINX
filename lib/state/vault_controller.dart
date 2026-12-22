@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 
 import '../core/utils/formatters.dart';
@@ -15,6 +17,7 @@ class VaultController extends ChangeNotifier {
   List<StudyNote> _notes = [];
   List<StudyNote> _deletedNotes = [];
   List<AttachmentItem> _attachments = [];
+  List<AttachmentItem> _deletedAttachments = [];
   List<SyncQueueItem> _syncItems = [];
   String? _lastSyncedAt;
   bool _syncing = false;
@@ -27,14 +30,16 @@ class VaultController extends ChangeNotifier {
   List<StudyNote> get notes => _notes;
   List<StudyNote> get deletedNotes => _deletedNotes;
   List<AttachmentItem> get attachments => _attachments;
+  List<AttachmentItem> get deletedAttachments => _deletedAttachments;
   List<SyncQueueItem> get syncItems => _syncItems;
   String? get lastSyncedAt => _lastSyncedAt;
   bool get syncing => _syncing;
   String? get syncMessage => _syncMessage;
   bool get loading => _loading && !_hasLoaded;
 
-  int get pendingSyncCount =>
-      _syncItems.where((i) => i.status == 'pending' || i.status == 'failed').length;
+  int get pendingSyncCount => _syncItems
+      .where((i) => i.status == 'pending' || i.status == 'failed')
+      .length;
   int get conflictCount =>
       _syncItems.where((i) => i.status == 'conflict').length;
 
@@ -53,6 +58,7 @@ class VaultController extends ChangeNotifier {
     _notes = await _repo.getAllNotes();
     _deletedNotes = await _repo.getDeletedNotes();
     _attachments = await _repo.getAllAttachments();
+    _deletedAttachments = await _repo.getDeletedAttachments();
     _syncItems = await _repo.getAllSyncItems();
     _lastSyncedAt = await _repo.getMeta('last_synced_at');
     _loading = false;
@@ -116,7 +122,10 @@ class VaultController extends ChangeNotifier {
     StudyNote? removed;
     if (idx != -1) {
       removed = _notes.removeAt(idx);
-      _deletedNotes = [removed.copyWith(deletedAt: Formatters.nowIso()), ..._deletedNotes];
+      _deletedNotes = [
+        removed.copyWith(deletedAt: Formatters.nowIso()),
+        ..._deletedNotes,
+      ];
       notifyListeners();
     }
     try {
@@ -149,15 +158,17 @@ class VaultController extends ChangeNotifier {
     String? practicalId,
     String? noteId,
   }) async {
+    final sha = await LocalStorageService.instance.computeSha256(sourcePath);
+    final existing = await _repo.findBySha256(sha);
+    if (existing != null) {
+      return (existing, true);
+    }
     final stored = await LocalStorageService.instance.importFile(
       sourcePath: sourcePath,
       folderRelPath: folderRelPath,
       preferredFileName: preferredFileName,
+      knownSha256: sha,
     );
-    final existing = await _repo.findBySha256(stored.sha256);
-    if (existing != null) {
-      return (existing, true);
-    }
     final record = LocalStorageService.instance.buildAttachmentRecord(
       stored: stored,
       category: category,
@@ -204,7 +215,10 @@ class VaultController extends ChangeNotifier {
     return record;
   }
 
-  Future<void> updateAttachment(AttachmentItem item, {bool enqueueSync = false}) async {
+  Future<void> updateAttachment(
+    AttachmentItem item, {
+    bool enqueueSync = false,
+  }) async {
     final idx = _attachments.indexWhere((a) => a.id == item.id);
     final previous = idx != -1 ? _attachments[idx] : null;
     final optimistic = item.copyWith(updatedAt: Formatters.nowIso());
@@ -233,6 +247,10 @@ class VaultController extends ChangeNotifier {
     AttachmentItem? removed;
     if (idx != -1) {
       removed = _attachments.removeAt(idx);
+      _deletedAttachments = [
+        removed.copyWith(deletedAt: Formatters.nowIso()),
+        ..._deletedAttachments,
+      ];
       notifyListeners();
     }
     try {
@@ -241,6 +259,29 @@ class VaultController extends ChangeNotifier {
       if (removed != null) await loadAll();
       _reportError('delete file', e);
     }
+  }
+
+  Future<void> restoreAttachment(String id) async {
+    await _repo.restoreAttachment(id);
+    await loadAll();
+  }
+
+  Future<void> permanentlyDeleteAttachment(String id) async {
+    final target =
+        _deletedAttachments.where((a) => a.id == id).firstOrNull ??
+        _attachments.where((a) => a.id == id).firstOrNull;
+    await _repo.permanentlyDeleteAttachment(id);
+    if (target != null && target.localPath.isNotEmpty) {
+      try {
+        final file = File(target.localPath);
+        if (await file.exists()) {
+          await file.delete();
+        }
+      } catch (_) {
+        // Non-fatal: DB record is already removed.
+      }
+    }
+    await loadAll();
   }
 
   Future<void> queueBackupUpload({
@@ -314,7 +355,10 @@ class VaultController extends ChangeNotifier {
           lastError: res.error,
         );
         if (item.entityType == 'attachment') {
-          await _repo.updateAttachmentSync(id: item.entityId, syncStatus: 'error');
+          await _repo.updateAttachmentSync(
+            id: item.entityId,
+            syncStatus: 'error',
+          );
         }
       }
     }
@@ -329,7 +373,8 @@ class VaultController extends ChangeNotifier {
     if (pending.isEmpty) {
       _syncMessage = 'Everything is up to date.';
     } else {
-      _syncMessage = 'Synced $okCount · Conflicts preserved: $conflictCount · Failed: $failCount';
+      _syncMessage =
+          'Synced $okCount · Conflicts preserved: $conflictCount · Failed: $failCount';
     }
     await loadAll();
   }

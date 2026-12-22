@@ -19,7 +19,6 @@ class StudyScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final pomo = context.watch<PomodoroController>();
     final pyq = context.watch<PyqController>();
     final prac = context.watch<PracticalController>();
     final study = context.watch<StudyController>();
@@ -39,64 +38,72 @@ class StudyScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 6, 16, 96),
         children: [
-          // Pomodoro hero card
-          Card(
-            child: InkWell(
-              borderRadius: BorderRadius.circular(14),
-              onTap: () => Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => const PomodoroScreen()),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(18),
-                child: Row(
-                  children: [
-                    SizedBox(
-                      width: 54,
-                      height: 54,
-                      child: Stack(
-                        alignment: Alignment.center,
-                        children: [
-                          CircularProgressIndicator(
-                            value: pomo.isVisible ? pomo.progress : 1,
-                            strokeWidth: 4,
-                            backgroundColor: scheme.outlineVariant.withValues(alpha: 0.4),
-                            valueColor: AlwaysStoppedAnimation<Color>(
-                              pomo.isVisible ? scheme.primary : scheme.outlineVariant,
+          // Pomodoro hero card (scoped Consumer so only this card ticks at 1 Hz)
+          Consumer<PomodoroController>(
+            builder: (context, pomo, _) => Card(
+              child: InkWell(
+                borderRadius: BorderRadius.circular(14),
+                onTap: () => Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const PomodoroScreen()),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(18),
+                  child: Row(
+                    children: [
+                      SizedBox(
+                        width: 54,
+                        height: 54,
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            CircularProgressIndicator(
+                              value: pomo.isVisible ? pomo.progress : 1,
+                              strokeWidth: 4,
+                              backgroundColor: scheme.outlineVariant.withValues(
+                                alpha: 0.4,
+                              ),
+                              valueColor: AlwaysStoppedAnimation<Color>(
+                                pomo.isVisible
+                                    ? scheme.primary
+                                    : scheme.outlineVariant,
+                              ),
                             ),
-                          ),
-                          Icon(
-                            pomo.isRunning ? Icons.pause_rounded : Icons.play_arrow_rounded,
-                            color: scheme.primary,
-                            size: 24,
-                          ),
-                        ],
+                            Icon(
+                              pomo.isRunning
+                                  ? Icons.pause_rounded
+                                  : Icons.play_arrow_rounded,
+                              color: scheme.primary,
+                              size: 24,
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    const SizedBox(width: 16),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            pomo.isVisible
-                                ? '${pomo.phaseLabel} · ${Formatters.timerClock(pomo.remainingSeconds)}'
-                                : 'Pomodoro Timer',
-                            style: Theme.of(context).textTheme.titleMedium,
-                          ),
-                          const SizedBox(height: 3),
-                          Text(
-                            pomo.linkedNodeTitle ??
-                                '${pomo.focusMinutes}m focus · ${pomo.shortBreakMinutes}m break · ${pomo.longBreakMinutes}m long',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: Theme.of(context).textTheme.bodySmall,
-                          ),
-                        ],
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              pomo.isVisible
+                                  ? '${pomo.phaseLabel} · ${Formatters.timerClock(pomo.remainingSeconds)}'
+                                  : 'Pomodoro Timer',
+                              style: Theme.of(context).textTheme.titleMedium,
+                            ),
+                            const SizedBox(height: 3),
+                            Text(
+                              pomo.linkedNodeTitle ??
+                                  '${pomo.focusMinutes}m focus · ${pomo.shortBreakMinutes}m break · ${pomo.longBreakMinutes}m long',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: Theme.of(context).textTheme.bodySmall,
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    const Icon(Icons.chevron_right_rounded, size: 20),
-                  ],
+                      const Icon(Icons.chevron_right_rounded, size: 20),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -136,9 +143,13 @@ class StudyScreen extends StatelessWidget {
           _ToolCard(
             icon: Icons.quiz_outlined,
             title: 'PYQ & Question Bank',
-            subtitle: '${pyq.questions.length} items across patterns, PYQs & personal collections',
+            subtitle:
+                '${pyq.questions.length} items across patterns, PYQs & personal collections',
             stats: pyq.overallProgress,
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PyqScreen())),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const PyqScreen()),
+            ),
           ),
           const SizedBox(height: 10),
 
@@ -146,16 +157,23 @@ class StudyScreen extends StatelessWidget {
             icon: Icons.psychology_outlined,
             title: 'Question-Only Recall',
             subtitle: 'Active recall practice — no auto-generated answers',
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const RecallPracticeScreen())),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const RecallPracticeScreen()),
+            ),
           ),
           const SizedBox(height: 10),
 
           _ToolCard(
             icon: Icons.biotech_outlined,
             title: 'Practicals & OSPE',
-            subtitle: '${prac.items.length} slides, spotters, graphs, media & applied tasks',
+            subtitle:
+                '${prac.items.length} slides, spotters, graphs, media & applied tasks',
             stats: prac.overallProgress,
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PracticalsScreen())),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const PracticalsScreen()),
+            ),
           ),
           const SizedBox(height: 10),
 
@@ -163,7 +181,10 @@ class StudyScreen extends StatelessWidget {
             icon: Icons.event_note_outlined,
             title: 'Planner & Revisions',
             subtitle: 'Goals, due revisions & weak-topic dashboard',
-            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PlannerScreen())),
+            onTap: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const PlannerScreen()),
+            ),
           ),
         ],
       ),
@@ -177,62 +198,84 @@ class StudyScreen extends StatelessWidget {
     String? selectedNodeId;
     final nodes = syllabus.leafTopics.take(150).toList();
 
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, setState) => AlertDialog(
-          title: const Text('Log Study Session'),
-          content: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                TextField(
-                  controller: minCtrl,
-                  keyboardType: TextInputType.number,
-                  decoration: const InputDecoration(labelText: 'Duration (minutes)'),
-                ),
-                const SizedBox(height: 10),
-                DropdownButtonFormField<String?>(
-                  initialValue: selectedNodeId,
-                  isExpanded: true,
-                  decoration: const InputDecoration(labelText: 'Topic (optional)'),
-                  items: [
-                    const DropdownMenuItem<String?>(value: null, child: Text('General study')),
-                    ...nodes.map((n) => DropdownMenuItem<String?>(
+    try {
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => StatefulBuilder(
+          builder: (ctx, setState) => AlertDialog(
+            title: const Text('Log Study Session'),
+            content: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  TextField(
+                    controller: minCtrl,
+                    keyboardType: TextInputType.number,
+                    decoration: const InputDecoration(
+                      labelText: 'Duration (minutes)',
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  DropdownButtonFormField<String?>(
+                    initialValue: selectedNodeId,
+                    isExpanded: true,
+                    decoration: const InputDecoration(
+                      labelText: 'Topic (optional)',
+                    ),
+                    items: [
+                      const DropdownMenuItem<String?>(
+                        value: null,
+                        child: Text('General study'),
+                      ),
+                      ...nodes.map(
+                        (n) => DropdownMenuItem<String?>(
                           value: n.id,
                           child: Text(n.title, overflow: TextOverflow.ellipsis),
-                        )),
-                  ],
-                  onChanged: (v) => setState(() => selectedNodeId = v),
-                ),
-                const SizedBox(height: 10),
-                TextField(
-                  controller: noteCtrl,
-                  decoration: const InputDecoration(labelText: 'Note (optional)'),
-                ),
-              ],
+                        ),
+                      ),
+                    ],
+                    onChanged: (v) => setState(() => selectedNodeId = v),
+                  ),
+                  const SizedBox(height: 10),
+                  TextField(
+                    controller: noteCtrl,
+                    decoration: const InputDecoration(
+                      labelText: 'Note (optional)',
+                    ),
+                  ),
+                ],
+              ),
             ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(ctx, false),
+                child: const Text('Cancel'),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(ctx, true),
+                child: const Text('Save'),
+              ),
+            ],
           ),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
-            FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Save')),
-          ],
         ),
-      ),
-    );
+      );
 
-    if (ok == true && context.mounted) {
-      final mins = int.tryParse(minCtrl.text.trim()) ?? 0;
-      if (mins > 0) {
-        await context.read<StudyController>().logManualSession(
-              nodeId: selectedNodeId,
-              minutes: mins,
-              note: noteCtrl.text.trim().isEmpty ? null : noteCtrl.text.trim(),
-            );
-        if (context.mounted) {
-          await context.read<SyllabusController>().loadAll();
+      if (ok == true && context.mounted) {
+        final mins = int.tryParse(minCtrl.text.trim()) ?? 0;
+        if (mins > 0) {
+          await context.read<StudyController>().logManualSession(
+            nodeId: selectedNodeId,
+            minutes: mins,
+            note: noteCtrl.text.trim().isEmpty ? null : noteCtrl.text.trim(),
+          );
+          if (context.mounted) {
+            await context.read<SyllabusController>().loadAll();
+          }
         }
       }
+    } finally {
+      minCtrl.dispose();
+      noteCtrl.dispose();
     }
   }
 }
@@ -301,9 +344,15 @@ class _ToolCard extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(title, style: Theme.of(context).textTheme.titleSmall),
+                        Text(
+                          title,
+                          style: Theme.of(context).textTheme.titleSmall,
+                        ),
                         const SizedBox(height: 2),
-                        Text(subtitle, style: Theme.of(context).textTheme.bodySmall),
+                        Text(
+                          subtitle,
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
                       ],
                     ),
                   ),

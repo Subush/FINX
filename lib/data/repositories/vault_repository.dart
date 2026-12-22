@@ -11,7 +11,11 @@ class VaultRepository {
   Future<Database> get _db => AppDatabase.instance.database;
 
   // Notes
-  Future<List<StudyNote>> getAllNotes({String? nodeId, String? questionId, String? practicalId}) async {
+  Future<List<StudyNote>> getAllNotes({
+    String? nodeId,
+    String? questionId,
+    String? practicalId,
+  }) async {
     final db = await _db;
     final where = <String>['deleted_at IS NULL'];
     final args = <Object?>[];
@@ -38,7 +42,11 @@ class VaultRepository {
 
   Future<List<StudyNote>> getDeletedNotes() async {
     final db = await _db;
-    final rows = await db.query('notes', where: 'deleted_at IS NOT NULL', orderBy: 'deleted_at DESC');
+    final rows = await db.query(
+      'notes',
+      where: 'deleted_at IS NOT NULL',
+      orderBy: 'deleted_at DESC',
+    );
     return rows.map(StudyNote.fromMap).toList();
   }
 
@@ -82,17 +90,34 @@ class VaultRepository {
   Future<void> softDeleteNote(String id) async {
     final db = await _db;
     final now = Formatters.nowIso();
-    await db.update('notes', {'deleted_at': now, 'updated_at': now}, where: 'id = ?', whereArgs: [id]);
+    await db.update(
+      'notes',
+      {'deleted_at': now, 'updated_at': now},
+      where: 'id = ?',
+      whereArgs: [id],
+    );
   }
 
   Future<void> restoreNote(String id) async {
     final db = await _db;
-    await db.update('notes', {'deleted_at': null, 'updated_at': Formatters.nowIso()}, where: 'id = ?', whereArgs: [id]);
+    await db.update(
+      'notes',
+      {'deleted_at': null, 'updated_at': Formatters.nowIso()},
+      where: 'id = ?',
+      whereArgs: [id],
+    );
   }
 
   Future<void> permanentlyDeleteNote(String id) async {
     final db = await _db;
-    await db.delete('notes', where: 'id = ?', whereArgs: [id]);
+    await db.transaction((txn) async {
+      await txn.delete(
+        'entity_tags',
+        where: 'entity_type = ? AND entity_id = ?',
+        whereArgs: ['note', id],
+      );
+      await txn.delete('notes', where: 'id = ?', whereArgs: [id]);
+    });
   }
 
   // Attachments
@@ -137,48 +162,65 @@ class VaultRepository {
     return AttachmentItem.fromMap(rows.first);
   }
 
-  Future<AttachmentItem> insertAttachment(AttachmentItem item, {bool enqueueSync = true}) async {
+  Future<AttachmentItem> insertAttachment(
+    AttachmentItem item, {
+    bool enqueueSync = true,
+  }) async {
     final db = await _db;
     await db.transaction((txn) async {
       await txn.insert('attachments', item.toMap());
       if (enqueueSync) {
         final now = Formatters.nowIso();
-        await txn.insert('sync_queue', SyncQueueItem(
-          id: IdGen.next('sync'),
-          entityType: 'attachment',
-          entityId: item.id,
-          action: 'upload',
-          localPath: item.localPath,
-          driveRelPath: item.vaultRelPath,
-          sha256: item.sha256,
-          status: 'pending',
-          createdAt: now,
-          updatedAt: now,
-        ).toMap());
+        await txn.insert(
+          'sync_queue',
+          SyncQueueItem(
+            id: IdGen.next('sync'),
+            entityType: 'attachment',
+            entityId: item.id,
+            action: 'upload',
+            localPath: item.localPath,
+            driveRelPath: item.vaultRelPath,
+            sha256: item.sha256,
+            status: 'pending',
+            createdAt: now,
+            updatedAt: now,
+          ).toMap(),
+        );
       }
     });
     return item;
   }
 
-  Future<void> updateAttachment(AttachmentItem item, {bool enqueueSync = false}) async {
+  Future<void> updateAttachment(
+    AttachmentItem item, {
+    bool enqueueSync = false,
+  }) async {
     final db = await _db;
     final updated = item.copyWith(updatedAt: Formatters.nowIso());
     await db.transaction((txn) async {
-      await txn.update('attachments', updated.toMap(), where: 'id = ?', whereArgs: [item.id]);
+      await txn.update(
+        'attachments',
+        updated.toMap(),
+        where: 'id = ?',
+        whereArgs: [item.id],
+      );
       if (enqueueSync) {
         final now = Formatters.nowIso();
-        await txn.insert('sync_queue', SyncQueueItem(
-          id: IdGen.next('sync'),
-          entityType: 'attachment',
-          entityId: updated.id,
-          action: 'upload',
-          localPath: updated.localPath,
-          driveRelPath: updated.vaultRelPath,
-          sha256: updated.sha256,
-          status: 'pending',
-          createdAt: now,
-          updatedAt: now,
-        ).toMap());
+        await txn.insert(
+          'sync_queue',
+          SyncQueueItem(
+            id: IdGen.next('sync'),
+            entityType: 'attachment',
+            entityId: updated.id,
+            action: 'upload',
+            localPath: updated.localPath,
+            driveRelPath: updated.vaultRelPath,
+            sha256: updated.sha256,
+            status: 'pending',
+            createdAt: now,
+            updatedAt: now,
+          ).toMap(),
+        );
       }
     });
   }
@@ -204,12 +246,44 @@ class VaultRepository {
   Future<void> softDeleteAttachment(String id) async {
     final db = await _db;
     final now = Formatters.nowIso();
-    await db.update('attachments', {'deleted_at': now, 'updated_at': now}, where: 'id = ?', whereArgs: [id]);
+    await db.update(
+      'attachments',
+      {'deleted_at': now, 'updated_at': now},
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+  }
+
+  Future<List<AttachmentItem>> getDeletedAttachments() async {
+    final db = await _db;
+    final rows = await db.query(
+      'attachments',
+      where: 'deleted_at IS NOT NULL',
+      orderBy: 'deleted_at DESC',
+    );
+    return rows.map(AttachmentItem.fromMap).toList();
   }
 
   Future<void> restoreAttachment(String id) async {
     final db = await _db;
-    await db.update('attachments', {'deleted_at': null, 'updated_at': Formatters.nowIso()}, where: 'id = ?', whereArgs: [id]);
+    await db.update(
+      'attachments',
+      {'deleted_at': null, 'updated_at': Formatters.nowIso()},
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+  }
+
+  Future<void> permanentlyDeleteAttachment(String id) async {
+    final db = await _db;
+    await db.transaction((txn) async {
+      await txn.delete(
+        'entity_tags',
+        where: 'entity_type = ? AND entity_id = ?',
+        whereArgs: ['attachment', id],
+      );
+      await txn.delete('attachments', where: 'id = ?', whereArgs: [id]);
+    });
   }
 
   // Sync queue
@@ -225,7 +299,11 @@ class VaultRepository {
 
   Future<List<SyncQueueItem>> getAllSyncItems() async {
     final db = await _db;
-    final rows = await db.query('sync_queue', orderBy: 'updated_at DESC', limit: 100);
+    final rows = await db.query(
+      'sync_queue',
+      orderBy: 'updated_at DESC',
+      limit: 100,
+    );
     return rows.map(SyncQueueItem.fromMap).toList();
   }
 
@@ -277,16 +355,21 @@ class VaultRepository {
 
   Future<void> setMeta(String key, String value) async {
     final db = await _db;
-    await db.insert(
-      'app_meta',
-      {'key': key, 'value': value, 'updated_at': Formatters.nowIso()},
-      conflictAlgorithm: ConflictAlgorithm.replace,
-    );
+    await db.insert('app_meta', {
+      'key': key,
+      'value': value,
+      'updated_at': Formatters.nowIso(),
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
   }
 
   Future<String?> getMeta(String key) async {
     final db = await _db;
-    final rows = await db.query('app_meta', where: 'key = ?', whereArgs: [key], limit: 1);
+    final rows = await db.query(
+      'app_meta',
+      where: 'key = ?',
+      whereArgs: [key],
+      limit: 1,
+    );
     if (rows.isEmpty) return null;
     return rows.first['value'] as String;
   }

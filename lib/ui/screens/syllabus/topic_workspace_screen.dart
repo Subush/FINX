@@ -52,8 +52,9 @@ class _TopicWorkspaceScreenState extends State<TopicWorkspaceScreen>
   }
 
   Future<void> _loadExtras() async {
-    final repo = context.read<SyllabusController>().repository;
-    final chk = await repo.getChecklistsForNode(widget.nodeId);
+    final chk = await context.read<SyllabusController>().getChecklistsForNode(
+      widget.nodeId,
+    );
     if (mounted) {
       setState(() {
         _checklists = chk;
@@ -73,7 +74,7 @@ class _TopicWorkspaceScreenState extends State<TopicWorkspaceScreen>
     final syllabus = context.watch<SyllabusController>();
     final pyq = context.watch<PyqController>();
     final vault = context.watch<VaultController>();
-    final pomo = context.watch<PomodoroController>();
+    final pomo = context.read<PomodoroController>();
     final node = syllabus.byId(widget.nodeId);
     final scheme = Theme.of(context).colorScheme;
     final brightness = Theme.of(context).brightness;
@@ -81,7 +82,10 @@ class _TopicWorkspaceScreenState extends State<TopicWorkspaceScreen>
     if (node == null) {
       return Scaffold(
         appBar: AppBar(),
-        body: const EmptyState(icon: Icons.error_outline_rounded, title: 'Entry not found'),
+        body: const EmptyState(
+          icon: Icons.error_outline_rounded,
+          title: 'Entry not found',
+        ),
       );
     }
 
@@ -111,18 +115,26 @@ class _TopicWorkspaceScreenState extends State<TopicWorkspaceScreen>
                 nodeTitle: node.title,
                 courseId: crumbs.isNotEmpty ? crumbs.first.id : null,
               );
-              Navigator.push(context, MaterialPageRoute(builder: (_) => const PomodoroScreen()));
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const PomodoroScreen()),
+              );
             },
           ),
           IconButton(
             tooltip: node.isBookmarked ? 'Remove bookmark' : 'Bookmark',
-            icon: Icon(node.isBookmarked ? Icons.bookmark_rounded : Icons.bookmark_outline_rounded),
+            icon: Icon(
+              node.isBookmarked
+                  ? Icons.bookmark_rounded
+                  : Icons.bookmark_outline_rounded,
+            ),
             onPressed: () => syllabus.toggleBookmark(node.id),
           ),
           IconButton(
             tooltip: 'Edit',
             icon: const Icon(Icons.edit_outlined),
-            onPressed: () => showNodeEditorSheet(context: context, existing: node),
+            onPressed: () =>
+                showNodeEditorSheet(context: context, existing: node),
           ),
         ],
         bottom: TabBar(
@@ -152,20 +164,27 @@ class _TopicWorkspaceScreenState extends State<TopicWorkspaceScreen>
                   Padding(
                     padding: const EdgeInsets.only(bottom: 4),
                     child: Text(
-                      crumbs.sublist(0, crumbs.length - 1).map((c) => c.title).join(' › '),
+                      crumbs
+                          .sublist(0, crumbs.length - 1)
+                          .map((c) => c.title)
+                          .join(' › '),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
                   ),
-                Text(node.title, style: Theme.of(context).textTheme.titleMedium),
+                Text(
+                  node.title,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
                 const SizedBox(height: 10),
                 Wrap(
                   spacing: 8,
                   runSpacing: 6,
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
-                    if (node.priority != null) PriorityBadge(priority: node.priority),
+                    if (node.priority != null)
+                      PriorityBadge(priority: node.priority),
                     StatusPill(
                       label: statusObj.label,
                       color: statusColor,
@@ -175,14 +194,22 @@ class _TopicWorkspaceScreenState extends State<TopicWorkspaceScreen>
                           title: 'Topic Status',
                           currentKey: node.status,
                           options: TopicStatus.values
-                              .map((s) => (s.key, s.label, AppColors.topicStatusColor(s.key, brightness)))
+                              .map(
+                                (s) => (
+                                  s.key,
+                                  s.label,
+                                  AppColors.topicStatusColor(s.key, brightness),
+                                ),
+                              )
                               .toList(),
                         );
                         if (picked != null && context.mounted) {
                           await syllabus.updateStatus(
                             node.id,
                             picked,
-                            intervals: context.read<AppController>().revisionIntervals,
+                            intervals: context
+                                .read<AppController>()
+                                .revisionIntervals,
                           );
                         }
                       },
@@ -220,7 +247,12 @@ class _TopicWorkspaceScreenState extends State<TopicWorkspaceScreen>
     );
   }
 
-  Widget _buildOverviewTab(BuildContext context, SyllabusController syllabus, dynamic node, List<dynamic> children) {
+  Widget _buildOverviewTab(
+    BuildContext context,
+    SyllabusController syllabus,
+    dynamic node,
+    List<dynamic> children,
+  ) {
     final scheme = Theme.of(context).colorScheme;
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 40),
@@ -229,7 +261,10 @@ class _TopicWorkspaceScreenState extends State<TopicWorkspaceScreen>
           Card(
             child: Padding(
               padding: const EdgeInsets.all(14),
-              child: Text(node.description!, style: Theme.of(context).textTheme.bodyMedium),
+              child: Text(
+                node.description!,
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
             ),
           ),
           const SizedBox(height: 12),
@@ -243,11 +278,13 @@ class _TopicWorkspaceScreenState extends State<TopicWorkspaceScreen>
               padding: const EdgeInsets.all(12),
               child: Row(
                 children: [
-                  Icon(Icons.info_outline_rounded,
-                      size: 18,
-                      color: Theme.of(context).brightness == Brightness.dark
-                          ? AppColors.warningDark
-                          : AppColors.warningLight),
+                  Icon(
+                    Icons.info_outline_rounded,
+                    size: 18,
+                    color: Theme.of(context).brightness == Brightness.dark
+                        ? AppColors.warningDark
+                        : AppColors.warningLight,
+                  ),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(
@@ -289,7 +326,12 @@ class _TopicWorkspaceScreenState extends State<TopicWorkspaceScreen>
               for (final t in syllabus.tagsFor('node', widget.nodeId))
                 TagBadge(
                   tag: t,
-                  onDeleted: () => syllabus.toggleEntityTag(t.id, 'node', widget.nodeId, attach: false),
+                  onDeleted: () => syllabus.toggleEntityTag(
+                    t.id,
+                    'node',
+                    widget.nodeId,
+                    attach: false,
+                  ),
                 ),
           ],
         ),
@@ -303,7 +345,9 @@ class _TopicWorkspaceScreenState extends State<TopicWorkspaceScreen>
             Expanded(
               child: TextField(
                 controller: _checklistCtrl,
-                decoration: const InputDecoration(hintText: 'Add checklist item...'),
+                decoration: const InputDecoration(
+                  hintText: 'Add checklist item...',
+                ),
                 onSubmitted: (_) => _addChecklist(),
               ),
             ),
@@ -323,19 +367,19 @@ class _TopicWorkspaceScreenState extends State<TopicWorkspaceScreen>
             title: Text(
               item.text,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    decoration: item.isChecked ? TextDecoration.lineThrough : null,
-                    color: item.isChecked ? scheme.onSurfaceVariant : null,
-                  ),
+                decoration: item.isChecked ? TextDecoration.lineThrough : null,
+                color: item.isChecked ? scheme.onSurfaceVariant : null,
+              ),
             ),
             secondary: IconButton(
               icon: const Icon(Icons.close_rounded, size: 18),
               onPressed: () async {
-                await syllabus.repository.deleteChecklistItem(item.id);
+                await syllabus.deleteChecklistItem(item.id);
                 await _loadExtras();
               },
             ),
             onChanged: (v) async {
-              await syllabus.repository.toggleChecklistItem(item.id, v ?? false);
+              await syllabus.toggleChecklistItem(item.id, v ?? false);
               await _loadExtras();
             },
           ),
@@ -344,7 +388,10 @@ class _TopicWorkspaceScreenState extends State<TopicWorkspaceScreen>
         // Child subtopics / nested levels
         Row(
           children: [
-            Text('Sub-items (${children.length})', style: Theme.of(context).textTheme.titleSmall),
+            Text(
+              'Sub-items (${children.length})',
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
             const Spacer(),
             TextButton.icon(
               icon: const Icon(Icons.add_rounded, size: 16),
@@ -362,16 +409,27 @@ class _TopicWorkspaceScreenState extends State<TopicWorkspaceScreen>
             padding: const EdgeInsets.only(bottom: 8),
             child: Card(
               child: ListTile(
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                title: Text(c.title, maxLines: 2, overflow: TextOverflow.ellipsis),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                title: Text(
+                  c.title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
                 subtitle: Padding(
                   padding: const EdgeInsets.only(top: 6),
-                  child: FinxProgressBar(stats: syllabus.progressOf(c.id), height: 4),
+                  child: FinxProgressBar(
+                    stats: syllabus.progressOf(c.id),
+                    height: 4,
+                  ),
                 ),
                 trailing: const Icon(Icons.chevron_right_rounded, size: 18),
                 onTap: () => Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (_) => TopicWorkspaceScreen(nodeId: c.id)),
+                  MaterialPageRoute(
+                    builder: (_) => TopicWorkspaceScreen(nodeId: c.id),
+                  ),
                 ),
               ),
             ),
@@ -384,7 +442,8 @@ class _TopicWorkspaceScreenState extends State<TopicWorkspaceScreen>
             'Source: ${node.sourceFile ?? 'Master syllabus'}'
             '${node.sourceLineStart != null ? ' (line ${node.sourceLineStart})' : ''}'
             ' · Stable ID: ${node.id}',
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w400),
+            style: Theme.of(context).textTheme.labelSmall
+                ?.copyWith(fontWeight: FontWeight.w400),
           ),
         ],
       ],
@@ -395,14 +454,19 @@ class _TopicWorkspaceScreenState extends State<TopicWorkspaceScreen>
     final text = _checklistCtrl.text.trim();
     if (text.isEmpty) return;
     _checklistCtrl.clear();
-    await context.read<SyllabusController>().repository.addChecklistItem(
-          nodeId: widget.nodeId,
-          text: text,
-        );
+    await context.read<SyllabusController>().addChecklistItem(
+      nodeId: widget.nodeId,
+      text: text,
+    );
     await _loadExtras();
   }
 
-  Widget _buildNotesTab(BuildContext context, VaultController vault, String nodeId, List<StudyNote> notes) {
+  Widget _buildNotesTab(
+    BuildContext context,
+    VaultController vault,
+    String nodeId,
+    List<StudyNote> notes,
+  ) {
     return Column(
       children: [
         Padding(
@@ -423,7 +487,9 @@ class _TopicWorkspaceScreenState extends State<TopicWorkspaceScreen>
                   label: const Text('Handwrite'),
                   onPressed: () => Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (_) => HandwrittenNoteScreen(nodeId: nodeId)),
+                    MaterialPageRoute(
+                      builder: (_) => HandwrittenNoteScreen(nodeId: nodeId),
+                    ),
                   ),
                 ),
               ),
@@ -445,21 +511,34 @@ class _TopicWorkspaceScreenState extends State<TopicWorkspaceScreen>
                     final note = notes[i];
                     return Card(
                       child: ListTile(
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                        ),
                         leading: Icon(
-                          note.noteType == 'handwritten' ? Icons.draw_rounded : Icons.description_outlined,
+                          note.noteType == 'handwritten'
+                              ? Icons.draw_rounded
+                              : Icons.description_outlined,
                           size: 20,
                         ),
-                        title: Text(note.title, maxLines: 1, overflow: TextOverflow.ellipsis),
+                        title: Text(
+                          note.title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                         subtitle: Text(
                           note.noteType == 'handwritten'
                               ? 'Handwritten sketch · ${Formatters.relative(note.updatedAt)}'
-                              : note.content.isEmpty ? 'Empty note' : note.content,
+                              : note.content.isEmpty
+                              ? 'Empty note'
+                              : note.content,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                         ),
                         trailing: IconButton(
-                          icon: const Icon(Icons.delete_outline_rounded, size: 18),
+                          icon: const Icon(
+                            Icons.delete_outline_rounded,
+                            size: 18,
+                          ),
                           onPressed: () => vault.softDeleteNote(note.id),
                         ),
                         onTap: () {
@@ -467,11 +546,18 @@ class _TopicWorkspaceScreenState extends State<TopicWorkspaceScreen>
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (_) => HandwrittenNoteScreen(nodeId: nodeId, existing: note),
+                                builder: (_) => HandwrittenNoteScreen(
+                                  nodeId: nodeId,
+                                  existing: note,
+                                ),
                               ),
                             );
                           } else {
-                            _openNoteEditor(context, nodeId: nodeId, existing: note);
+                            _openNoteEditor(
+                              context,
+                              nodeId: nodeId,
+                              existing: note,
+                            );
                           }
                         },
                       ),
@@ -483,7 +569,11 @@ class _TopicWorkspaceScreenState extends State<TopicWorkspaceScreen>
     );
   }
 
-  Future<void> _openNoteEditor(BuildContext context, {required String nodeId, StudyNote? existing}) async {
+  Future<void> _openNoteEditor(
+    BuildContext context, {
+    required String nodeId,
+    StudyNote? existing,
+  }) async {
     await Navigator.push(
       context,
       MaterialPageRoute(
@@ -510,7 +600,8 @@ class _TopicWorkspaceScreenState extends State<TopicWorkspaceScreen>
                 child: OutlinedButton.icon(
                   icon: const Icon(Icons.photo_camera_outlined, size: 18),
                   label: const Text('Camera'),
-                  onPressed: () => _pickImage(ImageSource.camera, folder, nodeId),
+                  onPressed: () =>
+                      _pickImage(ImageSource.camera, folder, nodeId),
                 ),
               ),
               const SizedBox(width: 8),
@@ -518,7 +609,8 @@ class _TopicWorkspaceScreenState extends State<TopicWorkspaceScreen>
                 child: OutlinedButton.icon(
                   icon: const Icon(Icons.photo_library_outlined, size: 18),
                   label: const Text('Gallery'),
-                  onPressed: () => _pickImage(ImageSource.gallery, folder, nodeId),
+                  onPressed: () =>
+                      _pickImage(ImageSource.gallery, folder, nodeId),
                 ),
               ),
               const SizedBox(width: 8),
@@ -547,7 +639,9 @@ class _TopicWorkspaceScreenState extends State<TopicWorkspaceScreen>
                     final f = files[i];
                     return Card(
                       child: ListTile(
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                        ),
                         leading: f.isImage && File(f.localPath).existsSync()
                             ? ClipRRect(
                                 borderRadius: BorderRadius.circular(8),
@@ -559,14 +653,28 @@ class _TopicWorkspaceScreenState extends State<TopicWorkspaceScreen>
                                   fit: BoxFit.cover,
                                 ),
                               )
-                            : Icon(f.isPdf ? Icons.picture_as_pdf_outlined : Icons.insert_drive_file_outlined),
-                        title: Text(f.fileName, maxLines: 1, overflow: TextOverflow.ellipsis),
-                        subtitle: Text('${Formatters.fileSize(f.fileSize)} · Sync: ${f.syncStatus}'),
+                            : Icon(
+                                f.isPdf
+                                    ? Icons.picture_as_pdf_outlined
+                                    : Icons.insert_drive_file_outlined,
+                              ),
+                        title: Text(
+                          f.fileName,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        subtitle: Text(
+                          '${Formatters.fileSize(f.fileSize)} · Sync: ${f.syncStatus}',
+                        ),
                         trailing: IconButton(
-                          icon: const Icon(Icons.delete_outline_rounded, size: 18),
+                          icon: const Icon(
+                            Icons.delete_outline_rounded,
+                            size: 18,
+                          ),
                           onPressed: () => vault.softDeleteAttachment(f.id),
                         ),
-                        onTap: () => openAttachmentItem(ctx, f, gallery: files.cast()),
+                        onTap: () =>
+                            openAttachmentItem(ctx, f, gallery: files.cast()),
                       ),
                     );
                   },
@@ -576,25 +684,39 @@ class _TopicWorkspaceScreenState extends State<TopicWorkspaceScreen>
     );
   }
 
-  Future<void> _pickImage(ImageSource source, String folder, String nodeId) async {
+  Future<void> _pickImage(
+    ImageSource source,
+    String folder,
+    String nodeId,
+  ) async {
     try {
-      final img = await ImagePicker().pickImage(source: source, imageQuality: 88);
+      final img = await ImagePicker().pickImage(
+        source: source,
+        imageQuality: 88,
+      );
       if (img == null || !mounted) return;
       final (_, isDup) = await context.read<VaultController>().importAttachment(
-            sourcePath: img.path,
-            folderRelPath: folder,
-            category: 'photo',
-            preferredFileName: img.name,
-            nodeId: nodeId,
-          );
+        sourcePath: img.path,
+        folderRelPath: folder,
+        category: 'photo',
+        preferredFileName: img.name,
+        nodeId: nodeId,
+      );
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(isDup ? 'Duplicate prevented — already saved' : 'Image saved locally')),
+          SnackBar(
+            content: Text(
+              isDup
+                  ? 'Duplicate prevented — already saved'
+                  : 'Image saved locally',
+            ),
+          ),
         );
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Error: $e')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Error: $e')));
       }
     }
   }
@@ -605,25 +727,39 @@ class _TopicWorkspaceScreenState extends State<TopicWorkspaceScreen>
       if (res.isEmpty || res.first.path == null || !mounted) return;
       final f = res.first;
       final (_, isDup) = await context.read<VaultController>().importAttachment(
-            sourcePath: f.path!,
-            folderRelPath: folder,
-            category: (f.extension ?? '').toLowerCase() == 'pdf' ? 'pdf' : 'document',
-            preferredFileName: f.name,
-            nodeId: nodeId,
-          );
+        sourcePath: f.path!,
+        folderRelPath: folder,
+        category: (f.extension ?? '').toLowerCase() == 'pdf'
+            ? 'pdf'
+            : 'document',
+        preferredFileName: f.name,
+        nodeId: nodeId,
+      );
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(isDup ? 'Duplicate prevented — already saved' : 'Document saved locally')),
+          SnackBar(
+            content: Text(
+              isDup
+                  ? 'Duplicate prevented — already saved'
+                  : 'Document saved locally',
+            ),
+          ),
         );
       }
     } catch (e) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Error: $e')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Error: $e')));
       }
     }
   }
 
-  Widget _buildQuestionsTab(BuildContext context, PyqController pyq, String nodeId, List<dynamic> questions) {
+  Widget _buildQuestionsTab(
+    BuildContext context,
+    PyqController pyq,
+    String nodeId,
+    List<dynamic> questions,
+  ) {
     final brightness = Theme.of(context).brightness;
     return Column(
       children: [
@@ -652,20 +788,31 @@ class _TopicWorkspaceScreenState extends State<TopicWorkspaceScreen>
                   itemBuilder: (ctx, i) {
                     final q = questions[i];
                     final statusObj = QuestionStatus.fromKey(q.status);
-                    final color = AppColors.questionStatusColor(q.status, brightness);
+                    final color = AppColors.questionStatusColor(
+                      q.status,
+                      brightness,
+                    );
                     return Card(
                       child: Padding(
                         padding: const EdgeInsets.all(14),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(q.questionText, style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w500)),
+                            Text(
+                              q.questionText,
+                              style: Theme.of(context).textTheme.bodyMedium
+                                  ?.copyWith(fontWeight: FontWeight.w500),
+                            ),
                             const SizedBox(height: 8),
                             Wrap(
                               spacing: 6,
                               runSpacing: 6,
                               children: [
-                                if (q.priority != null) PriorityBadge(priority: q.priority, compact: true),
+                                if (q.priority != null)
+                                  PriorityBadge(
+                                    priority: q.priority,
+                                    compact: true,
+                                  ),
                                 StatusPill(
                                   label: statusObj.label,
                                   color: color,
@@ -675,14 +822,30 @@ class _TopicWorkspaceScreenState extends State<TopicWorkspaceScreen>
                                       title: 'Question Status',
                                       currentKey: q.status,
                                       options: QuestionStatus.values
-                                          .map((s) => (s.key, s.label, AppColors.questionStatusColor(s.key, brightness)))
+                                          .map(
+                                            (s) => (
+                                              s.key,
+                                              s.label,
+                                              AppColors.questionStatusColor(
+                                                s.key,
+                                                brightness,
+                                              ),
+                                            ),
+                                          )
                                           .toList(),
                                     );
-                                    if (picked != null) await pyq.updateStatus(q.id, picked);
+                                    if (picked != null) {
+                                      await pyq.updateStatus(q.id, picked);
+                                    }
                                   },
                                 ),
                                 if (q.years.isNotEmpty)
-                                  Text(q.years.join(', '), style: Theme.of(context).textTheme.bodySmall),
+                                  Text(
+                                    q.years.join(', '),
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .bodySmall,
+                                  ),
                               ],
                             ),
                           ],
@@ -696,7 +859,10 @@ class _TopicWorkspaceScreenState extends State<TopicWorkspaceScreen>
     );
   }
 
-  Future<void> _showAddQuestionDialog(BuildContext context, String nodeId) async {
+  Future<void> _showAddQuestionDialog(
+    BuildContext context,
+    String nodeId,
+  ) async {
     final textCtrl = TextEditingController();
     final yearCtrl = TextEditingController();
     final marksCtrl = TextEditingController();
@@ -715,7 +881,9 @@ class _TopicWorkspaceScreenState extends State<TopicWorkspaceScreen>
             const SizedBox(height: 10),
             TextField(
               controller: yearCtrl,
-              decoration: const InputDecoration(labelText: 'Years (comma separated, optional)'),
+              decoration: const InputDecoration(
+                labelText: 'Years (comma separated, optional)',
+              ),
             ),
             const SizedBox(height: 10),
             TextField(
@@ -726,22 +894,32 @@ class _TopicWorkspaceScreenState extends State<TopicWorkspaceScreen>
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Add')),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Add'),
+          ),
         ],
       ),
     );
     if (ok == true && textCtrl.text.trim().isNotEmpty && context.mounted) {
-      final years = yearCtrl.text.split(',').map((e) => e.trim()).where((e) => e.isNotEmpty).toList();
+      final years = yearCtrl.text
+          .split(',')
+          .map((e) => e.trim())
+          .where((e) => e.isNotEmpty)
+          .toList();
       final marks = double.tryParse(marksCtrl.text.trim());
       await context.read<PyqController>().createQuestion(
-            collectionType: QuestionCollectionType.userCreated.key,
-            questionFormat: QuestionFormat.shortNote.key,
-            questionText: textCtrl.text.trim(),
-            years: years,
-            marks: marks,
-            linkedNodeIds: [nodeId],
-          );
+        collectionType: QuestionCollectionType.userCreated.key,
+        questionFormat: QuestionFormat.shortNote.key,
+        questionText: textCtrl.text.trim(),
+        years: years,
+        marks: marks,
+        linkedNodeIds: [nodeId],
+      );
     }
   }
 }
