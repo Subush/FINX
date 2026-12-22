@@ -1,0 +1,2757 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-22T10:04:48.842312+00:00",
+  "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+  "source_sha256": "83d6ba4558cfd05e620861bd7e95275829dddc293307e4fbc71e020cf257255c",
+  "anatomy_mark_distribution_note": "OSPE compilation opening page lists: OSPE 76 marks, viva 20 marks, histological record file 4 marks. Confirm against official college notice.",
+  "usage_guidelines": [
+    {
+      "text": "A practical station in the supplied OSPE/quick-revision files is a confirmed study item from those files.",
+      "source_line": 980
+    },
+    {
+      "text": "A year label from the older question bank is evidence of a related written question, not proof that the same practical station appeared that year.",
+      "source_line": 982
+    },
+    {
+      "text": "For each slide/specimen/spotter, prepare: identification, 2–4 distinguishing features, one applied point, and likely viva questions.",
+      "source_line": 984
+    },
+    {
+      "text": "No separate physiology or biochemistry practical question-bank/OSPE file was supplied. Their practical stations cannot be verified from this source set.",
+      "source_line": 986
+    }
+  ],
+  "counts": {
+    "station_groups": 9,
+    "practical_items": 112,
+    "by_subject": {
+      "Anatomy": 43,
+      "Pathology": 15,
+      "Pharmacology": 13,
+      "Microbiology": 33,
+      "Community Medicine": 8
+    },
+    "priority_notes": 17
+  },
+  "anatomy_station_groups": [
+    {
+      "id": "pg_anat_bones",
+      "subject": "Anatomy",
+      "group": "Bones",
+      "checklist": "Upper limb; lower limb; axial skeleton. Identify the bone, determine the side, point out landmarks and name muscle attachments.",
+      "source_line": 994
+    },
+    {
+      "id": "pg_anat_muscles",
+      "subject": "Anatomy",
+      "group": "Muscles",
+      "checklist": "Upper limb; lower limb; head and neck / abdomen. Identify muscle and state attachments, nerve supply and action.",
+      "source_line": 995
+    },
+    {
+      "id": "pg_anat_nerves",
+      "subject": "Anatomy",
+      "group": "Nerves",
+      "checklist": "Upper limb; lower limb; head and neck. Root value, course/branches, muscles supplied and clinical lesion.",
+      "source_line": 996
+    },
+    {
+      "id": "pg_anat_central_nervous_system",
+      "subject": "Anatomy",
+      "group": "Central nervous system",
+      "checklist": "Brain; spinal cord and meninges.",
+      "source_line": 997
+    },
+    {
+      "id": "pg_anat_joints",
+      "subject": "Anatomy",
+      "group": "Joints",
+      "checklist": "Identify joint, type, articular surfaces, ligaments and movements.",
+      "source_line": 998
+    },
+    {
+      "id": "pg_anat_embryology_and_genetic",
+      "subject": "Anatomy",
+      "group": "Embryology and genetics",
+      "checklist": "One embryology chart; one genetic syndrome chart.",
+      "source_line": 999
+    },
+    {
+      "id": "pg_anat_special_senses",
+      "subject": "Anatomy",
+      "group": "Special senses",
+      "checklist": "One special-sense station.",
+      "source_line": 1000
+    },
+    {
+      "id": "pg_anat_histology",
+      "subject": "Anatomy",
+      "group": "Histology",
+      "checklist": "Four slides: epithelium, connective tissue, muscle and CNS.",
+      "source_line": 1001
+    },
+    {
+      "id": "pg_anat_viva_and_record",
+      "subject": "Anatomy",
+      "group": "Viva and record",
+      "checklist": "Viva 20 marks; histological record file 4 marks, as listed in the source.",
+      "source_line": 1002
+    }
+  ],
+  "items": [
+    {
+      "id": "prac_anatomy_histology_epit_001_simple_squamous",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Histology — Epithelium",
+      "title": "Simple squamous",
+      "source_checklist": [
+        "Identification",
+        "Tissue type",
+        "Diagnostic microscopic features",
+        "One common site"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1010,
+      "flags": [],
+      "meta": {
+        "source_table_group": "Epithelium",
+        "source_table_row": "Simple squamous; simple cuboidal; simple columnar; pseudostratified epithelium; stratified squamous (keratinized and non-keratinized); transitional epithelium; thin skin; thick skin."
+      }
+    },
+    {
+      "id": "prac_anatomy_histology_epit_002_simple_cuboidal",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Histology — Epithelium",
+      "title": "simple cuboidal",
+      "source_checklist": [
+        "Identification",
+        "Tissue type",
+        "Diagnostic microscopic features",
+        "One common site"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1010,
+      "flags": [],
+      "meta": {
+        "source_table_group": "Epithelium",
+        "source_table_row": "Simple squamous; simple cuboidal; simple columnar; pseudostratified epithelium; stratified squamous (keratinized and non-keratinized); transitional epithelium; thin skin; thick skin."
+      }
+    },
+    {
+      "id": "prac_anatomy_histology_epit_003_simple_columnar",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Histology — Epithelium",
+      "title": "simple columnar",
+      "source_checklist": [
+        "Identification",
+        "Tissue type",
+        "Diagnostic microscopic features",
+        "One common site"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1010,
+      "flags": [],
+      "meta": {
+        "source_table_group": "Epithelium",
+        "source_table_row": "Simple squamous; simple cuboidal; simple columnar; pseudostratified epithelium; stratified squamous (keratinized and non-keratinized); transitional epithelium; thin skin; thick skin."
+      }
+    },
+    {
+      "id": "prac_anatomy_histology_epit_004_pseudostratified_epi",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Histology — Epithelium",
+      "title": "pseudostratified epithelium",
+      "source_checklist": [
+        "Identification",
+        "Tissue type",
+        "Diagnostic microscopic features",
+        "One common site"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1010,
+      "flags": [],
+      "meta": {
+        "source_table_group": "Epithelium",
+        "source_table_row": "Simple squamous; simple cuboidal; simple columnar; pseudostratified epithelium; stratified squamous (keratinized and non-keratinized); transitional epithelium; thin skin; thick skin."
+      }
+    },
+    {
+      "id": "prac_anatomy_histology_epit_005_stratified_squamous",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Histology — Epithelium",
+      "title": "stratified squamous (keratinized and non-keratinized)",
+      "source_checklist": [
+        "Identification",
+        "Tissue type",
+        "Diagnostic microscopic features",
+        "One common site"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1010,
+      "flags": [],
+      "meta": {
+        "source_table_group": "Epithelium",
+        "source_table_row": "Simple squamous; simple cuboidal; simple columnar; pseudostratified epithelium; stratified squamous (keratinized and non-keratinized); transitional epithelium; thin skin; thick skin."
+      }
+    },
+    {
+      "id": "prac_anatomy_histology_epit_006_transitional_epithel",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Histology — Epithelium",
+      "title": "transitional epithelium",
+      "source_checklist": [
+        "Identification",
+        "Tissue type",
+        "Diagnostic microscopic features",
+        "One common site"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1010,
+      "flags": [],
+      "meta": {
+        "source_table_group": "Epithelium",
+        "source_table_row": "Simple squamous; simple cuboidal; simple columnar; pseudostratified epithelium; stratified squamous (keratinized and non-keratinized); transitional epithelium; thin skin; thick skin."
+      }
+    },
+    {
+      "id": "prac_anatomy_histology_epit_007_thin_skin",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Histology — Epithelium",
+      "title": "thin skin",
+      "source_checklist": [
+        "Identification",
+        "Tissue type",
+        "Diagnostic microscopic features",
+        "One common site"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1010,
+      "flags": [],
+      "meta": {
+        "source_table_group": "Epithelium",
+        "source_table_row": "Simple squamous; simple cuboidal; simple columnar; pseudostratified epithelium; stratified squamous (keratinized and non-keratinized); transitional epithelium; thin skin; thick skin."
+      }
+    },
+    {
+      "id": "prac_anatomy_histology_epit_008_thick_skin",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Histology — Epithelium",
+      "title": "thick skin",
+      "source_checklist": [
+        "Identification",
+        "Tissue type",
+        "Diagnostic microscopic features",
+        "One common site"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1010,
+      "flags": [],
+      "meta": {
+        "source_table_group": "Epithelium",
+        "source_table_row": "Simple squamous; simple cuboidal; simple columnar; pseudostratified epithelium; stratified squamous (keratinized and non-keratinized); transitional epithelium; thin skin; thick skin."
+      }
+    },
+    {
+      "id": "prac_anatomy_histology_conn_009_compact_bone_transve",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Histology — Connective tissue",
+      "title": "Compact bone (transverse and longitudinal sections)",
+      "source_checklist": [
+        "Identification",
+        "Tissue type",
+        "Diagnostic microscopic features",
+        "One common site"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1011,
+      "flags": [],
+      "meta": {
+        "source_table_group": "Connective tissue",
+        "source_table_row": "Compact bone (transverse and longitudinal sections); spongy bone; elastic cartilage; hyaline cartilage; fibrocartilage."
+      }
+    },
+    {
+      "id": "prac_anatomy_histology_conn_010_spongy_bone",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Histology — Connective tissue",
+      "title": "spongy bone",
+      "source_checklist": [
+        "Identification",
+        "Tissue type",
+        "Diagnostic microscopic features",
+        "One common site"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1011,
+      "flags": [],
+      "meta": {
+        "source_table_group": "Connective tissue",
+        "source_table_row": "Compact bone (transverse and longitudinal sections); spongy bone; elastic cartilage; hyaline cartilage; fibrocartilage."
+      }
+    },
+    {
+      "id": "prac_anatomy_histology_conn_011_elastic_cartilage",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Histology — Connective tissue",
+      "title": "elastic cartilage",
+      "source_checklist": [
+        "Identification",
+        "Tissue type",
+        "Diagnostic microscopic features",
+        "One common site"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1011,
+      "flags": [],
+      "meta": {
+        "source_table_group": "Connective tissue",
+        "source_table_row": "Compact bone (transverse and longitudinal sections); spongy bone; elastic cartilage; hyaline cartilage; fibrocartilage."
+      }
+    },
+    {
+      "id": "prac_anatomy_histology_conn_012_hyaline_cartilage",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Histology — Connective tissue",
+      "title": "hyaline cartilage",
+      "source_checklist": [
+        "Identification",
+        "Tissue type",
+        "Diagnostic microscopic features",
+        "One common site"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1011,
+      "flags": [],
+      "meta": {
+        "source_table_group": "Connective tissue",
+        "source_table_row": "Compact bone (transverse and longitudinal sections); spongy bone; elastic cartilage; hyaline cartilage; fibrocartilage."
+      }
+    },
+    {
+      "id": "prac_anatomy_histology_conn_013_fibrocartilage",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Histology — Connective tissue",
+      "title": "fibrocartilage",
+      "source_checklist": [
+        "Identification",
+        "Tissue type",
+        "Diagnostic microscopic features",
+        "One common site"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1011,
+      "flags": [],
+      "meta": {
+        "source_table_group": "Connective tissue",
+        "source_table_row": "Compact bone (transverse and longitudinal sections); spongy bone; elastic cartilage; hyaline cartilage; fibrocartilage."
+      }
+    },
+    {
+      "id": "prac_anatomy_histology_musc_014_skeletal_muscle_long",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Histology — Muscle",
+      "title": "Skeletal muscle (longitudinal and transverse sections)",
+      "source_checklist": [
+        "Identification",
+        "Tissue type",
+        "Diagnostic microscopic features",
+        "One common site"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1012,
+      "flags": [],
+      "meta": {
+        "source_table_group": "Muscle",
+        "source_table_row": "Skeletal muscle (longitudinal and transverse sections); cardiac muscle; smooth muscle."
+      }
+    },
+    {
+      "id": "prac_anatomy_histology_musc_015_cardiac_muscle",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Histology — Muscle",
+      "title": "cardiac muscle",
+      "source_checklist": [
+        "Identification",
+        "Tissue type",
+        "Diagnostic microscopic features",
+        "One common site"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1012,
+      "flags": [],
+      "meta": {
+        "source_table_group": "Muscle",
+        "source_table_row": "Skeletal muscle (longitudinal and transverse sections); cardiac muscle; smooth muscle."
+      }
+    },
+    {
+      "id": "prac_anatomy_histology_musc_016_smooth_muscle",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Histology — Muscle",
+      "title": "smooth muscle",
+      "source_checklist": [
+        "Identification",
+        "Tissue type",
+        "Diagnostic microscopic features",
+        "One common site"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1012,
+      "flags": [],
+      "meta": {
+        "source_table_group": "Muscle",
+        "source_table_row": "Skeletal muscle (longitudinal and transverse sections); cardiac muscle; smooth muscle."
+      }
+    },
+    {
+      "id": "prac_anatomy_histology_cns_017_cerebral_cortex",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Histology — CNS / special sense",
+      "title": "Cerebral cortex",
+      "source_checklist": [
+        "Identification",
+        "Tissue type",
+        "Diagnostic microscopic features",
+        "One common site"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1013,
+      "flags": [],
+      "meta": {
+        "source_table_group": "CNS / special sense",
+        "source_table_row": "Cerebral cortex; spinal cord; cerebellum; cornea; retina; sympathetic ganglion; spinal ganglion."
+      }
+    },
+    {
+      "id": "prac_anatomy_histology_cns_018_spinal_cord",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Histology — CNS / special sense",
+      "title": "spinal cord",
+      "source_checklist": [
+        "Identification",
+        "Tissue type",
+        "Diagnostic microscopic features",
+        "One common site"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1013,
+      "flags": [],
+      "meta": {
+        "source_table_group": "CNS / special sense",
+        "source_table_row": "Cerebral cortex; spinal cord; cerebellum; cornea; retina; sympathetic ganglion; spinal ganglion."
+      }
+    },
+    {
+      "id": "prac_anatomy_histology_cns_019_cerebellum",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Histology — CNS / special sense",
+      "title": "cerebellum",
+      "source_checklist": [
+        "Identification",
+        "Tissue type",
+        "Diagnostic microscopic features",
+        "One common site"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1013,
+      "flags": [],
+      "meta": {
+        "source_table_group": "CNS / special sense",
+        "source_table_row": "Cerebral cortex; spinal cord; cerebellum; cornea; retina; sympathetic ganglion; spinal ganglion."
+      }
+    },
+    {
+      "id": "prac_anatomy_histology_cns_020_cornea",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Histology — CNS / special sense",
+      "title": "cornea",
+      "source_checklist": [
+        "Identification",
+        "Tissue type",
+        "Diagnostic microscopic features",
+        "One common site"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1013,
+      "flags": [],
+      "meta": {
+        "source_table_group": "CNS / special sense",
+        "source_table_row": "Cerebral cortex; spinal cord; cerebellum; cornea; retina; sympathetic ganglion; spinal ganglion."
+      }
+    },
+    {
+      "id": "prac_anatomy_histology_cns_021_retina",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Histology — CNS / special sense",
+      "title": "retina",
+      "source_checklist": [
+        "Identification",
+        "Tissue type",
+        "Diagnostic microscopic features",
+        "One common site"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1013,
+      "flags": [],
+      "meta": {
+        "source_table_group": "CNS / special sense",
+        "source_table_row": "Cerebral cortex; spinal cord; cerebellum; cornea; retina; sympathetic ganglion; spinal ganglion."
+      }
+    },
+    {
+      "id": "prac_anatomy_histology_cns_022_sympathetic_ganglion",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Histology — CNS / special sense",
+      "title": "sympathetic ganglion",
+      "source_checklist": [
+        "Identification",
+        "Tissue type",
+        "Diagnostic microscopic features",
+        "One common site"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1013,
+      "flags": [],
+      "meta": {
+        "source_table_group": "CNS / special sense",
+        "source_table_row": "Cerebral cortex; spinal cord; cerebellum; cornea; retina; sympathetic ganglion; spinal ganglion."
+      }
+    },
+    {
+      "id": "prac_anatomy_histology_cns_023_spinal_ganglion",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Histology — CNS / special sense",
+      "title": "spinal ganglion",
+      "source_checklist": [
+        "Identification",
+        "Tissue type",
+        "Diagnostic microscopic features",
+        "One common site"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1013,
+      "flags": [],
+      "meta": {
+        "source_table_group": "CNS / special sense",
+        "source_table_row": "Cerebral cortex; spinal cord; cerebellum; cornea; retina; sympathetic ganglion; spinal ganglion."
+      }
+    },
+    {
+      "id": "prac_anatomy_bone_spotters_024_upper_limb",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Bone spotters",
+      "title": "Upper limb",
+      "source_checklist": [
+        "Upper limb: clavicle, scapula, humerus, radius, ulna and carpal bones (including X-ray identification)."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1017,
+      "flags": [],
+      "meta": {}
+    },
+    {
+      "id": "prac_anatomy_bone_spotters_025_lower_limb",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Bone spotters",
+      "title": "Lower limb",
+      "source_checklist": [
+        "Lower limb: hip bone, femur, tibia, fibula and patella."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1019,
+      "flags": [],
+      "meta": {}
+    },
+    {
+      "id": "prac_anatomy_bone_spotters_026_axial_skeleton",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Bone spotters",
+      "title": "Axial skeleton",
+      "source_checklist": [
+        "Axial skeleton: sternum and ribs; also revise vertebral/craniovertebral specimens shown in the compilation, including atlas-axis relationship."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1021,
+      "flags": [],
+      "meta": {}
+    },
+    {
+      "id": "prac_anatomy_bone_spotters_027_for_every_bone",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Bone spotters",
+      "title": "For every bone",
+      "source_checklist": [
+        "For every bone: identify, side it, point out major landmarks, state important muscle/ligament attachments and identify nearby articulations."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1023,
+      "flags": [],
+      "meta": {}
+    },
+    {
+      "id": "prac_anatomy_bone_spotters_028_high_yield_attachmen",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Bone spotters",
+      "title": "High-yield attachment landmarks shown in the guide",
+      "source_checklist": [
+        "High-yield attachment landmarks shown in the guide: greater/lesser tubercles and deltoid tuberosity of humerus; radial tuberosity; olecranon process, ulnar tuberosity and supinator crest."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1025,
+      "flags": [],
+      "meta": {}
+    },
+    {
+      "id": "prac_anatomy_muscle_spotter_029_upper_limb",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Muscle spotters",
+      "title": "Upper limb",
+      "source_checklist": [
+        "Upper limb: pectoralis major, pectoralis minor, biceps brachii, triceps brachii, brachialis, pronator teres, brachioradialis and deltoid."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1031,
+      "flags": [],
+      "meta": {}
+    },
+    {
+      "id": "prac_anatomy_muscle_spotter_030_lower_limb",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Muscle spotters",
+      "title": "Lower limb",
+      "source_checklist": [
+        "Lower limb: sartorius, rectus femoris, vastus medialis, gluteus maximus, gluteus medius, biceps femoris, semitendinosus, gastrocnemius and soleus."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1033,
+      "flags": [],
+      "meta": {}
+    },
+    {
+      "id": "prac_anatomy_muscle_spotter_031_head_neck_and_trunk",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Muscle spotters",
+      "title": "Head, neck and trunk",
+      "source_checklist": [
+        "Head, neck and trunk: sternocleidomastoid, trapezius, masseter, orbicularis oculi, orbicularis oris, external oblique, internal oblique and rectus abdominis."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1035,
+      "flags": [],
+      "meta": {}
+    },
+    {
+      "id": "prac_anatomy_muscle_spotter_032_also_identify_facial",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Muscle spotters",
+      "title": "Also identify facial-expression muscles and muscles of mastication; know the nerve supplying each group.",
+      "source_checklist": [
+        "Also identify facial-expression muscles and muscles of mastication; know the nerve supplying each group."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1037,
+      "flags": [],
+      "meta": {}
+    },
+    {
+      "id": "prac_anatomy_nerve_spotters_033_upper_limb_nerves",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Nerve spotters",
+      "title": "Upper limb nerves",
+      "source_checklist": [
+        "Upper limb nerves: revise root value, course/major branches, muscles supplied, sensory area and lesion signs for the major terminal nerves and clinically important branches."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1041,
+      "flags": [],
+      "meta": {}
+    },
+    {
+      "id": "prac_anatomy_nerve_spotters_034_lower_limb_nerves",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Nerve spotters",
+      "title": "Lower limb nerves",
+      "source_checklist": [
+        "Lower limb nerves: revise root value, muscles supplied, sensory distribution and lesion signs, especially common peroneal nerve and foot drop."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1043,
+      "flags": [],
+      "meta": {}
+    },
+    {
+      "id": "prac_anatomy_nerve_spotters_035_head_and_neck",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Nerve spotters",
+      "title": "Head and neck",
+      "source_checklist": [
+        "Head and neck: facial, vagus and hypoglossal nerves; nuclei, functional components and branches."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1045,
+      "flags": [],
+      "meta": {}
+    },
+    {
+      "id": "prac_anatomy_nerve_spotters_036_know_common_clinical",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Nerve spotters",
+      "title": "Know common clinical patterns",
+      "source_checklist": [
+        "Know common clinical patterns: Erb palsy, winged scapula, wrist drop, claw hand and foot drop."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1047,
+      "flags": [],
+      "meta": {}
+    },
+    {
+      "id": "prac_anatomy_brain_spinal_c_037_cerebrum",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Brain, spinal cord, joints and special senses",
+      "title": "Cerebrum",
+      "source_checklist": [
+        "Cerebrum: superolateral and medial surfaces; central sulcus, precentral and postcentral gyri, corpus callosum, parieto-occipital sulcus, cuneus, calcarine sulcus and cerebral poles."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1051,
+      "flags": [],
+      "meta": {}
+    },
+    {
+      "id": "prac_anatomy_brain_spinal_c_038_brainstem",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Brain, spinal cord, joints and special senses",
+      "title": "Brainstem",
+      "source_checklist": [
+        "Brainstem: identify medulla, pons and midbrain; revise major external landmarks and cranial-nerve attachments."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1053,
+      "flags": [],
+      "meta": {}
+    },
+    {
+      "id": "prac_anatomy_brain_spinal_c_039_meninges_and_spinal",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Brain, spinal cord, joints and special senses",
+      "title": "Meninges and spinal cord",
+      "source_checklist": [
+        "Meninges and spinal cord: adult and child extent; cross-section, major tracts and applied anatomy of hemisection / Brown-Sequard syndrome."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1055,
+      "flags": [],
+      "meta": {}
+    },
+    {
+      "id": "prac_anatomy_brain_spinal_c_040_joints",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Brain, spinal cord, joints and special senses",
+      "title": "Joints",
+      "source_checklist": [
+        "Joints: shoulder, knee (including cruciate ligaments), elbow, hip and ankle. Identify type, articular surfaces, capsule/ligaments and movements."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1057,
+      "flags": [],
+      "meta": {}
+    },
+    {
+      "id": "prac_anatomy_brain_spinal_c_041_special_senses",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Brain, spinal cord, joints and special senses",
+      "title": "Special senses",
+      "source_checklist": [
+        "Special senses: revise eye and ear structures and the labelled specimens/charts included in the practical file."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1059,
+      "flags": [],
+      "meta": {}
+    },
+    {
+      "id": "prac_anatomy_embryology_and_042_embryology",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Embryology and genetics charts",
+      "title": "Embryology",
+      "source_checklist": [
+        "Embryology: practise identifying a developmental stage/chart and explaining the key process represented."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1063,
+      "flags": [],
+      "meta": {}
+    },
+    {
+      "id": "prac_anatomy_embryology_and_043_genetics",
+      "is_original_source": true,
+      "subject": "Anatomy",
+      "category": "Embryology and genetics charts",
+      "title": "Genetics",
+      "source_checklist": [
+        "Genetics: Down syndrome, Turner syndrome and Klinefelter syndrome. Identify the syndrome, state the genotype/karyotype and list the main phenotypic features."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Anatomy OSPE compiled(1).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1065,
+      "flags": [],
+      "meta": {}
+    },
+    {
+      "id": "prac_pathology_musculoskeleta_044_osteosarcoma",
+      "is_original_source": true,
+      "subject": "Pathology",
+      "category": "Musculoskeletal and soft-tissue slides",
+      "title": "Osteosarcoma",
+      "source_checklist": [
+        "Malignant tumour cells with osteoid formation",
+        "marked pleomorphism, coarse chromatin/prominent nucleoli and mitotic figures"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1088,
+      "flags": [],
+      "meta": {
+        "identification_points": "Malignant tumour cells with osteoid formation; marked pleomorphism, coarse chromatin/prominent nucleoli and mitotic figures."
+      }
+    },
+    {
+      "id": "prac_pathology_musculoskeleta_045_giant_cell_tumour_os",
+      "is_original_source": true,
+      "subject": "Pathology",
+      "category": "Musculoskeletal and soft-tissue slides",
+      "title": "Giant cell tumour (osteoclastoma)",
+      "source_checklist": [
+        "Numerous osteoclast-like multinucleated giant cells with stromal mononuclear cells"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1089,
+      "flags": [],
+      "meta": {
+        "identification_points": "Numerous osteoclast-like multinucleated giant cells with stromal mononuclear cells."
+      }
+    },
+    {
+      "id": "prac_pathology_musculoskeleta_046_hemangioma",
+      "is_original_source": true,
+      "subject": "Pathology",
+      "category": "Musculoskeletal and soft-tissue slides",
+      "title": "Hemangioma",
+      "source_checklist": [
+        "Numerous dilated, capillary-sized blood vessels lined by a single endothelial layer"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1090,
+      "flags": [],
+      "meta": {
+        "identification_points": "Numerous dilated, capillary-sized blood vessels lined by a single endothelial layer."
+      }
+    },
+    {
+      "id": "prac_pathology_musculoskeleta_047_lipoma",
+      "is_original_source": true,
+      "subject": "Pathology",
+      "category": "Musculoskeletal and soft-tissue slides",
+      "title": "Lipoma",
+      "source_checklist": [
+        "Mature adipocytes, delicate fibrous septa and a well-encapsulated mass",
+        "minimal/no atypia"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1091,
+      "flags": [],
+      "meta": {
+        "identification_points": "Mature adipocytes, delicate fibrous septa and a well-encapsulated mass; minimal/no atypia."
+      }
+    },
+    {
+      "id": "prac_pathology_musculoskeleta_048_rhabdomyosarcoma",
+      "is_original_source": true,
+      "subject": "Pathology",
+      "category": "Musculoskeletal and soft-tissue slides",
+      "title": "Rhabdomyosarcoma",
+      "source_checklist": [
+        "Rhabdomyoblasts",
+        "look for strap/tadpole cells and cross-striations"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1092,
+      "flags": [],
+      "meta": {
+        "identification_points": "Rhabdomyoblasts; look for strap/tadpole cells and cross-striations."
+      }
+    },
+    {
+      "id": "prac_pathology_musculoskeleta_049_basal_cell_carcinoma",
+      "is_original_source": true,
+      "subject": "Pathology",
+      "category": "Musculoskeletal and soft-tissue slides",
+      "title": "Basal cell carcinoma",
+      "source_checklist": [
+        "Basaloid nests/sheets with peripheral palisading and retraction artifact"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1093,
+      "flags": [],
+      "meta": {
+        "identification_points": "Basaloid nests/sheets with peripheral palisading and retraction artifact."
+      }
+    },
+    {
+      "id": "prac_pathology_musculoskeleta_050_malignant_melanoma",
+      "is_original_source": true,
+      "subject": "Pathology",
+      "category": "Musculoskeletal and soft-tissue slides",
+      "title": "Malignant melanoma",
+      "source_checklist": [
+        "Atypical proliferating melanocytes",
+        "abundant cytoplasm and melanin pigment may be present"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1094,
+      "flags": [],
+      "meta": {
+        "identification_points": "Atypical proliferating melanocytes; abundant cytoplasm and melanin pigment may be present."
+      }
+    },
+    {
+      "id": "prac_pathology_neurosensory_s_051_retinoblastoma",
+      "is_original_source": true,
+      "subject": "Pathology",
+      "category": "Neurosensory slides",
+      "title": "Retinoblastoma",
+      "source_checklist": [
+        "Small round blue cell tumour",
+        "rosettes/pseudorosettes, necrosis and dystrophic calcification"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1100,
+      "flags": [],
+      "meta": {
+        "identification_points": "Small round blue cell tumour; rosettes/pseudorosettes, necrosis and dystrophic calcification."
+      }
+    },
+    {
+      "id": "prac_pathology_neurosensory_s_052_meningioma",
+      "is_original_source": true,
+      "subject": "Pathology",
+      "category": "Neurosensory slides",
+      "title": "Meningioma",
+      "source_checklist": [
+        "Syncytial tumour cells arranged in whorls",
+        "psammoma bodies may be present"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1101,
+      "flags": [],
+      "meta": {
+        "identification_points": "Syncytial tumour cells arranged in whorls; psammoma bodies may be present."
+      }
+    },
+    {
+      "id": "prac_pathology_neurosensory_s_053_schwannoma",
+      "is_original_source": true,
+      "subject": "Pathology",
+      "category": "Neurosensory slides",
+      "title": "Schwannoma",
+      "source_checklist": [
+        "Capsulated tumour",
+        "Antoni A and Antoni B areas",
+        "nuclear palisading / Verocay bodies"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1102,
+      "flags": [],
+      "meta": {
+        "identification_points": "Capsulated tumour; Antoni A and Antoni B areas; nuclear palisading / Verocay bodies."
+      }
+    },
+    {
+      "id": "prac_pathology_neurosensory_s_054_astrocytoma",
+      "is_original_source": true,
+      "subject": "Pathology",
+      "category": "Neurosensory slides",
+      "title": "Astrocytoma",
+      "source_checklist": [
+        "Increased glial cells, fibrillary background and variable pleomorphism"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1103,
+      "flags": [],
+      "meta": {
+        "identification_points": "Increased glial cells, fibrillary background and variable pleomorphism."
+      }
+    },
+    {
+      "id": "prac_pathology_neurosensory_s_055_glioblastoma_multifo",
+      "is_original_source": true,
+      "subject": "Pathology",
+      "category": "Neurosensory slides",
+      "title": "Glioblastoma multiforme",
+      "source_checklist": [
+        "Marked cellularity/pleomorphism, pseudopalisading necrosis and glomeruloid endothelial proliferation"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1104,
+      "flags": [],
+      "meta": {
+        "identification_points": "Marked cellularity/pleomorphism, pseudopalisading necrosis and glomeruloid endothelial proliferation."
+      }
+    },
+    {
+      "id": "prac_pathology_other_slides_i_056_respiratory",
+      "is_original_source": true,
+      "subject": "Pathology",
+      "category": "Other slides included in the practical guide",
+      "title": "Respiratory",
+      "source_checklist": [
+        "Respiratory: inflammatory nasal polyp, rhinosporidiosis, bronchiectasis, bronchioloalveolar carcinoma (term used in source), tuberculosis of lung and carcinoma of larynx."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1108,
+      "flags": [],
+      "meta": {}
+    },
+    {
+      "id": "prac_pathology_other_slides_i_057_gastrointestinal_hep",
+      "is_original_source": true,
+      "subject": "Pathology",
+      "category": "Other slides included in the practical guide",
+      "title": "Gastrointestinal / hepatobiliary",
+      "source_checklist": [
+        "Gastrointestinal / hepatobiliary: acute appendicitis, chronic cholecystitis, juvenile polyp, squamous cell carcinoma of oesophagus, adenocarcinoma of stomach/colon, chronic gastritis and hydatid cyst."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1110,
+      "flags": [],
+      "meta": {}
+    },
+    {
+      "id": "prac_pathology_other_slides_i_058_salivary_gland",
+      "is_original_source": true,
+      "subject": "Pathology",
+      "category": "Other slides included in the practical guide",
+      "title": "Salivary gland",
+      "source_checklist": [
+        "Salivary gland: Warthin tumour and pleomorphic adenoma."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1112,
+      "flags": [],
+      "meta": {}
+    },
+    {
+      "id": "prac_pharmacology_graphs_and_int_059_dose_response_curve",
+      "is_original_source": true,
+      "subject": "Pharmacology",
+      "category": "Graphs and interpretation",
+      "title": "Dose-response curve and log dose-response curve",
+      "source_checklist": [
+        "Dose-response curve and log dose-response curve: identify hyperbolic and sigmoid curves."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1131,
+      "flags": [],
+      "meta": {}
+    },
+    {
+      "id": "prac_pharmacology_graphs_and_int_060_receptor_binding_cur",
+      "is_original_source": true,
+      "subject": "Pharmacology",
+      "category": "Graphs and interpretation",
+      "title": "Receptor-binding curve",
+      "source_checklist": [
+        "Receptor-binding curve: identify Bmax and Kd; know what Kd represents."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1133,
+      "flags": [],
+      "meta": {}
+    },
+    {
+      "id": "prac_pharmacology_graphs_and_int_061_compare_potency_and",
+      "is_original_source": true,
+      "subject": "Pharmacology",
+      "category": "Graphs and interpretation",
+      "title": "Compare potency and efficacy; interpret curves for full agonist, partial agonist and inverse agonist.",
+      "source_checklist": [
+        "Compare potency and efficacy; interpret curves for full agonist, partial agonist and inverse agonist."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1135,
+      "flags": [],
+      "meta": {}
+    },
+    {
+      "id": "prac_pharmacology_graphs_and_int_062_competitive_antagoni",
+      "is_original_source": true,
+      "subject": "Pharmacology",
+      "category": "Graphs and interpretation",
+      "title": "Competitive antagonist",
+      "source_checklist": [
+        "Competitive antagonist: rightward shift with preserved maximum response. Non-competitive / irreversible antagonist: reduced maximum response."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1137,
+      "flags": [],
+      "meta": {}
+    },
+    {
+      "id": "prac_pharmacology_graphs_and_int_063_plasma_concentration",
+      "is_original_source": true,
+      "subject": "Pharmacology",
+      "category": "Graphs and interpretation",
+      "title": "Plasma concentration-time curve after a dose; identify half-life and time to steady state.",
+      "source_checklist": [
+        "Plasma concentration-time curve after a dose; identify half-life and time to steady state."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1139,
+      "flags": [],
+      "meta": {}
+    },
+    {
+      "id": "prac_pharmacology_graphs_and_int_064_first_order_versus_z",
+      "is_original_source": true,
+      "subject": "Pharmacology",
+      "category": "Graphs and interpretation",
+      "title": "First-order versus zero-order elimination curves.",
+      "source_checklist": [
+        "First-order versus zero-order elimination curves."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1141,
+      "flags": [],
+      "meta": {}
+    },
+    {
+      "id": "prac_pharmacology_graphs_and_int_065_tachyphylaxis",
+      "is_original_source": true,
+      "subject": "Pharmacology",
+      "category": "Graphs and interpretation",
+      "title": "Tachyphylaxis",
+      "source_checklist": [
+        "Tachyphylaxis: identify the response pattern after repeated doses and know the basic mechanisms listed in the guide."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1143,
+      "flags": [],
+      "meta": {}
+    },
+    {
+      "id": "prac_pharmacology_clinical_cases_066_therapeutic_drug_mon",
+      "is_original_source": true,
+      "subject": "Pharmacology",
+      "category": "Clinical cases and essential management topics",
+      "title": "Therapeutic drug monitoring",
+      "source_checklist": [
+        "Definition, indications, narrow therapeutic index and examples: aminoglycosides",
+        "antiepileptics (phenytoin, carbamazepine, valproate)",
+        "lithium",
+        "selected antipsychotics"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1149,
+      "flags": [],
+      "meta": {
+        "source_checklist_text": "Definition, indications, narrow therapeutic index and examples: aminoglycosides; antiepileptics (phenytoin, carbamazepine, valproate); lithium; selected antipsychotics."
+      }
+    },
+    {
+      "id": "prac_pharmacology_clinical_cases_067_general_poisoning_ap",
+      "is_original_source": true,
+      "subject": "Pharmacology",
+      "category": "Clinical cases and essential management topics",
+      "title": "General poisoning approach",
+      "source_checklist": [
+        "Initial ABCD assessment, monitoring, supportive care, decontamination when indicated and specific antidote"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1150,
+      "flags": [],
+      "meta": {
+        "source_checklist_text": "Initial ABCD assessment, monitoring, supportive care, decontamination when indicated and specific antidote."
+      }
+    },
+    {
+      "id": "prac_pharmacology_clinical_cases_068_paracetamol_poisonin",
+      "is_original_source": true,
+      "subject": "Pharmacology",
+      "category": "Clinical cases and essential management topics",
+      "title": "Paracetamol poisoning",
+      "source_checklist": [
+        "NAPQI toxicity, stages/features and acetylcysteine as the antidote"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1151,
+      "flags": [],
+      "meta": {
+        "source_checklist_text": "NAPQI toxicity, stages/features and acetylcysteine as the antidote."
+      }
+    },
+    {
+      "id": "prac_pharmacology_clinical_cases_069_organophosphate_pois",
+      "is_original_source": true,
+      "subject": "Pharmacology",
+      "category": "Clinical cases and essential management topics",
+      "title": "Organophosphate poisoning",
+      "source_checklist": [
+        "Muscarinic, nicotinic and CNS manifestations",
+        "decontamination/supportive care",
+        "atropine and pralidoxime"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1152,
+      "flags": [],
+      "meta": {
+        "source_checklist_text": "Muscarinic, nicotinic and CNS manifestations; decontamination/supportive care; atropine and pralidoxime."
+      }
+    },
+    {
+      "id": "prac_pharmacology_clinical_cases_070_phenytoin_toxicity",
+      "is_original_source": true,
+      "subject": "Pharmacology",
+      "category": "Clinical cases and essential management topics",
+      "title": "Phenytoin toxicity",
+      "source_checklist": [
+        "Acute and chronic features",
+        "toxicity risk and basic management/supportive measures"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1153,
+      "flags": [],
+      "meta": {
+        "source_checklist_text": "Acute and chronic features; toxicity risk and basic management/supportive measures."
+      }
+    },
+    {
+      "id": "prac_pharmacology_clinical_cases_071_patient_communicatio",
+      "is_original_source": true,
+      "subject": "Pharmacology",
+      "category": "Clinical cases and essential management topics",
+      "title": "Patient communication",
+      "source_checklist": [
+        "Practise explaining a diagnosis and treatment plan in simple language",
+        "counsel on correct use and warning signs"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1154,
+      "flags": [],
+      "meta": {
+        "source_checklist_text": "Practise explaining a diagnosis and treatment plan in simple language; counsel on correct use and warning signs."
+      }
+    },
+    {
+      "id": "prac_microbiology_culture_media_072_nutrient_broth_nutri",
+      "is_original_source": true,
+      "subject": "Microbiology",
+      "category": "Culture media",
+      "title": "Nutrient broth / nutrient agar",
+      "source_checklist": [
+        "Basic liquid / solid media",
+        "routine bacterial growth. Nutrient agar may be used to observe colony pigment"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1172,
+      "flags": [],
+      "meta": {
+        "source_checklist_text": "Basic liquid / solid media; routine bacterial growth. Nutrient agar may be used to observe colony pigment."
+      }
+    },
+    {
+      "id": "prac_microbiology_culture_media_073_blood_agar",
+      "is_original_source": true,
+      "subject": "Microbiology",
+      "category": "Culture media",
+      "title": "Blood agar",
+      "source_checklist": [
+        "Enriched medium",
+        "observe alpha, beta and gamma haemolysis",
+        "supports fastidious organisms"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1173,
+      "flags": [],
+      "meta": {
+        "source_checklist_text": "Enriched medium; observe alpha, beta and gamma haemolysis; supports fastidious organisms."
+      }
+    },
+    {
+      "id": "prac_microbiology_culture_media_074_chocolate_agar",
+      "is_original_source": true,
+      "subject": "Microbiology",
+      "category": "Culture media",
+      "title": "Chocolate agar",
+      "source_checklist": [
+        "Heated blood agar",
+        "releases X and V factors",
+        "supports organisms such as Haemophilus and Neisseria"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1174,
+      "flags": [],
+      "meta": {
+        "source_checklist_text": "Heated blood agar; releases X and V factors; supports organisms such as Haemophilus and Neisseria."
+      }
+    },
+    {
+      "id": "prac_microbiology_culture_media_075_macconkey_agar",
+      "is_original_source": true,
+      "subject": "Microbiology",
+      "category": "Culture media",
+      "title": "MacConkey agar",
+      "source_checklist": [
+        "Selective and differential",
+        "lactose fermenters are pink, non-lactose fermenters are colourless"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1175,
+      "flags": [],
+      "meta": {
+        "source_checklist_text": "Selective and differential; lactose fermenters are pink, non-lactose fermenters are colourless."
+      }
+    },
+    {
+      "id": "prac_microbiology_culture_media_076_robertson_s_cooked_m",
+      "is_original_source": true,
+      "subject": "Microbiology",
+      "category": "Culture media",
+      "title": "Robertson's cooked meat medium",
+      "source_checklist": [
+        "Enrichment / reducing medium for anaerobes",
+        "observe proteolysis where relevant"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1176,
+      "flags": [],
+      "meta": {
+        "source_checklist_text": "Enrichment / reducing medium for anaerobes; observe proteolysis where relevant."
+      }
+    },
+    {
+      "id": "prac_microbiology_culture_media_077_mueller_hinton_agar",
+      "is_original_source": true,
+      "subject": "Microbiology",
+      "category": "Culture media",
+      "title": "Mueller-Hinton agar",
+      "source_checklist": [
+        "Standard medium for antibiotic susceptibility testing"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1177,
+      "flags": [],
+      "meta": {
+        "source_checklist_text": "Standard medium for antibiotic susceptibility testing."
+      }
+    },
+    {
+      "id": "prac_microbiology_culture_media_078_lowenstein_jensen_me",
+      "is_original_source": true,
+      "subject": "Microbiology",
+      "category": "Culture media",
+      "title": "Lowenstein-Jensen medium",
+      "source_checklist": [
+        "Culture of Mycobacterium tuberculosis",
+        "rough, buff and tough colonies"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1178,
+      "flags": [],
+      "meta": {
+        "source_checklist_text": "Culture of Mycobacterium tuberculosis; rough, buff and tough colonies."
+      }
+    },
+    {
+      "id": "prac_microbiology_culture_media_079_sabouraud_dextrose_a",
+      "is_original_source": true,
+      "subject": "Microbiology",
+      "category": "Culture media",
+      "title": "Sabouraud dextrose agar",
+      "source_checklist": [
+        "Acidic medium for pathogenic fungi"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1179,
+      "flags": [],
+      "meta": {
+        "source_checklist_text": "Acidic medium for pathogenic fungi."
+      }
+    },
+    {
+      "id": "prac_microbiology_culture_media_080_castaneda_s_biphasic",
+      "is_original_source": true,
+      "subject": "Microbiology",
+      "category": "Culture media",
+      "title": "Castaneda's biphasic medium",
+      "source_checklist": [
+        "Blood culture for Brucella",
+        "contains liquid and solid phases"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1180,
+      "flags": [],
+      "meta": {
+        "source_checklist_text": "Blood culture for Brucella; contains liquid and solid phases."
+      }
+    },
+    {
+      "id": "prac_microbiology_culture_media_081_tcbs_agar",
+      "is_original_source": true,
+      "subject": "Microbiology",
+      "category": "Culture media",
+      "title": "TCBS agar",
+      "source_checklist": [
+        "Selective medium for Vibrio cholerae",
+        "yellow colonies with sucrose fermentation"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1181,
+      "flags": [],
+      "meta": {
+        "source_checklist_text": "Selective medium for Vibrio cholerae; yellow colonies with sucrose fermentation."
+      }
+    },
+    {
+      "id": "prac_microbiology_biochemical_te_082_tsi",
+      "is_original_source": true,
+      "subject": "Microbiology",
+      "category": "Biochemical tests",
+      "title": "TSI",
+      "source_checklist": [
+        "Interpret glucose/lactose/sucrose fermentation, gas and H2S production"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1187,
+      "flags": [],
+      "meta": {
+        "source_checklist_text": "Interpret glucose/lactose/sucrose fermentation, gas and H2S production."
+      }
+    },
+    {
+      "id": "prac_microbiology_biochemical_te_083_sim",
+      "is_original_source": true,
+      "subject": "Microbiology",
+      "category": "Biochemical tests",
+      "title": "SIM",
+      "source_checklist": [
+        "H2S production: blackening",
+        "indole: pink ring after Kovac reagent",
+        "motility: diffuse growth away from stab line"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1188,
+      "flags": [],
+      "meta": {
+        "source_checklist_text": "H2S production: blackening; indole: pink ring after Kovac reagent; motility: diffuse growth away from stab line."
+      }
+    },
+    {
+      "id": "prac_microbiology_biochemical_te_084_simmons_citrate",
+      "is_original_source": true,
+      "subject": "Microbiology",
+      "category": "Biochemical tests",
+      "title": "Simmons citrate",
+      "source_checklist": [
+        "Citrate utilization produces alkaline change",
+        "bromothymol blue changes from green to blue"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1189,
+      "flags": [],
+      "meta": {
+        "source_checklist_text": "Citrate utilization produces alkaline change; bromothymol blue changes from green to blue."
+      }
+    },
+    {
+      "id": "prac_microbiology_biochemical_te_085_christensen_s_urease",
+      "is_original_source": true,
+      "subject": "Microbiology",
+      "category": "Biochemical tests",
+      "title": "Christensen's urease",
+      "source_checklist": [
+        "Urea hydrolysis releases ammonia",
+        "phenol red turns pink in an alkaline reaction"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1190,
+      "flags": [],
+      "meta": {
+        "source_checklist_text": "Urea hydrolysis releases ammonia; phenol red turns pink in an alkaline reaction."
+      }
+    },
+    {
+      "id": "prac_microbiology_biochemical_te_086_oxidase",
+      "is_original_source": true,
+      "subject": "Microbiology",
+      "category": "Biochemical tests",
+      "title": "Oxidase",
+      "source_checklist": [
+        "Oxidase-positive colonies develop dark purple/blue colour with reagent"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1191,
+      "flags": [],
+      "meta": {
+        "source_checklist_text": "Oxidase-positive colonies develop dark purple/blue colour with reagent."
+      }
+    },
+    {
+      "id": "prac_microbiology_biochemical_te_087_catalase",
+      "is_original_source": true,
+      "subject": "Microbiology",
+      "category": "Biochemical tests",
+      "title": "Catalase",
+      "source_checklist": [
+        "Immediate bubbling after hydrogen peroxide",
+        "differentiates Staphylococcus from Streptococcus in routine identification"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1192,
+      "flags": [],
+      "meta": {
+        "source_checklist_text": "Immediate bubbling after hydrogen peroxide; differentiates Staphylococcus from Streptococcus in routine identification."
+      }
+    },
+    {
+      "id": "prac_microbiology_other_microbio_088_colony_morphology",
+      "is_original_source": true,
+      "subject": "Microbiology",
+      "category": "Other microbiology spotters",
+      "title": "Colony morphology",
+      "source_checklist": [
+        "Colony morphology: size, elevation, edge, opacity, consistency, pigment and haemolysis."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1196,
+      "flags": [],
+      "meta": {}
+    },
+    {
+      "id": "prac_microbiology_other_microbio_089_haemolysis_on_blood",
+      "is_original_source": true,
+      "subject": "Microbiology",
+      "category": "Other microbiology spotters",
+      "title": "Haemolysis on blood agar",
+      "source_checklist": [
+        "Haemolysis on blood agar: alpha, beta and gamma patterns; know what each looks like."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1198,
+      "flags": [],
+      "meta": {}
+    },
+    {
+      "id": "prac_microbiology_other_microbio_090_satellite_phenomenon",
+      "is_original_source": true,
+      "subject": "Microbiology",
+      "category": "Other microbiology spotters",
+      "title": "Satellite phenomenon",
+      "source_checklist": [
+        "Satellite phenomenon: Haemophilus influenzae around Staphylococcus aureus; X and V factor requirement."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1200,
+      "flags": [],
+      "meta": {}
+    },
+    {
+      "id": "prac_microbiology_other_microbio_091_antibiotic_susceptib",
+      "is_original_source": true,
+      "subject": "Microbiology",
+      "category": "Other microbiology spotters",
+      "title": "Antibiotic susceptibility testing",
+      "source_checklist": [
+        "Antibiotic susceptibility testing: disc diffusion / Kirby-Bauer, zone of inhibition and sensitive / intermediate / resistant interpretation; MIC and MBC by dilution methods."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1202,
+      "flags": [],
+      "meta": {}
+    },
+    {
+      "id": "prac_microbiology_other_microbio_092_blood_culture",
+      "is_original_source": true,
+      "subject": "Microbiology",
+      "category": "Other microbiology spotters",
+      "title": "Blood culture",
+      "source_checklist": [
+        "Blood culture: purpose, specimen handling concept and clinical indications."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1204,
+      "flags": [],
+      "meta": {}
+    },
+    {
+      "id": "prac_microbiology_laboratory_ins_093_hot_air_oven",
+      "is_original_source": true,
+      "subject": "Microbiology",
+      "category": "Laboratory instruments and sterilization",
+      "title": "Hot air oven",
+      "source_checklist": [
+        "Dry-heat sterilization, especially glassware"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1210,
+      "flags": [],
+      "meta": {
+        "source_checklist_text": "Dry-heat sterilization, especially glassware."
+      }
+    },
+    {
+      "id": "prac_microbiology_laboratory_ins_094_autoclave",
+      "is_original_source": true,
+      "subject": "Microbiology",
+      "category": "Laboratory instruments and sterilization",
+      "title": "Autoclave",
+      "source_checklist": [
+        "Steam under pressure",
+        "sterilization of culture media, dressings, instruments and other suitable materials"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1211,
+      "flags": [],
+      "meta": {
+        "source_checklist_text": "Steam under pressure; sterilization of culture media, dressings, instruments and other suitable materials."
+      }
+    },
+    {
+      "id": "prac_microbiology_laboratory_ins_095_candle_jar",
+      "is_original_source": true,
+      "subject": "Microbiology",
+      "category": "Laboratory instruments and sterilization",
+      "title": "Candle jar",
+      "source_checklist": [
+        "Creates a CO2-enriched atmosphere for capnophilic organisms"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1212,
+      "flags": [],
+      "meta": {
+        "source_checklist_text": "Creates a CO2-enriched atmosphere for capnophilic organisms."
+      }
+    },
+    {
+      "id": "prac_microbiology_laboratory_ins_096_incubator_co2_incuba",
+      "is_original_source": true,
+      "subject": "Microbiology",
+      "category": "Laboratory instruments and sterilization",
+      "title": "Incubator / CO2 incubator",
+      "source_checklist": [
+        "Controlled temperature for growth",
+        "CO2 incubator for capnophilic organisms"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1213,
+      "flags": [],
+      "meta": {
+        "source_checklist_text": "Controlled temperature for growth; CO2 incubator for capnophilic organisms."
+      }
+    },
+    {
+      "id": "prac_microbiology_laboratory_ins_097_inoculating_loop_str",
+      "is_original_source": true,
+      "subject": "Microbiology",
+      "category": "Laboratory instruments and sterilization",
+      "title": "Inoculating loop / straight wire",
+      "source_checklist": [
+        "Transfer and inoculate culture",
+        "pick colonies for biochemical tests"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1214,
+      "flags": [],
+      "meta": {
+        "source_checklist_text": "Transfer and inoculate culture; pick colonies for biochemical tests."
+      }
+    },
+    {
+      "id": "prac_microbiology_laboratory_ins_098_cryofreezer",
+      "is_original_source": true,
+      "subject": "Microbiology",
+      "category": "Laboratory instruments and sterilization",
+      "title": "Cryofreezer",
+      "source_checklist": [
+        "Low-temperature preservation of microorganisms"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1215,
+      "flags": [],
+      "meta": {
+        "source_checklist_text": "Low-temperature preservation of microorganisms."
+      }
+    },
+    {
+      "id": "prac_microbiology_laboratory_ins_099_centrifuge",
+      "is_original_source": true,
+      "subject": "Microbiology",
+      "category": "Laboratory instruments and sterilization",
+      "title": "Centrifuge",
+      "source_checklist": [
+        "Separate plasma/serum and concentrate biological-fluid components"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1216,
+      "flags": [],
+      "meta": {
+        "source_checklist_text": "Separate plasma/serum and concentrate biological-fluid components."
+      }
+    },
+    {
+      "id": "prac_microbiology_laboratory_ins_100_mcintosh_fildes_jar",
+      "is_original_source": true,
+      "subject": "Microbiology",
+      "category": "Laboratory instruments and sterilization",
+      "title": "McIntosh-Fildes jar / anaerobic jar",
+      "source_checklist": [
+        "Create anaerobic conditions for culture of anaerobes"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1217,
+      "flags": [],
+      "meta": {
+        "source_checklist_text": "Create anaerobic conditions for culture of anaerobes."
+      }
+    },
+    {
+      "id": "prac_microbiology_laboratory_ins_101_serological_water_ba",
+      "is_original_source": true,
+      "subject": "Microbiology",
+      "category": "Laboratory instruments and sterilization",
+      "title": "Serological water bath",
+      "source_checklist": [
+        "Maintain temperature during serological reactions"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1218,
+      "flags": [],
+      "meta": {
+        "source_checklist_text": "Maintain temperature during serological reactions."
+      }
+    },
+    {
+      "id": "prac_microbiology_laboratory_ins_102_colony_illuminator_m",
+      "is_original_source": true,
+      "subject": "Microbiology",
+      "category": "Laboratory instruments and sterilization",
+      "title": "Colony illuminator / microscope",
+      "source_checklist": [
+        "Examine colony features / magnify microscopic organisms, cells and parasites"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1219,
+      "flags": [],
+      "meta": {
+        "source_checklist_text": "Examine colony features / magnify microscopic organisms, cells and parasites."
+      }
+    },
+    {
+      "id": "prac_microbiology_laboratory_ins_103_spirit_lamp",
+      "is_original_source": true,
+      "subject": "Microbiology",
+      "category": "Laboratory instruments and sterilization",
+      "title": "Spirit lamp",
+      "source_checklist": [
+        "Aseptic flame and dry-heat sterilization use"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1220,
+      "flags": [],
+      "meta": {
+        "source_checklist_text": "Aseptic flame and dry-heat sterilization use."
+      }
+    },
+    {
+      "id": "prac_microbiology_laboratory_ins_104_cotton_swab_amies_tr",
+      "is_original_source": true,
+      "subject": "Microbiology",
+      "category": "Laboratory instruments and sterilization",
+      "title": "Cotton swab / Amies transport medium",
+      "source_checklist": [
+        "Collect and transport specimens",
+        "Amies is used for transport including Neisseria in the source guide"
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "confirmed_in_practical_guide",
+      "source_ref": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1221,
+      "flags": [],
+      "meta": {
+        "source_checklist_text": "Collect and transport specimens; Amies is used for transport including Neisseria in the source guide."
+      }
+    },
+    {
+      "id": "prac_community_me_applied_numeri_105_demography_calculati",
+      "is_original_source": true,
+      "subject": "Community Medicine",
+      "category": "Applied / numerical practice",
+      "title": "Demography calculations",
+      "source_checklist": [
+        "Demography calculations: crude birth/death rates, general and age-specific fertility, total fertility rate, infant/neonatal/maternal mortality, sex ratio, dependency ratio, migration rates, NRR and life expectancy concepts."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "applied_practice_task_not_confirmed_practical_ospe",
+      "source_ref": "Community Medicine syllabus & QB cross-reference",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1235,
+      "flags": [
+        "no_separate_cm_practical_ospe_supplied",
+        "applied_practice_task_not_confirmed_practical_ospe"
+      ],
+      "meta": {}
+    },
+    {
+      "id": "prac_community_me_applied_numeri_106_population_work",
+      "is_original_source": true,
+      "subject": "Community Medicine",
+      "category": "Applied / numerical practice",
+      "title": "Population work",
+      "source_checklist": [
+        "Population work: read/interpret a population pyramid; compare age structures; practise population projection and doubling-time problems."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "applied_practice_task_not_confirmed_practical_ospe",
+      "source_ref": "Community Medicine syllabus & QB cross-reference",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1237,
+      "flags": [
+        "no_separate_cm_practical_ospe_supplied",
+        "applied_practice_task_not_confirmed_practical_ospe"
+      ],
+      "meta": {}
+    },
+    {
+      "id": "prac_community_me_applied_numeri_107_epidemiology",
+      "is_original_source": true,
+      "subject": "Community Medicine",
+      "category": "Applied / numerical practice",
+      "title": "Epidemiology",
+      "source_checklist": [
+        "Epidemiology: draw an RCT flowchart; distinguish cohort and case-control studies; identify levels of prevention; explain screening criteria and surveillance steps."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "applied_practice_task_not_confirmed_practical_ospe",
+      "source_ref": "Community Medicine syllabus & QB cross-reference",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1239,
+      "flags": [
+        "no_separate_cm_practical_ospe_supplied",
+        "applied_practice_task_not_confirmed_practical_ospe"
+      ],
+      "meta": {}
+    },
+    {
+      "id": "prac_community_me_applied_numeri_108_biostatistics_cross",
+      "is_original_source": true,
+      "subject": "Community Medicine",
+      "category": "Applied / numerical practice",
+      "title": "Biostatistics cross-reference",
+      "source_checklist": [
+        "Biostatistics cross-reference: data tables/graphs, discrete versus continuous variables, mean/median/mode, probability calculations and scatter-plot/correlation interpretation."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "applied_practice_task_not_confirmed_practical_ospe",
+      "source_ref": "Community Medicine syllabus & QB cross-reference",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1241,
+      "flags": [
+        "no_separate_cm_practical_ospe_supplied",
+        "applied_practice_task_not_confirmed_practical_ospe"
+      ],
+      "meta": {}
+    },
+    {
+      "id": "prac_community_me_applied_numeri_109_health_promotion",
+      "is_original_source": true,
+      "subject": "Community Medicine",
+      "category": "Applied / numerical practice",
+      "title": "Health promotion",
+      "source_checklist": [
+        "Health promotion: prepare a simple health-education plan; select teaching method/media; demonstrate patient counselling and interpersonal communication; identify barriers and evaluation indicators."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "applied_practice_task_not_confirmed_practical_ospe",
+      "source_ref": "Community Medicine syllabus & QB cross-reference",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1243,
+      "flags": [
+        "no_separate_cm_practical_ospe_supplied",
+        "applied_practice_task_not_confirmed_practical_ospe"
+      ],
+      "meta": {}
+    },
+    {
+      "id": "prac_community_me_applied_numeri_110_environmental_health",
+      "is_original_source": true,
+      "subject": "Community Medicine",
+      "category": "Applied / numerical practice",
+      "title": "Environmental health",
+      "source_checklist": [
+        "Environmental health: water source/quality/purification; water-related disease prevention; solid/liquid/health-care waste classification and management; air-pollution sources and mitigation."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "applied_practice_task_not_confirmed_practical_ospe",
+      "source_ref": "Community Medicine syllabus & QB cross-reference",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1245,
+      "flags": [
+        "no_separate_cm_practical_ospe_supplied",
+        "applied_practice_task_not_confirmed_practical_ospe"
+      ],
+      "meta": {}
+    },
+    {
+      "id": "prac_community_me_applied_numeri_111_family_health_and_nu",
+      "is_original_source": true,
+      "subject": "Community Medicine",
+      "category": "Applied / numerical practice",
+      "title": "Family health and nutrition",
+      "source_checklist": [
+        "Family health and nutrition: interpret anthropometric measurements; plan infant/child feeding counselling; breastfeeding and complementary feeding; family-planning counselling; immunization schedule and cold-chain concepts."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "applied_practice_task_not_confirmed_practical_ospe",
+      "source_ref": "Community Medicine syllabus & QB cross-reference",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1247,
+      "flags": [
+        "no_separate_cm_practical_ospe_supplied",
+        "applied_practice_task_not_confirmed_practical_ospe"
+      ],
+      "meta": {}
+    },
+    {
+      "id": "prac_community_me_applied_numeri_112_occupational_and_med",
+      "is_original_source": true,
+      "subject": "Community Medicine",
+      "category": "Applied / numerical practice",
+      "title": "Occupational and medical entomology",
+      "source_checklist": [
+        "Occupational and medical entomology: identify hazard categories, risk-control measures and important vectors/insects listed in the syllabus."
+      ],
+      "priority": null,
+      "related_written_pyq_evidence": null,
+      "related_written_pyq_years": [],
+      "qualification": "applied_practice_task_not_confirmed_practical_ospe",
+      "source_ref": "Community Medicine syllabus & QB cross-reference",
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 1249,
+      "flags": [
+        "no_separate_cm_practical_ospe_supplied",
+        "applied_practice_task_not_confirmed_practical_ospe"
+      ],
+      "meta": {}
+    }
+  ],
+  "priority_notes": [
+    {
+      "subject": "Anatomy",
+      "priority": "A+",
+      "topic": "Shoulder, hip and knee joints: articular surfaces, ligaments, movements, stability and applied anatomy.",
+      "related_written_pyq_evidence": "Hip: 2078, 2076, 2067, 2066, 2064, 2063, 2062. Shoulder: 2070, 2069, 2068, 2062, 2057. Knee/bursae: 2076, 2073-Supp, 2071.",
+      "years": [
+        "2078",
+        "2076",
+        "2067",
+        "2066",
+        "2064",
+        "2063",
+        "2062",
+        "2070",
+        "2069",
+        "2068",
+        "2057",
+        "2073-Supp",
+        "2071"
+      ],
+      "source_line": 1073
+    },
+    {
+      "subject": "Anatomy",
+      "priority": "A+",
+      "topic": "Peripheral nerves and plexuses: root values, branches, motor/sensory supply and lesion signs.",
+      "related_written_pyq_evidence": "Related nerve/plexus questions span 2075, 2074, 2073, 2070, 2068, 2067, 2065, 2064 and 2061.",
+      "years": [
+        "2075",
+        "2074",
+        "2073",
+        "2070",
+        "2068",
+        "2067",
+        "2065",
+        "2064",
+        "2061"
+      ],
+      "source_line": 1074
+    },
+    {
+      "subject": "Anatomy",
+      "priority": "A",
+      "topic": "Histology: compact bone, cartilage, muscle and epithelium slides.",
+      "related_written_pyq_evidence": "Compact bone: 2075, 2074; hyaline cartilage: 2076; elastic cartilage: 2066; Haversian system: 2068; cardiac muscle: 2079; transitional epithelium: 2076.",
+      "years": [
+        "2075",
+        "2074",
+        "2076",
+        "2066",
+        "2068",
+        "2079"
+      ],
+      "source_line": 1075
+    },
+    {
+      "subject": "Anatomy",
+      "priority": "A",
+      "topic": "Brain/spinal cord structures and cranial nerves, especially facial nerve.",
+      "related_written_pyq_evidence": "Facial nerve: 2079, 2069, 2067, 2066; internal capsule and brainstem/cord topics recur in multiple years.",
+      "years": [
+        "2079",
+        "2069",
+        "2067",
+        "2066"
+      ],
+      "source_line": 1076
+    },
+    {
+      "subject": "Anatomy",
+      "priority": "A",
+      "topic": "Embryology and genetics charts: neural tube, fertilization, chromosomal syndromes.",
+      "related_written_pyq_evidence": "Neurulation/neural-tube formation: 2075, 2074; neural crest: 2073-Supp, 2068, 2065; genetics questions recur from 2076 to 2066.",
+      "years": [
+        "2075",
+        "2074",
+        "2073-Supp",
+        "2068",
+        "2065",
+        "2076",
+        "2066"
+      ],
+      "source_line": 1077
+    },
+    {
+      "subject": "Anatomy",
+      "priority": "B",
+      "topic": "Bone identification, side determination, landmarks and muscle attachments; muscle OINA spotters.",
+      "related_written_pyq_evidence": "OSPE compilation explicitly lists these stations; related written joint/muscle anatomy is recurrent, but the spotter years are not recorded.",
+      "years": [],
+      "source_line": 1078
+    },
+    {
+      "subject": "Pathology",
+      "priority": "A+",
+      "topic": "Osteomyelitis; osteosarcoma / bone tumours; giant cell tumour; muscular dystrophy; schwannoma and major CNS tumours.",
+      "related_written_pyq_evidence": null,
+      "years": [],
+      "source_line": 1120
+    },
+    {
+      "subject": "Pathology",
+      "priority": "A",
+      "topic": "Meningioma, astrocytoma / glioblastoma, retinoblastoma, BCC, SCC and malignant melanoma.",
+      "related_written_pyq_evidence": null,
+      "years": [],
+      "source_line": 1121
+    },
+    {
+      "subject": "Pathology",
+      "priority": "B",
+      "topic": "Lipoma, rhabdomyosarcoma, hemangioma and the listed respiratory / GI slides.",
+      "related_written_pyq_evidence": null,
+      "years": [],
+      "source_line": 1122
+    },
+    {
+      "subject": "Pathology",
+      "priority": "C",
+      "topic": "Other slides: learn the hallmark feature and clinical setting, then revise the full morphology.",
+      "related_written_pyq_evidence": null,
+      "years": [],
+      "source_line": 1123
+    },
+    {
+      "subject": "Pathology",
+      "priority": "EVIDENCE_NOTE",
+      "topic": "Related written-question evidence in the question bank includes repeated osteomyelitis (pyogenic: 2076, 2072, 2069, 2068, 2066 and older; tuberculous: 2075, 2071), bone tumours including osteosarcoma / osteoclastoma, and muscular dystrophy (2076, 2074, 2071, 2069). CNS tumour questions include glioma / glioblastoma and peripheral nerve tumours. These support prioritization for study, not practical-station year claims.",
+      "related_written_pyq_evidence": "Related written-question evidence in the question bank includes repeated osteomyelitis (pyogenic: 2076, 2072, 2069, 2068, 2066 and older; tuberculous: 2075, 2071), bone tumours including osteosarcoma / osteoclastoma, and muscular dystrophy (2076, 2074, 2071, 2069). CNS tumour questions include glioma / glioblastoma and peripheral nerve tumours. These support prioritization for study, not practical-station year claims.",
+      "years": [
+        "2076",
+        "2072",
+        "2069",
+        "2068",
+        "2066",
+        "2075",
+        "2071",
+        "2074"
+      ],
+      "source_line": 1125
+    },
+    {
+      "subject": "Pharmacology",
+      "priority": "A",
+      "topic": "High priority: dose-response curves, potency versus efficacy, agonist/antagonist interpretation, half-life and elimination kinetics.",
+      "related_written_pyq_evidence": null,
+      "years": [],
+      "source_line": 1158
+    },
+    {
+      "subject": "Pharmacology",
+      "priority": "A",
+      "topic": "High priority: organophosphate poisoning and atropine / pralidoxime rationale; ADR classification and practical recognition.",
+      "related_written_pyq_evidence": null,
+      "years": [],
+      "source_line": 1160
+    },
+    {
+      "subject": "Pharmacology",
+      "priority": "B",
+      "topic": "Also revise: TDM indications, paracetamol poisoning, phenytoin toxicity and rational prescription / patient counselling.",
+      "related_written_pyq_evidence": null,
+      "years": [],
+      "source_line": 1162
+    },
+    {
+      "subject": "Microbiology",
+      "priority": "A+",
+      "topic": "sterilization and autoclave / hot-air oven; these have repeated written-question labels across 2078, 2075, 2074, 2072, 2069 and earlier years.",
+      "related_written_pyq_evidence": "sterilization and autoclave / hot-air oven; these have repeated written-question labels across 2078, 2075, 2074, 2072, 2069 and earlier years.",
+      "years": [
+        "2078",
+        "2075",
+        "2074",
+        "2072",
+        "2069"
+      ],
+      "source_line": 1225
+    },
+    {
+      "subject": "Microbiology",
+      "priority": "A",
+      "topic": "Gram staining principle/procedure; normal flora and beneficial roles; culture media and antibiotic susceptibility testing.",
+      "related_written_pyq_evidence": "Gram staining principle/procedure; normal flora and beneficial roles; culture media and antibiotic susceptibility testing.",
+      "years": [],
+      "source_line": 1227
+    },
+    {
+      "subject": "Microbiology",
+      "priority": "B",
+      "topic": "bacterial morphology, Koch postulates, biochemical identification tests and laboratory instruments.",
+      "related_written_pyq_evidence": "bacterial morphology, Koch postulates, biochemical identification tests and laboratory instruments.",
+      "years": [],
+      "source_line": 1229
+    }
+  ],
+  "unverified_gaps": [
+    {
+      "text": "No separate physiology practical manual, physiology OSPE bank or year-labelled physiology practical question set was supplied.",
+      "source_line": 1253
+    },
+    {
+      "text": "No separate biochemistry practical manual / spotter file was supplied.",
+      "source_line": 1255
+    },
+    {
+      "text": "No Community Medicine practical OSPE or field-practical past-paper collection was supplied.",
+      "source_line": 1257
+    },
+    {
+      "text": "The anatomy OSPE compilation is a station guide and has no reliable year-by-year station recurrence table. The Pathology/Pharmacology/Microbiology guide lists practical topics and cases but is not a dated past-paper register.",
+      "source_line": 1259
+    },
+    {
+      "text": "Therefore, priority ratings in this section combine the practical-guide station lists with related written PYQ recurrence where available; they must not be interpreted as proven practical-paper frequency.",
+      "source_line": 1261
+    }
+  ],
+  "appendix_source_files": [
+    {
+      "text": "Anatomy OSPE compiled(1).pdf: 129 pages. Station distribution on page 1; histology slides and spotters across pages 2–129.",
+      "source_line": 1265
+    },
+    {
+      "text": "Quick Revision (Patho, Pharma, Micro).pdf: 17 pages. Pathology microscopy and case histories on pages 1–5; pharmacology cases/graphs on pages 6–12; microbiology media, tests and instruments on pages 12–17.",
+      "source_line": 1267
+    },
+    {
+      "text": "All_Pages_OCR.md: earlier TU MBBS question-bank transcription. Used for related year-labelled written-question recurrence (including anatomy, pathology and microbiology).",
+      "source_line": 1269
+    },
+    {
+      "text": "IBMS and Community Medicine syllabus scans: used to keep the practical checklist within the supplied course structure.",
+      "source_line": 1271
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-22T10:04:48.847659+00:00",
+  "primary_source": {
+    "filename": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+    "path": "source/MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+    "sha256": "83d6ba4558cfd05e620861bd7e95275829dddc293307e4fbc71e020cf257255c",
+    "line_count": 1273,
+    "byte_count": 99379
+  },
+  "upstream_references_cited_in_source": [
+    {
+      "id": "src_ibms_scan",
+      "title": "IBMS syllabus scan (Fast Track Basic Science TU)",
+      "pages": 30,
+      "type": "syllabus_scan",
+      "line_ref": 11,
+      "notes": "No distinct General Pathology block shown in the 30 supplied pages."
+    },
+    {
+      "id": "src_cm_scan",
+      "title": "Community Medicine syllabus scan",
+      "pages": 12,
+      "type": "syllabus_scan",
+      "line_ref": 13,
+      "notes": "Covers Demography, HPE, Sociology, Environmental/Occupational Health, Family Health/Nutrition, Epidemiology. Page 6 largely blank/poorly captured. Biostatistics not a separate heading."
+    },
+    {
+      "id": "src_qb_ocr",
+      "title": "All_Pages_OCR.md — earlier TU MBBS question-bank transcription",
+      "pages": 91,
+      "type": "question_bank_ocr",
+      "line_ref": 15,
+      "notes": "Visible year labels extend across older papers through 2079. OCR contains recognition errors in some year labels, marks, and wording."
+    },
+    {
+      "id": "src_anat_ospe",
+      "title": "Anatomy OSPE compiled(1).pdf",
+      "pages": 129,
+      "type": "practical_guide",
+      "line_ref": 1265,
+      "notes": "Station distribution on page 1 (OSPE 76, viva 20, record 4); histology slides and spotters on pages 2-129. No reliable year-by-year station recurrence."
+    },
+    {
+      "id": "src_ppm_practical",
+      "title": "Quick Revision (Patho, Pharma, Micro).pdf",
+      "pages": 17,
+      "type": "practical_guide",
+      "line_ref": 1267,
+      "notes": "Pathology microscopy/cases pp. 1-5; Pharmacology cases/graphs pp. 6-12; Microbiology media, tests, instruments pp. 12-17. Not a dated past-paper register."
+    }
+  ],
+  "generated_exports": [
+    {
+      "filename": "MASTER_SYLLABUS.md",
+      "description": "Complete human-readable syllabus with stable IDs and boundary flags."
+    },
+    {
+      "filename": "MASTER_SYLLABUS.json",
+      "description": "Structured arbitrary-depth syllabus hierarchy."
+    },
+    {
+      "filename": "MASTER_PYQ.json",
+      "description": "Grouped previous-year question patterns with preserved years, priorities, and uncertainty flags."
+    },
+    {
+      "filename": "MASTER_PRACTICALS.json",
+      "description": "Practical stations, checklists, slide tables, priority notes, and unverified gaps."
+    },
+    {
+      "filename": "IMPORT_REPORT.md",
+      "description": "Line-by-line reconciliation and validation report."
+    },
+    {
+      "filename": "SOURCE_MANIFEST.json",
+      "description": "Source provenance, hashes, counts, and stable ID inventory."
+    }
+  ],
+  "counts": {
+    "syllabus_nodes_total": 416,
+    "syllabus_nodes_by_type": {
+      "course": 1,
+      "programme": 2,
+      "system": 3,
+      "subject": 19,
+      "topic": 56,
+      "subtopic": 328,
+      "unit": 7
+    },
+    "raw_part1_part2_bullets": 328,
+    "extracted_subtopic_nodes": 328,
+    "missing_syllabus_bullets": 0,
+    "pyq_patterns": 58,
+    "pyq_by_priority": {
+      "A+": 12,
+      "A": 29,
+      "B": 16,
+      "C": 1
+    },
+    "pyq_by_system": {
+      "IBMS General": 14,
+      "MSK": 13,
+      "Neuro": 14,
+      "Community Medicine": 17
+    },
+    "practical_station_groups": 9,
+    "practical_items": 112,
+    "practical_by_subject": {
+      "Anatomy": 43,
+      "Pathology": 15,
+      "Pharmacology": 13,
+      "Microbiology": 33,
+      "Community Medicine": 8
+    },
+    "practical_priority_notes": 17
+  },
+  "stable_ids": {
+    "course_id": "course_mbbs_y1",
+    "programme_ids": [
+      "prog_ibms",
+      "prog_community_medicine"
+    ],
+    "system_and_unit_ids": [
+      "sys_ibms_general",
+      "sys_ibms_msk",
+      "sys_ibms_neuro",
+      "unit_cm_demography",
+      "unit_cm_health_promotion_and_educa",
+      "unit_cm_medical_sociology_and_anth",
+      "unit_cm_environmental_and_occupati",
+      "unit_cm_family_health_and_nutritio",
+      "unit_cm_epidemiology",
+      "unit_cm_biostatistics_question_ban"
+    ],
+    "subject_ids": [
+      "subj_sys_ibms_gener_anatomy",
+      "subj_sys_ibms_gener_general_embryology",
+      "subj_sys_ibms_gener_physiology",
+      "subj_sys_ibms_gener_pharmacology",
+      "subj_sys_ibms_gener_biochemistry",
+      "subj_sys_ibms_gener_microbiology",
+      "subj_sys_ibms_gener_general_pathology_boun",
+      "subj_sys_ibms_msk_anatomy",
+      "subj_sys_ibms_msk_physiology",
+      "subj_sys_ibms_msk_pharmacology",
+      "subj_sys_ibms_msk_pathology",
+      "subj_sys_ibms_msk_biochemistry",
+      "subj_sys_ibms_msk_microbiology",
+      "subj_sys_ibms_neuro_anatomy",
+      "subj_sys_ibms_neuro_physiology",
+      "subj_sys_ibms_neuro_pharmacology",
+      "subj_sys_ibms_neuro_pathology",
+      "subj_sys_ibms_neuro_biochemistry",
+      "subj_sys_ibms_neuro_microbiology"
+    ],
+    "pyq_id_count": 58,
+    "practical_id_count": 112
+  }
+}
