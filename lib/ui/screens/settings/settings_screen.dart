@@ -14,7 +14,9 @@ import '../../../state/study_controller.dart';
 import '../../../state/syllabus_controller.dart';
 import '../../../state/vault_controller.dart';
 import 'about_screen.dart';
+import 'data_manager_screen.dart';
 import 'recycle_bin_screen.dart';
+import 'tag_manager_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -64,11 +66,46 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
           _Header('Study Preferences'),
           Card(
-            child: ListTile(
-              leading: const Icon(Icons.repeat_rounded),
-              title: const Text('Revision Intervals'),
-              subtitle: Text(app.revisionIntervals.map((d) => '${d}d').join(' · ')),
-              onTap: () => _editIntervals(context, app),
+            child: Column(
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.repeat_rounded),
+                  title: const Text('Revision Intervals'),
+                  subtitle: Text(app.revisionIntervals.map((d) => '${d}d').join(' · ')),
+                  onTap: () => _editIntervals(context, app),
+                ),
+                const Divider(height: 1),
+                SwitchListTile(
+                  secondary: const Icon(Icons.notifications_active_outlined),
+                  title: const Text('Daily Revision Digest'),
+                  subtitle: Text(
+                    app.dailyDigestEnabled
+                        ? 'At ${app.dailyDigestHour.toString().padLeft(2, '0')}:${app.dailyDigestMinute.toString().padLeft(2, '0')}'
+                        : 'Off',
+                  ),
+                  value: app.dailyDigestEnabled,
+                  onChanged: (v) => app.setDailyDigest(
+                    enabled: v,
+                    dueCount: syllabus.dueRevisions.length + context.read<PyqController>().dueRevisions.length,
+                  ),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(Icons.label_outline_rounded),
+                  title: const Text('Tag Manager'),
+                  subtitle: Text('${syllabus.tags.length} tag(s) across topics, notes, files, PYQs'),
+                  trailing: const Icon(Icons.chevron_right_rounded, size: 18),
+                  onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const TagManagerScreen())),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(Icons.import_export_rounded),
+                  title: const Text('Import, Converter & Data Manager'),
+                  subtitle: const Text('Strict JSON v1, Markdown outline converter, bulk delete'),
+                  trailing: const Icon(Icons.chevron_right_rounded, size: 18),
+                  onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const DataManagerScreen())),
+                ),
+              ],
             ),
           ),
           const SizedBox(height: 16),

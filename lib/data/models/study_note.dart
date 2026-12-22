@@ -29,6 +29,7 @@ class StudyNote {
 
   StudyNote copyWith({
     String? nodeId,
+    bool clearNodeId = false,
     String? questionId,
     String? practicalId,
     String? title,
@@ -42,7 +43,7 @@ class StudyNote {
   }) =>
       StudyNote(
         id: id,
-        nodeId: nodeId ?? this.nodeId,
+        nodeId: clearNodeId ? null : (nodeId ?? this.nodeId),
         questionId: questionId ?? this.questionId,
         practicalId: practicalId ?? this.practicalId,
         title: title ?? this.title,

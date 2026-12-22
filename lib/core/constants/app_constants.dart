@@ -4,11 +4,11 @@ library;
 class AppConstants {
   static const String appName = 'FINX';
   static const String appSubtitle = 'Study Management & Syllabus Tracker';
-  static const String appVersion = '1.0.0';
+  static const String appVersion = '3.0.0';
   static const String attribution = 'Made by Subash';
   static const String driveVaultFolderName = 'FINX Study Vault';
   static const String dbFileName = 'finx_study.db';
-  static const int dbVersion = 1;
+  static const int dbVersion = 2;
   static const String seedVersion = '1.0.0';
 
   // Default Pomodoro durations (minutes)

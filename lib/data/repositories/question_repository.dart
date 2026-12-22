@@ -72,10 +72,17 @@ class QuestionRepository {
     required String questionText,
     String? programme,
     String? systemOrUnit,
+    String? sectionHeading,
+    String? evidenceText,
     List<String> years = const [],
+    bool yearUncertain = false,
     double? marks,
     String? priority,
     String? studyDirection,
+    String? userAnswer,
+    List<String> flags = const [],
+    String? nextRevisionAt,
+    int revisionCount = 0,
     List<String> linkedNodeIds = const [],
   }) async {
     final db = await _db;
@@ -86,13 +93,20 @@ class QuestionRepository {
       questionFormat: questionFormat,
       programme: programme,
       systemOrUnit: systemOrUnit,
+      sectionHeading: sectionHeading,
       questionText: questionText.trim(),
+      evidenceText: evidenceText,
       years: years,
+      yearUncertain: yearUncertain,
       marks: marks,
       priority: priority,
       studyDirection: studyDirection,
+      userAnswer: userAnswer,
       status: 'not_attempted',
       isOriginalSource: false,
+      flags: flags,
+      nextRevisionAt: nextRevisionAt,
+      revisionCount: revisionCount,
       createdAt: now,
       updatedAt: now,
       linkedNodeIds: linkedNodeIds,
@@ -140,6 +154,22 @@ class QuestionRepository {
     ''', [status, isAttempt ? 1 : 0, isAttempt ? now : null, now, questionId]);
   }
 
+  Future<void> updateRevision(
+    String questionId, {
+    required String? nextRevisionAt,
+    int? revisionCount,
+  }) async {
+    final db = await _db;
+    final values = <String, Object?>{
+      'next_revision_at': nextRevisionAt,
+      'updated_at': Formatters.nowIso(),
+    };
+    if (revisionCount != null) {
+      values['revision_count'] = revisionCount;
+    }
+    await db.update('questions', values, where: 'id = ?', whereArgs: [questionId]);
+  }
+
   Future<void> saveUserAnswer(String questionId, String answer) async {
     final db = await _db;
     await db.update(
@@ -175,5 +205,31 @@ class QuestionRepository {
     final db = await _db;
     await db.delete('questions', where: 'id = ?', whereArgs: [questionId]);
     await db.delete('question_node_links', where: 'question_id = ?', whereArgs: [questionId]);
+    await db.delete('entity_tags', where: 'entity_type = ? AND entity_id = ?', whereArgs: ['question', questionId]);
+  }
+
+  Future<void> unlinkAllNodes() async {
+    final db = await _db;
+    await db.delete('question_node_links');
+  }
+
+  Future<int> clearAllQuestions({bool permanent = false}) async {
+    final db = await _db;
+    if (permanent) {
+      final count = (await db.rawQuery('SELECT COUNT(*) AS c FROM questions')).first['c'] as int;
+      await db.transaction((txn) async {
+        await txn.delete('questions');
+        await txn.delete('question_node_links');
+        await txn.delete('entity_tags', where: 'entity_type = ?', whereArgs: ['question']);
+      });
+      return count;
+    } else {
+      final now = Formatters.nowIso();
+      return db.update(
+        'questions',
+        {'deleted_at': now, 'updated_at': now},
+        where: 'deleted_at IS NULL',
+      );
+    }
   }
 }

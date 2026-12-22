@@ -1,10 +1,12 @@
 import 'package:file_picker/file_picker.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../state/syllabus_controller.dart';
 import '../../state/vault_controller.dart';
+import 'searchable_node_picker.dart';
+import 'tag_widgets.dart';
 
 /// Quick Capture sheet accessible from Home or Vault for instant note, photo, or file capture.
 Future<void> showQuickCaptureSheet(BuildContext context, {String? nodeId}) {
@@ -28,6 +30,7 @@ class _QuickCaptureSheetState extends State<_QuickCaptureSheet> {
   final _titleCtrl = TextEditingController();
   final _bodyCtrl = TextEditingController();
   String? _selectedNodeId;
+  final Set<String> _selectedTagIds = {};
   bool _busy = false;
 
   @override
@@ -43,15 +46,23 @@ class _QuickCaptureSheetState extends State<_QuickCaptureSheet> {
     super.dispose();
   }
 
+  Future<void> _attachTags(String entityType, String entityId) async {
+    final syllabus = context.read<SyllabusController>();
+    for (final tid in _selectedTagIds) {
+      await syllabus.toggleEntityTag(tid, entityType, entityId, attach: true);
+    }
+  }
+
   Future<void> _saveNote() async {
     if (_titleCtrl.text.trim().isEmpty && _bodyCtrl.text.trim().isEmpty) return;
     setState(() => _busy = true);
-    await context.read<VaultController>().createNote(
+    final note = await context.read<VaultController>().createNote(
           nodeId: _selectedNodeId,
           title: _titleCtrl.text.trim().isEmpty ? 'Quick Capture' : _titleCtrl.text.trim(),
           content: _bodyCtrl.text.trim(),
           noteType: 'quick_capture',
         );
+    await _attachTags('note', note.id);
     if (mounted) {
       Navigator.pop(context);
       ScaffoldMessenger.of(context).showSnackBar(
@@ -68,13 +79,14 @@ class _QuickCaptureSheetState extends State<_QuickCaptureSheet> {
       setState(() => _busy = true);
       final syllabus = context.read<SyllabusController>();
       final folder = syllabus.vaultFolderPathFor(_selectedNodeId);
-      final (_, isDup) = await context.read<VaultController>().importAttachment(
+      final (att, isDup) = await context.read<VaultController>().importAttachment(
             sourcePath: img.path,
             folderRelPath: folder,
             category: 'photo',
             preferredFileName: img.name,
             nodeId: _selectedNodeId,
           );
+      await _attachTags('attachment', att.id);
       if (mounted) {
         Navigator.pop(context);
         ScaffoldMessenger.of(context).showSnackBar(
@@ -94,21 +106,20 @@ class _QuickCaptureSheetState extends State<_QuickCaptureSheet> {
   Future<void> _pickFile() async {
     try {
       final result = await FilePicker.pickFiles();
-      if (result.isEmpty || result.first.path == null || !mounted) {
-        return;
-      }
+      if (result.isEmpty || result.first.path == null || !mounted) return;
       final file = result.first;
       setState(() => _busy = true);
       final syllabus = context.read<SyllabusController>();
       final folder = syllabus.vaultFolderPathFor(_selectedNodeId);
       final isPdf = (file.extension ?? '').toLowerCase() == 'pdf';
-      final (_, isDup) = await context.read<VaultController>().importAttachment(
+      final (att, isDup) = await context.read<VaultController>().importAttachment(
             sourcePath: file.path!,
             folderRelPath: folder,
             category: isPdf ? 'pdf' : 'document',
             preferredFileName: file.name,
             nodeId: _selectedNodeId,
           );
+      await _attachTags('attachment', att.id);
       if (mounted) {
         Navigator.pop(context);
         ScaffoldMessenger.of(context).showSnackBar(
@@ -129,7 +140,7 @@ class _QuickCaptureSheetState extends State<_QuickCaptureSheet> {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final syllabus = context.watch<SyllabusController>();
-    final nodes = syllabus.nodes.where((n) => n.nodeType == 'topic' || n.nodeType == 'subtopic').take(120).toList();
+    final linkedNode = syllabus.byId(_selectedNodeId);
 
     return SafeArea(
       child: Padding(
@@ -173,25 +184,66 @@ class _QuickCaptureSheetState extends State<_QuickCaptureSheet> {
                   ),
                 ],
               ),
-              const SizedBox(height: 14),
-              Divider(color: scheme.outlineVariant),
               const SizedBox(height: 12),
+              Divider(color: scheme.outlineVariant),
+              const SizedBox(height: 10),
               if (widget.nodeId == null) ...[
-                DropdownButtonFormField<String?>(
-                  initialValue: nodes.any((n) => n.id == _selectedNodeId) ? _selectedNodeId : null,
-                  isExpanded: true,
-                  decoration: const InputDecoration(labelText: 'Link to topic (optional)'),
-                  items: [
-                    const DropdownMenuItem<String?>(value: null, child: Text('General Vault')),
-                    ...nodes.map((n) => DropdownMenuItem<String?>(
-                          value: n.id,
-                          child: Text(n.title, overflow: TextOverflow.ellipsis),
-                        )),
-                  ],
-                  onChanged: (v) => setState(() => _selectedNodeId = v),
+                ListTile(
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    side: BorderSide(color: scheme.outlineVariant),
+                  ),
+                  leading: const Icon(Icons.account_tree_outlined, size: 18),
+                  title: Text(linkedNode?.title ?? 'General Vault (Unlinked)', maxLines: 1, overflow: TextOverflow.ellipsis),
+                  subtitle: const Text('Tap to link to any topic'),
+                  trailing: const Icon(Icons.chevron_right_rounded, size: 18),
+                  onTap: () async {
+                    final (picked, id) = await showSearchableNodePicker(
+                      context: context,
+                      title: 'Link Capture to Topic',
+                      currentNodeId: _selectedNodeId,
+                      noneLabel: 'General Vault (Unlinked)',
+                    );
+                    if (picked && mounted) setState(() => _selectedNodeId = id);
+                  },
                 ),
                 const SizedBox(height: 10),
               ],
+              // Inline tags selector / quick-create
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  ActionChip(
+                    avatar: const Icon(Icons.label_outline_rounded, size: 16),
+                    label: Text(_selectedTagIds.isEmpty ? 'Add tags' : 'Tags (${_selectedTagIds.length})'),
+                    onPressed: () async {
+                      final next = await showMultiTagSelectSheet(
+                        context: context,
+                        initialSelectedIds: _selectedTagIds,
+                        title: 'Tag Capture',
+                      );
+                      if (next != null && mounted) {
+                        setState(() {
+                          _selectedTagIds
+                            ..clear()
+                            ..addAll(next);
+                        });
+                      }
+                    },
+                  ),
+                  for (final tid in _selectedTagIds)
+                    if (syllabus.tagById(tid) != null)
+                      TagBadge(
+                        tag: syllabus.tagById(tid)!,
+                        compact: true,
+                        onDeleted: () => setState(() => _selectedTagIds.remove(tid)),
+                      ),
+                ],
+              ),
+              const SizedBox(height: 10),
               TextField(
                 controller: _titleCtrl,
                 decoration: const InputDecoration(labelText: 'Note title'),

@@ -70,6 +70,8 @@ class SchemaSql {
       flags_json TEXT NOT NULL DEFAULT '[]',
       attempt_count INTEGER NOT NULL DEFAULT 0,
       last_attempted_at TEXT,
+      next_revision_at TEXT,
+      revision_count INTEGER NOT NULL DEFAULT 0,
       created_at TEXT NOT NULL,
       updated_at TEXT NOT NULL
     )
@@ -240,4 +242,20 @@ class SchemaSql {
     )
     ''',
   ];
+
+  /// Non-destructive migration from SQLite schema v1 to v2.
+  /// Adds `next_revision_at` and `revision_count` columns to `questions`.
+  static Future<void> migrateV1ToV2(dynamic db) async {
+    final cols = await db.rawQuery('PRAGMA table_info(questions)') as List<Object?>;
+    final names = cols
+        .whereType<Map<Object?, Object?>>()
+        .map((c) => c['name']?.toString() ?? '')
+        .toSet();
+    if (!names.contains('next_revision_at')) {
+      await db.execute('ALTER TABLE questions ADD COLUMN next_revision_at TEXT');
+    }
+    if (!names.contains('revision_count')) {
+      await db.execute('ALTER TABLE questions ADD COLUMN revision_count INTEGER NOT NULL DEFAULT 0');
+    }
+  }
 }

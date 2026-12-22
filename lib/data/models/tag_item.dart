@@ -11,6 +11,17 @@ class TagItem {
     required this.createdAt,
   });
 
+  TagItem copyWith({
+    String? name,
+    String? colorHex,
+  }) =>
+      TagItem(
+        id: id,
+        name: name ?? this.name,
+        colorHex: colorHex ?? this.colorHex,
+        createdAt: createdAt,
+      );
+
   Map<String, Object?> toMap() => {
         'id': id,
         'name': name,

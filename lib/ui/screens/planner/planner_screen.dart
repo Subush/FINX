@@ -5,10 +5,12 @@ import '../../../core/utils/formatters.dart';
 import '../../../data/models/node_progress.dart';
 import '../../../data/services/notification_service.dart';
 import '../../../state/app_controller.dart';
+import '../../../state/pyq_controller.dart';
 import '../../../state/study_controller.dart';
 import '../../../state/syllabus_controller.dart';
 import '../../widgets/priority_badge.dart';
 import '../../widgets/progress_bar.dart';
+import '../pyq/question_editor_screen.dart';
 import '../syllabus/topic_workspace_screen.dart';
 
 class PlannerScreen extends StatelessWidget {
@@ -19,11 +21,17 @@ class PlannerScreen extends StatelessWidget {
     final app = context.watch<AppController>();
     final study = context.watch<StudyController>();
     final syllabus = context.watch<SyllabusController>();
+    final pyq = context.watch<PyqController>();
 
     final dailyGoalSec = app.dailyGoalMinutes * 60;
     final weeklyGoalSec = app.weeklyGoalMinutes * 60;
-    final due = syllabus.dueRevisions;
+    final dueTopics = syllabus.dueRevisions;
+    final duePyqs = pyq.dueRevisions;
+    final totalDue = dueTopics.length + duePyqs.length;
     final weak = syllabus.weakTopics;
+
+    final digestTimeStr =
+        '${app.dailyDigestHour.toString().padLeft(2, '0')}:${app.dailyDigestMinute.toString().padLeft(2, '0')}';
 
     return Scaffold(
       appBar: AppBar(
@@ -33,13 +41,13 @@ class PlannerScreen extends StatelessWidget {
             tooltip: 'Send revision reminder',
             icon: const Icon(Icons.notifications_outlined),
             onPressed: () async {
-              await NotificationService.instance.showRevisionReminder(dueCount: due.length);
+              await NotificationService.instance.showRevisionReminder(dueCount: totalDue);
               if (context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text(due.isEmpty
+                    content: Text(totalDue == 0
                         ? 'No revisions due today.'
-                        : 'Reminder sent for ${due.length} due topic(s).'),
+                        : 'Reminder sent for $totalDue due item(s).'),
                   ),
                 );
               }
@@ -48,6 +56,7 @@ class PlannerScreen extends StatelessWidget {
         ],
       ),
       body: ListView(
+        key: const PageStorageKey<String>('planner_list'),
         padding: const EdgeInsets.fromLTRB(16, 6, 16, 40),
         children: [
           Card(
@@ -88,11 +97,43 @@ class PlannerScreen extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 12),
 
-          Text('Due for Revision (${due.length})', style: Theme.of(context).textTheme.titleSmall),
+          // Daily Revision Digest toggle
+          Card(
+            child: SwitchListTile(
+              title: const Text('Daily Revision Digest'),
+              subtitle: Text(
+                app.dailyDigestEnabled ? 'Daily offline reminder at $digestTimeStr' : 'Off — tap time to configure',
+              ),
+              value: app.dailyDigestEnabled,
+              secondary: IconButton(
+                icon: const Icon(Icons.schedule_rounded),
+                tooltip: 'Change digest time',
+                onPressed: () async {
+                  final picked = await showTimePicker(
+                    context: context,
+                    initialTime: TimeOfDay(hour: app.dailyDigestHour, minute: app.dailyDigestMinute),
+                  );
+                  if (picked != null) {
+                    await app.setDailyDigest(
+                      enabled: app.dailyDigestEnabled,
+                      hour: picked.hour,
+                      minute: picked.minute,
+                      dueCount: totalDue,
+                    );
+                  }
+                },
+              ),
+              onChanged: (v) => app.setDailyDigest(enabled: v, dueCount: totalDue),
+            ),
+          ),
+          const SizedBox(height: 18),
+
+          // Due Syllabus Topics (tracked independently from PYQs)
+          Text('Due Syllabus Topics (${dueTopics.length})', style: Theme.of(context).textTheme.titleSmall),
           const SizedBox(height: 8),
-          if (due.isEmpty)
+          if (dueTopics.isEmpty)
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(16),
@@ -103,22 +144,152 @@ class PlannerScreen extends StatelessWidget {
               ),
             )
           else
-            ...due.take(15).map((n) => Padding(
+            ...dueTopics.take(15).map((n) => Padding(
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Card(
-                    child: ListTile(
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                      title: Text(n.title, maxLines: 2, overflow: TextOverflow.ellipsis),
-                      subtitle: Text('Due ${Formatters.shortDate(n.nextRevisionAt)}'),
-                      trailing: const Icon(Icons.chevron_right_rounded, size: 18),
-                      onTap: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (_) => TopicWorkspaceScreen(nodeId: n.id)),
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(14, 10, 10, 8),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          InkWell(
+                            onTap: () => Navigator.push(
+                              context,
+                              MaterialPageRoute(builder: (_) => TopicWorkspaceScreen(nodeId: n.id)),
+                            ),
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(n.title, maxLines: 2, overflow: TextOverflow.ellipsis),
+                                      Text('Due ${Formatters.shortDate(n.nextRevisionAt)}',
+                                          style: Theme.of(context).textTheme.bodySmall),
+                                    ],
+                                  ),
+                                ),
+                                const Icon(Icons.chevron_right_rounded, size: 18),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          Row(
+                            children: [
+                              TextButton.icon(
+                                icon: const Icon(Icons.check_rounded, size: 16),
+                                label: const Text('Mark Revised'),
+                                onPressed: () => syllabus.updateStatus(
+                                  n.id,
+                                  'completed',
+                                  intervals: app.revisionIntervals,
+                                ),
+                              ),
+                              TextButton.icon(
+                                icon: const Icon(Icons.snooze_rounded, size: 16),
+                                label: const Text('Snooze 1d'),
+                                onPressed: () => syllabus.snoozeNodeRevision(n.id, const Duration(days: 1)),
+                              ),
+                            ],
+                          ),
+                        ],
                       ),
                     ),
                   ),
                 )),
-          const SizedBox(height: 16),
+          const SizedBox(height: 18),
+
+          // Due PYQs (separate section — zero double-counting)
+          Text('Due PYQs (${duePyqs.length})', style: Theme.of(context).textTheme.titleSmall),
+          const SizedBox(height: 8),
+          if (duePyqs.isEmpty)
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Text(
+                  'No PYQs due for revision. Open any question in PYQ & Questions to schedule a reminder.',
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ),
+            )
+          else
+            ...duePyqs.take(15).map((q) => Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Card(
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(14, 10, 10, 8),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          InkWell(
+                            onTap: () => Navigator.push(
+                              context,
+                              MaterialPageRoute(builder: (_) => QuestionEditorScreen(existing: q)),
+                            ),
+                            child: Row(
+                              children: [
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(q.questionText, maxLines: 2, overflow: TextOverflow.ellipsis),
+                                      Text('Due ${Formatters.shortDate(q.nextRevisionAt)}',
+                                          style: Theme.of(context).textTheme.bodySmall),
+                                    ],
+                                  ),
+                                ),
+                                const Icon(Icons.chevron_right_rounded, size: 18),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          Row(
+                            children: [
+                              TextButton.icon(
+                                icon: const Icon(Icons.check_rounded, size: 16),
+                                label: const Text('Mark Revised'),
+                                onPressed: () async {
+                                  final intervals = app.revisionIntervals;
+                                  final days = intervals[q.revisionCount.clamp(0, intervals.length - 1)];
+                                  final nextDt = DateTime.now().add(Duration(days: days));
+                                  await pyq.updateRevision(
+                                    q.id,
+                                    nextRevisionAt: nextDt.toUtc().toIso8601String(),
+                                    revisionCount: q.revisionCount + 1,
+                                  );
+                                  await NotificationService.instance.scheduleRevisionNotification(
+                                    id: NotificationService.stableIdForEntity(q.id),
+                                    title: 'PYQ Revision Due',
+                                    body: q.questionText,
+                                    scheduledAt: nextDt,
+                                  );
+                                },
+                              ),
+                              TextButton.icon(
+                                icon: const Icon(Icons.snooze_rounded, size: 16),
+                                label: const Text('Snooze 1d'),
+                                onPressed: () async {
+                                  final nextDt = DateTime.now().add(const Duration(days: 1));
+                                  await pyq.updateRevision(
+                                    q.id,
+                                    nextRevisionAt: nextDt.toUtc().toIso8601String(),
+                                  );
+                                  await NotificationService.instance.scheduleRevisionNotification(
+                                    id: NotificationService.stableIdForEntity(q.id),
+                                    title: 'PYQ Revision Due',
+                                    body: q.questionText,
+                                    scheduledAt: nextDt,
+                                  );
+                                },
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                )),
+          const SizedBox(height: 18),
 
           Text('Weak / High-Priority Topics (${weak.length})', style: Theme.of(context).textTheme.titleSmall),
           const SizedBox(height: 8),

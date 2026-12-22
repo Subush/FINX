@@ -160,6 +160,29 @@ class VaultRepository {
     return item;
   }
 
+  Future<void> updateAttachment(AttachmentItem item, {bool enqueueSync = false}) async {
+    final db = await _db;
+    final updated = item.copyWith(updatedAt: Formatters.nowIso());
+    await db.transaction((txn) async {
+      await txn.update('attachments', updated.toMap(), where: 'id = ?', whereArgs: [item.id]);
+      if (enqueueSync) {
+        final now = Formatters.nowIso();
+        await txn.insert('sync_queue', SyncQueueItem(
+          id: IdGen.next('sync'),
+          entityType: 'attachment',
+          entityId: updated.id,
+          action: 'upload',
+          localPath: updated.localPath,
+          driveRelPath: updated.vaultRelPath,
+          sha256: updated.sha256,
+          status: 'pending',
+          createdAt: now,
+          updatedAt: now,
+        ).toMap());
+      }
+    });
+  }
+
   Future<void> updateAttachmentSync({
     required String id,
     required String syncStatus,

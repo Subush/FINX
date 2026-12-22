@@ -1,7 +1,8 @@
-# FINX — Data Dictionary (SQLite Schema v1)
+# FINX — Data Dictionary (SQLite Schema v2)
 
 Database file: `finx_study.db` (managed by `lib/data/db/app_database.dart`).
 Foreign keys enabled (`PRAGMA foreign_keys = ON`).
+Non-destructive upgrade `v1 -> v2` via `SchemaSql.migrateV1ToV2`.
 
 ## Tables
 
@@ -68,6 +69,8 @@ Separate collections for `grouped_pyq_pattern`, `actual_pyq`, `user_created`, an
 - `flags_json` TEXT NOT NULL DEFAULT `[]`
 - `attempt_count` INTEGER NOT NULL DEFAULT 0
 - `last_attempted_at` TEXT NULL
+- `next_revision_at` TEXT NULL (added in SQLite v2; scheduled offline notification target)
+- `revision_count` INTEGER NOT NULL DEFAULT 0 (added in SQLite v2)
 - `created_at` TEXT NOT NULL
 - `updated_at` TEXT NOT NULL
 

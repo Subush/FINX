@@ -20,6 +20,9 @@ class VaultController extends ChangeNotifier {
   bool _syncing = false;
   String? _syncMessage;
   bool _loading = false;
+  bool _hasLoaded = false;
+
+  void Function(String message)? onMutationError;
 
   List<StudyNote> get notes => _notes;
   List<StudyNote> get deletedNotes => _deletedNotes;
@@ -28,7 +31,7 @@ class VaultController extends ChangeNotifier {
   String? get lastSyncedAt => _lastSyncedAt;
   bool get syncing => _syncing;
   String? get syncMessage => _syncMessage;
-  bool get loading => _loading;
+  bool get loading => _loading && !_hasLoaded;
 
   int get pendingSyncCount =>
       _syncItems.where((i) => i.status == 'pending' || i.status == 'failed').length;
@@ -39,17 +42,26 @@ class VaultController extends ChangeNotifier {
       _notes.where((n) => n.nodeId == nodeId).toList();
   List<AttachmentItem> attachmentsForNode(String nodeId) =>
       _attachments.where((a) => a.nodeId == nodeId).toList();
+  List<AttachmentItem> attachmentsForNote(String noteId) =>
+      _attachments.where((a) => a.noteId == noteId).toList();
 
-  Future<void> loadAll() async {
-    _loading = true;
-    notifyListeners();
+  Future<void> loadAll({bool showSpinner = false}) async {
+    if (showSpinner || !_hasLoaded) {
+      _loading = true;
+      notifyListeners();
+    }
     _notes = await _repo.getAllNotes();
     _deletedNotes = await _repo.getDeletedNotes();
     _attachments = await _repo.getAllAttachments();
     _syncItems = await _repo.getAllSyncItems();
     _lastSyncedAt = await _repo.getMeta('last_synced_at');
     _loading = false;
+    _hasLoaded = true;
     notifyListeners();
+  }
+
+  void _reportError(String action, Object e) {
+    onMutationError?.call('Could not $action: $e');
   }
 
   Future<StudyNote> createNote({
@@ -70,24 +82,49 @@ class VaultController extends ChangeNotifier {
       noteType: noteType,
       strokesJson: strokesJson,
     );
-    await loadAll();
+    _notes = [note, ..._notes];
+    notifyListeners();
     return note;
   }
 
   Future<void> updateNote(StudyNote note) async {
-    await _repo.updateNote(note);
     final idx = _notes.indexWhere((n) => n.id == note.id);
+    final previous = idx != -1 ? _notes[idx] : null;
+    final optimistic = note.copyWith(updatedAt: Formatters.nowIso());
     if (idx != -1) {
-      _notes[idx] = note.copyWith(updatedAt: Formatters.nowIso());
+      _notes[idx] = optimistic;
       notifyListeners();
-    } else {
-      await loadAll();
+    }
+    try {
+      await _repo.updateNote(optimistic);
+      if (idx == -1) {
+        _notes = [optimistic, ..._notes];
+        notifyListeners();
+      }
+    } catch (e) {
+      if (idx != -1 && previous != null) {
+        _notes[idx] = previous;
+        notifyListeners();
+      }
+      _reportError('update note', e);
+      rethrow;
     }
   }
 
   Future<void> softDeleteNote(String id) async {
-    await _repo.softDeleteNote(id);
-    await loadAll();
+    final idx = _notes.indexWhere((n) => n.id == id);
+    StudyNote? removed;
+    if (idx != -1) {
+      removed = _notes.removeAt(idx);
+      _deletedNotes = [removed.copyWith(deletedAt: Formatters.nowIso()), ..._deletedNotes];
+      notifyListeners();
+    }
+    try {
+      await _repo.softDeleteNote(id);
+    } catch (e) {
+      if (removed != null) await loadAll();
+      _reportError('delete note', e);
+    }
   }
 
   Future<void> restoreNote(String id) async {
@@ -130,13 +167,80 @@ class VaultController extends ChangeNotifier {
       noteId: noteId,
     );
     await _repo.insertAttachment(record, enqueueSync: true);
-    await loadAll();
+    _attachments = [record, ..._attachments];
+    _syncItems = await _repo.getAllSyncItems();
+    notifyListeners();
     return (record, false);
   }
 
+  /// Saves raw bytes (e.g., flattened annotated PNG copy) as a new Vault attachment.
+  Future<AttachmentItem> saveBytesAsAttachment({
+    required List<int> bytes,
+    required String fileName,
+    required String folderRelPath,
+    required String category,
+    String? nodeId,
+    String? questionId,
+    String? practicalId,
+    String? noteId,
+  }) async {
+    final stored = await LocalStorageService.instance.saveBytes(
+      bytes: bytes,
+      fileName: fileName,
+      folderRelPath: folderRelPath,
+    );
+    final record = LocalStorageService.instance.buildAttachmentRecord(
+      stored: stored,
+      category: category,
+      nodeId: nodeId,
+      questionId: questionId,
+      practicalId: practicalId,
+      noteId: noteId,
+    );
+    await _repo.insertAttachment(record, enqueueSync: true);
+    _attachments = [record, ..._attachments];
+    _syncItems = await _repo.getAllSyncItems();
+    notifyListeners();
+    return record;
+  }
+
+  Future<void> updateAttachment(AttachmentItem item, {bool enqueueSync = false}) async {
+    final idx = _attachments.indexWhere((a) => a.id == item.id);
+    final previous = idx != -1 ? _attachments[idx] : null;
+    final optimistic = item.copyWith(updatedAt: Formatters.nowIso());
+    if (idx != -1) {
+      _attachments[idx] = optimistic;
+      notifyListeners();
+    }
+    try {
+      await _repo.updateAttachment(optimistic, enqueueSync: enqueueSync);
+      if (enqueueSync) {
+        _syncItems = await _repo.getAllSyncItems();
+        notifyListeners();
+      }
+    } catch (e) {
+      if (idx != -1 && previous != null) {
+        _attachments[idx] = previous;
+        notifyListeners();
+      }
+      _reportError('update attachment', e);
+      rethrow;
+    }
+  }
+
   Future<void> softDeleteAttachment(String id) async {
-    await _repo.softDeleteAttachment(id);
-    await loadAll();
+    final idx = _attachments.indexWhere((a) => a.id == id);
+    AttachmentItem? removed;
+    if (idx != -1) {
+      removed = _attachments.removeAt(idx);
+      notifyListeners();
+    }
+    try {
+      await _repo.softDeleteAttachment(id);
+    } catch (e) {
+      if (removed != null) await loadAll();
+      _reportError('delete file', e);
+    }
   }
 
   Future<void> queueBackupUpload({
@@ -149,7 +253,8 @@ class VaultController extends ChangeNotifier {
       driveRelPath: 'Backups/$fileName',
       sha256: sha256,
     );
-    await loadAll();
+    _syncItems = await _repo.getAllSyncItems();
+    notifyListeners();
   }
 
   /// Processes offline Google Drive sync queue with retry & conflict preservation.

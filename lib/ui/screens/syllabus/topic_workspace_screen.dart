@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
@@ -11,18 +10,20 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../data/models/checklist_item.dart';
 import '../../../data/models/study_note.dart';
-import '../../../data/models/tag_item.dart';
 import '../../../state/app_controller.dart';
 import '../../../state/pomodoro_controller.dart';
 import '../../../state/pyq_controller.dart';
 import '../../../state/syllabus_controller.dart';
 import '../../../state/vault_controller.dart';
+import '../../widgets/attachment_actions.dart';
 import '../../widgets/empty_state.dart';
 import '../../widgets/node_editor_sheet.dart';
 import '../../widgets/priority_badge.dart';
 import '../../widgets/progress_bar.dart';
 import '../../widgets/status_chip.dart';
+import '../../widgets/tag_widgets.dart';
 import '../study/pomodoro_screen.dart';
+import '../vault/note_editor_screen.dart';
 import 'handwritten_note_screen.dart';
 
 class TopicWorkspaceScreen extends StatefulWidget {
@@ -37,7 +38,6 @@ class _TopicWorkspaceScreenState extends State<TopicWorkspaceScreen>
     with SingleTickerProviderStateMixin {
   late final TabController _tabs;
   List<ChecklistItem> _checklists = [];
-  List<TagItem> _nodeTags = [];
   final _checklistCtrl = TextEditingController();
 
   @override
@@ -54,11 +54,9 @@ class _TopicWorkspaceScreenState extends State<TopicWorkspaceScreen>
   Future<void> _loadExtras() async {
     final repo = context.read<SyllabusController>().repository;
     final chk = await repo.getChecklistsForNode(widget.nodeId);
-    final tags = await repo.getTagsForEntity('node', widget.nodeId);
     if (mounted) {
       setState(() {
         _checklists = chk;
-        _nodeTags = tags;
       });
     }
   }
@@ -272,7 +270,12 @@ class _TopicWorkspaceScreenState extends State<TopicWorkspaceScreen>
             TextButton.icon(
               icon: const Icon(Icons.add_rounded, size: 16),
               label: const Text('Add tag'),
-              onPressed: () => _showAddTagDialog(context),
+              onPressed: () => showTagPickerSheet(
+                context: context,
+                entityType: 'node',
+                entityId: widget.nodeId,
+                title: 'Topic Tags',
+              ),
             ),
           ],
         ),
@@ -280,16 +283,13 @@ class _TopicWorkspaceScreenState extends State<TopicWorkspaceScreen>
           spacing: 6,
           runSpacing: 6,
           children: [
-            if (_nodeTags.isEmpty)
+            if (syllabus.tagsFor('node', widget.nodeId).isEmpty)
               Text('No tags yet', style: Theme.of(context).textTheme.bodySmall)
             else
-              for (final t in _nodeTags)
-                InputChip(
-                  label: Text(t.name),
-                  onDeleted: () async {
-                    await syllabus.repository.setEntityTag(t.id, 'node', widget.nodeId, false);
-                    await _loadExtras();
-                  },
+              for (final t in syllabus.tagsFor('node', widget.nodeId))
+                TagBadge(
+                  tag: t,
+                  onDeleted: () => syllabus.toggleEntityTag(t.id, 'node', widget.nodeId, attach: false),
                 ),
           ],
         ),
@@ -402,31 +402,6 @@ class _TopicWorkspaceScreenState extends State<TopicWorkspaceScreen>
     await _loadExtras();
   }
 
-  Future<void> _showAddTagDialog(BuildContext context) async {
-    final ctrl = TextEditingController();
-    final syllabus = context.read<SyllabusController>();
-    final name = await showDialog<String>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: const Text('Add Tag'),
-        content: TextField(
-          controller: ctrl,
-          autofocus: true,
-          decoration: const InputDecoration(hintText: 'e.g. High-yield, Diagram, Viva'),
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(ctx, ctrl.text.trim()), child: const Text('Add')),
-        ],
-      ),
-    );
-    if (name != null && name.isNotEmpty) {
-      final tag = await syllabus.createTag(name);
-      await syllabus.repository.setEntityTag(tag.id, 'node', widget.nodeId, true);
-      await _loadExtras();
-    }
-  }
-
   Widget _buildNotesTab(BuildContext context, VaultController vault, String nodeId, List<StudyNote> notes) {
     return Column(
       children: [
@@ -512,7 +487,7 @@ class _TopicWorkspaceScreenState extends State<TopicWorkspaceScreen>
     await Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (_) => _AutosaveNoteScreen(nodeId: nodeId, existing: existing),
+        builder: (_) => NoteEditorScreen(nodeId: nodeId, existing: existing),
       ),
     );
   }
@@ -578,6 +553,7 @@ class _TopicWorkspaceScreenState extends State<TopicWorkspaceScreen>
                                 borderRadius: BorderRadius.circular(8),
                                 child: Image.file(
                                   File(f.localPath),
+                                  key: ValueKey('${f.id}_${f.sha256}'),
                                   width: 44,
                                   height: 44,
                                   fit: BoxFit.cover,
@@ -590,6 +566,7 @@ class _TopicWorkspaceScreenState extends State<TopicWorkspaceScreen>
                           icon: const Icon(Icons.delete_outline_rounded, size: 18),
                           onPressed: () => vault.softDeleteAttachment(f.id),
                         ),
+                        onTap: () => openAttachmentItem(ctx, f, gallery: files.cast()),
                       ),
                     );
                   },
@@ -766,120 +743,5 @@ class _TopicWorkspaceScreenState extends State<TopicWorkspaceScreen>
             linkedNodeIds: [nodeId],
           );
     }
-  }
-}
-
-class _AutosaveNoteScreen extends StatefulWidget {
-  final String nodeId;
-  final StudyNote? existing;
-  const _AutosaveNoteScreen({required this.nodeId, this.existing});
-
-  @override
-  State<_AutosaveNoteScreen> createState() => _AutosaveNoteScreenState();
-}
-
-class _AutosaveNoteScreenState extends State<_AutosaveNoteScreen> {
-  late final TextEditingController _titleCtrl;
-  late final TextEditingController _bodyCtrl;
-  StudyNote? _active;
-  Timer? _debounce;
-  String _saveState = 'Saved';
-
-  @override
-  void initState() {
-    super.initState();
-    _active = widget.existing;
-    _titleCtrl = TextEditingController(text: widget.existing?.title ?? '');
-    _bodyCtrl = TextEditingController(text: widget.existing?.content ?? '');
-  }
-
-  void _scheduleSave() {
-    setState(() => _saveState = 'Saving...');
-    _debounce?.cancel();
-    _debounce = Timer(const Duration(milliseconds: 600), _persist);
-  }
-
-  Future<void> _persist() async {
-    final vault = context.read<VaultController>();
-    final title = _titleCtrl.text.trim().isEmpty ? 'Untitled note' : _titleCtrl.text.trim();
-    final content = _bodyCtrl.text;
-    if (_active == null) {
-      _active = await vault.createNote(nodeId: widget.nodeId, title: title, content: content);
-    } else {
-      _active = _active!.copyWith(title: title, content: content);
-      await vault.updateNote(_active!);
-    }
-    if (mounted) setState(() => _saveState = 'Saved');
-  }
-
-  @override
-  void dispose() {
-    _debounce?.cancel();
-    _titleCtrl.dispose();
-    _bodyCtrl.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return PopScope(
-      onPopInvokedWithResult: (_, _) async {
-        if (_debounce?.isActive ?? false) {
-          _debounce!.cancel();
-          await _persist();
-        }
-      },
-      child: Scaffold(
-        appBar: AppBar(
-          title: const Text('Note'),
-          actions: [
-            Padding(
-              padding: const EdgeInsets.only(right: 16),
-              child: Center(
-                child: Text(_saveState, style: Theme.of(context).textTheme.labelSmall),
-              ),
-            ),
-          ],
-        ),
-        body: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            children: [
-              TextField(
-                controller: _titleCtrl,
-                style: Theme.of(context).textTheme.titleMedium,
-                decoration: const InputDecoration(
-                  hintText: 'Title',
-                  border: InputBorder.none,
-                  enabledBorder: InputBorder.none,
-                  focusedBorder: InputBorder.none,
-                  filled: false,
-                  contentPadding: EdgeInsets.zero,
-                ),
-                onChanged: (_) => _scheduleSave(),
-              ),
-              const Divider(),
-              Expanded(
-                child: TextField(
-                  controller: _bodyCtrl,
-                  maxLines: null,
-                  expands: true,
-                  textAlignVertical: TextAlignVertical.top,
-                  decoration: const InputDecoration(
-                    hintText: 'Write your own notes or answers here (autosaves locally)...',
-                    border: InputBorder.none,
-                    enabledBorder: InputBorder.none,
-                    focusedBorder: InputBorder.none,
-                    filled: false,
-                    contentPadding: EdgeInsets.symmetric(vertical: 12),
-                  ),
-                  onChanged: (_) => _scheduleSave(),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
   }
 }

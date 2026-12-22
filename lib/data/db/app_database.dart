@@ -27,6 +27,11 @@ class AppDatabase {
         }
         await batch.commit(noResult: true);
       },
+      onUpgrade: (db, oldVersion, newVersion) async {
+        if (oldVersion < 2) {
+          await SchemaSql.migrateV1ToV2(db);
+        }
+      },
     );
     return _db!;
   }

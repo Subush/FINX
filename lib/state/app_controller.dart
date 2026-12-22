@@ -13,6 +13,9 @@ class AppController extends ChangeNotifier {
   int _dailyGoalMinutes = AppConstants.defaultDailyGoalMinutes;
   int _weeklyGoalMinutes = AppConstants.defaultWeeklyGoalMinutes;
   List<int> _revisionIntervals = List<int>.from(AppConstants.defaultRevisionIntervals);
+  bool _dailyDigestEnabled = false;
+  int _dailyDigestHour = 9;
+  int _dailyDigestMinute = 0;
   int _tabIndex = 0;
 
   ThemeMode get themeMode => _themeMode;
@@ -21,6 +24,9 @@ class AppController extends ChangeNotifier {
   int get dailyGoalMinutes => _dailyGoalMinutes;
   int get weeklyGoalMinutes => _weeklyGoalMinutes;
   List<int> get revisionIntervals => _revisionIntervals;
+  bool get dailyDigestEnabled => _dailyDigestEnabled;
+  int get dailyDigestHour => _dailyDigestHour;
+  int get dailyDigestMinute => _dailyDigestMinute;
   int get tabIndex => _tabIndex;
 
   void setTab(int index) {
@@ -41,6 +47,9 @@ class AppController extends ChangeNotifier {
       }
       _dailyGoalMinutes = prefs.getInt('finx_daily_goal_min') ?? AppConstants.defaultDailyGoalMinutes;
       _weeklyGoalMinutes = prefs.getInt('finx_weekly_goal_min') ?? AppConstants.defaultWeeklyGoalMinutes;
+      _dailyDigestEnabled = prefs.getBool('finx_digest_enabled') ?? false;
+      _dailyDigestHour = prefs.getInt('finx_digest_hour') ?? 9;
+      _dailyDigestMinute = prefs.getInt('finx_digest_min') ?? 0;
       final savedIntervals = prefs.getString('finx_revision_intervals');
       if (savedIntervals != null && savedIntervals.isNotEmpty) {
         final parsed = savedIntervals
@@ -89,5 +98,27 @@ class AppController extends ChangeNotifier {
     notifyListeners();
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('finx_revision_intervals', cleaned.join(','));
+  }
+
+  Future<void> setDailyDigest({
+    required bool enabled,
+    int? hour,
+    int? minute,
+    int dueCount = 0,
+  }) async {
+    _dailyDigestEnabled = enabled;
+    if (hour != null) _dailyDigestHour = hour.clamp(0, 23);
+    if (minute != null) _dailyDigestMinute = minute.clamp(0, 59);
+    notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('finx_digest_enabled', _dailyDigestEnabled);
+    await prefs.setInt('finx_digest_hour', _dailyDigestHour);
+    await prefs.setInt('finx_digest_min', _dailyDigestMinute);
+    await NotificationService.instance.scheduleDailyDigest(
+      enabled: _dailyDigestEnabled,
+      hour: _dailyDigestHour,
+      minute: _dailyDigestMinute,
+      dueCount: dueCount,
+    );
   }
 }
