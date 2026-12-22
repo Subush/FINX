@@ -1,7 +1,7 @@
 # FINX — Project Handoff
 
 - **Last updated:** 2026-12-22
-- **Current milestone:** Application code analyzed cleanly (0 issues), tests pass (3/3), and release APK builds successfully (`build/app/outputs/flutter-apk/app-release.apk`).
+- **Current milestone:** Audit cleanup complete — application code analyzed cleanly (0 issues), tests pass (15/15).
 - **GitHub repo:** `https://github.com/Subush/FINX` (branch `main`)
 
 ## Completed Work
@@ -22,6 +22,17 @@
   - Fixed `use_build_context_synchronously` in `lib/ui/screens/syllabus/syllabus_screen.dart`.
   - Updated `compileSdk = 37` in `android/app/build.gradle.kts` for `flutter_local_notifications` and `androidx.core:1.19.0`.
   - Verified `flutter analyze` (0 issues), `flutter test` (3/3 passed), and `flutter build apk --release` (60.9 MB APK).
+- **Audit Cleanup & Refactoring (2026-12-22):**
+  - Fixed duplicate attachment import leak by hashing before copying into the vault (`LocalStorageService.computeSha256` + `VaultController.importAttachment`).
+  - Added full attachment Recycle Bin support (`getDeletedAttachments`, `restoreAttachment`, `permanentlyDeleteAttachment`) in `VaultRepository`, `VaultController`, and `RecycleBinScreen`.
+  - Eliminated unnecessary 1 Hz Pomodoro rebuilds in `HomeScreen`, `StudyScreen`, and `TopicWorkspaceScreen`, and guarded `PomodoroController._completeCurrentPhase` against re-entrant ticks.
+  - Wired `onMutationError` rollback callbacks to `FinxApp.scaffoldMessengerKey`.
+  - Wrapped permanent delete methods in transactions cleaning up `entity_tags` and `checklists` across `SyllabusRepository`, `VaultRepository`, and `PracticalRepository`.
+  - Preserved `last_attempted_at` on status reset in `QuestionRepository.updateStatus`; parallelized `SyllabusController.loadAll` with `Future.wait`; routed checklist CRUD in `TopicWorkspaceScreen` through `SyllabusController`.
+  - Disposed local dialog `TextEditingController`s in `finally` blocks across 6 screens/widgets.
+  - Removed unused `cupertino_icons` dependency and dead `SyllabusRepository.getTagUsageCounts()`.
+  - Streamed ZIP backups via `ZipFileEncoder` in `ExportService.createFullZipBackup`.
+  - Added `test/audit_cleanup_test.dart` (4 new tests; 15/15 total passing).
 
 ## Environment & Toolchain
 - Flutter `3.50.0` (channel stable), Dart `3.14.0`

@@ -22,7 +22,7 @@ Repositories (Syllabus, Question, Practical, Vault, Study, Planner, Backup)
         │  executes transactional SQL / file I/O
         ▼
 Data Sources
-  ├── SQLite (AppDatabase: schema v1, local-only, source archive preserved)
+  ├── SQLite (AppDatabase: schema v2, local-only, source archive preserved)
   ├── Local Vault Storage (<appDocs>/FINX_Study_Vault/)
   ├── SharedPreferences (UI theme, Pomodoro persisted timer state, goals)
   └── Optional External Sync (GoogleDriveService -> My Drive/FINX Study Vault)

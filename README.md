@@ -30,7 +30,7 @@ See [`IMPORT_REPORT.md`](IMPORT_REPORT.md) for full reconciliation details.
 ### Prerequisites
 - Flutter SDK `3.50.x` (Dart `3.14.x`)
 - Java 17/21
-- Android SDK (API 34–36)
+- Android SDK (API 34–37)
 
 ### Run & Verify
 ```bash
