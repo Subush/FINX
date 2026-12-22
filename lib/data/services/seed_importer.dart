@@ -44,7 +44,6 @@ class SeedImporter {
     final syllabus = jsonDecode(syllabusJson) as Map<String, dynamic>;
     final pyq = jsonDecode(pyqJson) as Map<String, dynamic>;
     final practicals = jsonDecode(practicalsJson) as Map<String, dynamic>;
-    final manifest = jsonDecode(manifestJson) as Map<String, dynamic>;
 
     await db.transaction((txn) async {
       final batch = txn.batch();

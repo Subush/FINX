@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Restrained, neutral colour palette designed for long focused study sessions.
 class AppColors {

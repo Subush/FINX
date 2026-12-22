@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../../../core/constants/app_constants.dart';
@@ -382,6 +382,7 @@ class _SyllabusScreenState extends State<SyllabusScreen> {
                                   label: statusObj.label,
                                   color: statusColor,
                                   onTap: () async {
+                                    final intervals = context.read<AppController>().revisionIntervals;
                                     final picked = await showStatusPickerSheet(
                                       context: context,
                                       title: 'Topic Status',
@@ -390,11 +391,11 @@ class _SyllabusScreenState extends State<SyllabusScreen> {
                                           .map((s) => (s.key, s.label, AppColors.topicStatusColor(s.key, brightness)))
                                           .toList(),
                                     );
-                                    if (picked != null && context.mounted) {
+                                    if (picked != null) {
                                       await syllabus.updateStatus(
                                         n.id,
                                         picked,
-                                        intervals: context.read<AppController>().revisionIntervals,
+                                        intervals: intervals,
                                       );
                                     }
                                   },

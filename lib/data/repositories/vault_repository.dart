@@ -170,7 +170,7 @@ class VaultRepository {
       'attachments',
       {
         'sync_status': syncStatus,
-        if (driveFileId != null) 'drive_file_id': driveFileId,
+        'drive_file_id': ?driveFileId,
         'updated_at': Formatters.nowIso(),
       },
       where: 'id = ?',
@@ -218,9 +218,9 @@ class VaultRepository {
       'sync_queue',
       {
         'status': status,
-        if (retryCount != null) 'retry_count': retryCount,
+        'retry_count': ?retryCount,
         'last_error': lastError,
-        if (conflictDriveFileId != null) 'conflict_drive_file_id': conflictDriveFileId,
+        'conflict_drive_file_id': ?conflictDriveFileId,
         'updated_at': Formatters.nowIso(),
       },
       where: 'id = ?',

@@ -10,4 +10,4 @@
 | 5 | PYQs, recall, quizzes & practical tracking | PENDING | Separate collections (PYQ, grouped pattern, user-created, practice), question-only recall, practical stations |
 | 6 | Planner & quality-of-life features | PENDING | Daily/weekly goals, revision intervals & reminders, weak-topic dashboard, Study Next, Quick Capture, Recycle bin, Markdown/JSON export |
 | 7 | Google Drive sync & backup/restore | PENDING | `My Drive/FINX Study Vault`, offline sync queue, conflict preservation, retry, local ZIP/JSON backup & restore |
-| 8 | Testing, documentation & APK release | PENDING | Automated unit/widget tests, `flutter analyze`, release/debug APK build, final `HANDOFF.md` & GitHub push |
+| 8 | Testing, documentation & APK release | IN PROGRESS | `flutter analyze` 0 issues, `flutter test` 3/3 passing, release APK built (debug-signed); device smoke test & production keystore still pending |
