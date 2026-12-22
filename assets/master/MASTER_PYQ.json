@@ -1,0 +1,1871 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-22T10:04:48.839981+00:00",
+  "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+  "source_sha256": "83d6ba4558cfd05e620861bd7e95275829dddc293307e4fbc71e020cf257255c",
+  "important_note": "All entries below are grouped PYQ patterns imported verbatim from Part III of the supplied Markdown index. Marks are not specified in the source file and remain null rather than fabricated. Years are preserved exactly as printed (e.g., 2073-Supp).",
+  "total_patterns": 58,
+  "by_priority": {
+    "A+": 12,
+    "A": 29,
+    "B": 16,
+    "C": 1
+  },
+  "by_system": {
+    "IBMS General": 14,
+    "MSK": 13,
+    "Neuro": 14,
+    "Community Medicine": 17
+  },
+  "linked_patterns_count": 58,
+  "unlinked_patterns_count": 0,
+  "patterns": [
+    {
+      "id": "pyq_ibms_general_001_neurulation_neural_tube",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "IBMS General",
+      "section_heading": "A. IBMS General — priority",
+      "priority": "A+",
+      "question_pattern": "Neurulation, neural-tube formation/defects; germ-layer and mesoderm derivatives",
+      "evidence_text": "Neural-tube formation/neurulation: 2075, 2074; mesoderm/gastrulation: 2076, 2061; neural crest: 2073-Supp, 2068, 2065.",
+      "years": [
+        "2075",
+        "2074",
+        "2076",
+        "2061",
+        "2073-Supp",
+        "2068",
+        "2065"
+      ],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Draw sequence and labelled neural tube; link embryology with defects and prevention.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ge_04_f6a3d6"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 872,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source"
+      ]
+    },
+    {
+      "id": "pyq_ibms_general_002_fertilization_results_of",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "IBMS General",
+      "section_heading": "A. IBMS General — priority",
+      "priority": "A+",
+      "question_pattern": "Fertilization, results of fertilization and early development",
+      "evidence_text": "Fertilization: 2070, 2066, 2059; blastocyst formation also appears in the list.",
+      "years": [
+        "2070",
+        "2066",
+        "2059"
+      ],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Know definition, prerequisites, sequence, results and early cleavage/blastocyst.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ge_03_c9cd66"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 873,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source"
+      ]
+    },
+    {
+      "id": "pyq_ibms_general_003_placenta_fetal_membranes",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "IBMS General",
+      "section_heading": "A. IBMS General — priority",
+      "priority": "A",
+      "question_pattern": "Placenta, fetal membranes and teratogenesis",
+      "evidence_text": "Mature placenta: 2070, 2068; teratogenesis: 2076, 2069, 2066.",
+      "years": [
+        "2070",
+        "2068",
+        "2076",
+        "2069",
+        "2066"
+      ],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Prepare placenta structure/functions, membranes, abnormalities and teratogen-effect table.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ge_04_27f824"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 874,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source"
+      ]
+    },
+    {
+      "id": "pyq_ibms_general_004_genetics_and_chromosomal",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "IBMS General",
+      "section_heading": "A. IBMS General — priority",
+      "priority": "A",
+      "question_pattern": "Genetics and chromosomal disorders",
+      "evidence_text": "X-linked recessive: 2076; AD/AR disorders: 2072; chromosome anomalies: 2071; nondisjunction: 2069; Klinefelter: 2067; Down/trisomy 21: 2066.",
+      "years": [
+        "2076",
+        "2072",
+        "2071",
+        "2069",
+        "2067",
+        "2066"
+      ],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Practise pedigree/inheritance, karyotype logic and examples.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ge_06_0f042d",
+        "sub_topic_subj_sys_ibms_ge_07_b8ec23"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 875,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source"
+      ]
+    },
+    {
+      "id": "pyq_ibms_general_005_resting_action_potential",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "IBMS General",
+      "section_heading": "A. IBMS General — priority",
+      "priority": "A",
+      "question_pattern": "Resting/action potential, ionic basis and membrane physiology",
+      "evidence_text": "Multiple years in general physiology section; labelled AP, RMP, ionic basis, refractory period and chronaxie recur.",
+      "years": [],
+      "year_uncertain": true,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Master graph, ion movement, phases, refractory periods and comparisons.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ge_06_c7ef53"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 876,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source",
+        "ocr_or_year_uncertainty",
+        "no_explicit_year_label"
+      ]
+    },
+    {
+      "id": "pyq_ibms_general_006_homeostasis_feedback_and",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "IBMS General",
+      "section_heading": "A. IBMS General — priority",
+      "priority": "A",
+      "question_pattern": "Homeostasis, feedback and body-fluid compartments",
+      "evidence_text": "Homeostasis: 2074, 2073, 2066; fluid compartments: 2079, 2076, 2070; active transport: 2078, 2076.",
+      "years": [
+        "2074",
+        "2073",
+        "2066",
+        "2079",
+        "2076",
+        "2070",
+        "2078"
+      ],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Prepare feedback loops, ECF/ICF table and membrane transport examples.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ge_04_50861e",
+        "sub_topic_subj_sys_ibms_ge_02_87a028"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 877,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source"
+      ]
+    },
+    {
+      "id": "pyq_ibms_general_007_epithelial_tissue_glands",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "IBMS General",
+      "section_heading": "A. IBMS General — priority",
+      "priority": "B",
+      "question_pattern": "Epithelial tissue, glands and skin histology",
+      "evidence_text": "Transitional epithelium: 2076; classification: 2072; collagen: 2071; glands: 2070; dermis: 2073.",
+      "years": [
+        "2076",
+        "2072",
+        "2071",
+        "2070",
+        "2073"
+      ],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Know classification with examples and labelled histology diagrams.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ge_07_e0121a"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 878,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source"
+      ]
+    },
+    {
+      "id": "pyq_ibms_general_008_blood_rbc_wbc_transfusio",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "IBMS General",
+      "section_heading": "A. IBMS General — priority",
+      "priority": "B",
+      "question_pattern": "Blood: RBC/WBC, transfusion, coagulation and disorders",
+      "evidence_text": "The syllabus explicitly includes transfusion, blood indices, coagulation and transfusion reactions; paper coverage is distributed.",
+      "years": [],
+      "year_uncertain": true,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Prepare definitions, normal values, pathways and clinical basis.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ge_06_a8e42d"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 879,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source",
+        "ocr_or_year_uncertainty",
+        "no_explicit_year_label"
+      ]
+    },
+    {
+      "id": "pyq_ibms_general_009_pharmacokinetics_drug_me",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "IBMS General",
+      "section_heading": "A. IBMS General — priority",
+      "priority": "A",
+      "question_pattern": "Pharmacokinetics, drug metabolism and plasma half-life",
+      "evidence_text": "PK/drug metabolism and related mechanisms recur in 2079, 2076, 2073, 2070, 2069, 2067 and 2066 question clusters.",
+      "years": [
+        "2079",
+        "2076",
+        "2073",
+        "2070",
+        "2069",
+        "2067",
+        "2066"
+      ],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Prepare ADME, first-pass effect, half-life, enzyme induction/inhibition and dose implications.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ge_02_3ce8df"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 880,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source"
+      ]
+    },
+    {
+      "id": "pyq_ibms_general_010_agonist_antagonist_recep",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "IBMS General",
+      "section_heading": "A. IBMS General — priority",
+      "priority": "A",
+      "question_pattern": "Agonist/antagonist, receptors, drug action and interactions",
+      "evidence_text": "Agonist/antagonist and receptor mechanisms: 2073-Supp, 2072, 2070, 2068.",
+      "years": [
+        "2073-Supp",
+        "2072",
+        "2070",
+        "2068"
+      ],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Prepare definitions, dose-response concepts, receptor types and examples.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ge_04_d7f7ca"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 881,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source"
+      ]
+    },
+    {
+      "id": "pyq_ibms_general_011_adverse_drug_reactions_a",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "IBMS General",
+      "section_heading": "A. IBMS General — priority",
+      "priority": "A",
+      "question_pattern": "Adverse drug reactions and rational drug use",
+      "evidence_text": "ADR classification: 2078, 2074; rational drug use also appears in prior questions.",
+      "years": [
+        "2078",
+        "2074"
+      ],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Classify ADRs with examples; include prevention/reporting and P-drug selection.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ge_04_d7f7ca",
+        "sub_topic_subj_sys_ibms_ge_02_4f5b0e",
+        "sub_topic_subj_sys_ibms_ge_03_f94376",
+        "sub_topic_subj_sys_ibms_ge_07_a5864d"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 882,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source"
+      ]
+    },
+    {
+      "id": "pyq_ibms_general_012_penicillins_and_other_an",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "IBMS General",
+      "section_heading": "A. IBMS General — priority",
+      "priority": "A",
+      "question_pattern": "Penicillins and other antibacterial drugs",
+      "evidence_text": "Penicillin classification/action/uses: 2075, 2069; cephalosporins: 2072; ofloxacin and related antibacterials also recur.",
+      "years": [
+        "2075",
+        "2069",
+        "2072"
+      ],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Use class-wise tables: mechanism, spectrum, uses and adverse effects.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ge_05_06c15c",
+        "sub_topic_subj_sys_ibms_ge_04_608a9d",
+        "sub_topic_subj_sys_ibms_ge_01_1cea3e",
+        "sub_topic_subj_sys_ibms_ge_02_4f5b0e",
+        "sub_topic_subj_sys_ibms_ge_02_65ea7c",
+        "sub_topic_subj_sys_ibms_ge_03_f94376"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 883,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source"
+      ]
+    },
+    {
+      "id": "pyq_ibms_general_013_core_biochemistry_enzyme",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "IBMS General",
+      "section_heading": "A. IBMS General — priority",
+      "priority": "B",
+      "question_pattern": "Core biochemistry: enzymes, glucose metabolism, TCA, HMP, nucleotides and vitamins",
+      "evidence_text": "Repeated across integrated biochemistry questions; exact year OCR is uneven in some question fragments.",
+      "years": [],
+      "year_uncertain": true,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Prioritize pathways, rate-limiting enzymes, regulation and clinical correlations.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ge_01_156e3b",
+        "sub_topic_subj_sys_ibms_ge_03_46e967",
+        "sub_topic_subj_sys_ibms_ge_05_1b33a8",
+        "topic_subj_sys_ibms_gener_bi_metabolism_vitamins_minera"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 884,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source",
+        "ocr_or_year_uncertainty",
+        "no_explicit_year_label"
+      ]
+    },
+    {
+      "id": "pyq_ibms_general_014_general_microbiology_ste",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "IBMS General",
+      "section_heading": "A. IBMS General — priority",
+      "priority": "B",
+      "question_pattern": "General microbiology: sterilization, immunity, microbial genetics and diagnostics",
+      "evidence_text": "Repeated as general microbiology and integrated paper questions, including autoclave/sterilization and normal flora.",
+      "years": [],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Know principles, steps, uses, indicators and common diagnostic methods.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ge_01_58b1f1",
+        "sub_topic_subj_sys_ibms_ge_07_b8ec23"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 885,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source",
+        "no_explicit_year_label"
+      ]
+    },
+    {
+      "id": "pyq_msk_015_hip_joint_ligaments_move",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "MSK",
+      "section_heading": "B. MSK — priority",
+      "priority": "A+",
+      "question_pattern": "Hip joint: ligaments, movements, stability, blood supply and applied anatomy",
+      "evidence_text": "2078, 2076, 2067, 2066, 2064, 2063, 2062; avascular necrosis: 2067, 2062.",
+      "years": [
+        "2078",
+        "2076",
+        "2067",
+        "2066",
+        "2064",
+        "2063",
+        "2062"
+      ],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Prepare full joint answer and separate AVN/neck-of-femur clinical notes.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ms_10_e13094",
+        "sub_topic_subj_sys_ibms_ms_01_ae17f6",
+        "sub_topic_subj_sys_ibms_ms_01_f7c1e8",
+        "sub_topic_subj_sys_ibms_ms_03_8da447",
+        "sub_topic_subj_sys_ibms_ms_03_9df89b",
+        "sub_topic_subj_sys_ibms_ms_04_fdcf0f"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 891,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source"
+      ]
+    },
+    {
+      "id": "pyq_msk_016_shoulder_joint_movements",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "MSK",
+      "section_heading": "B. MSK — priority",
+      "priority": "A+",
+      "question_pattern": "Shoulder joint: movements, muscles, capsule, stability and dislocation",
+      "evidence_text": "2070, 2069, 2068, 2062, 2057.",
+      "years": [
+        "2070",
+        "2069",
+        "2068",
+        "2062",
+        "2057"
+      ],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Learn movement-muscle-nerve table; explain abduction and stability.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ms_01_ae17f6",
+        "sub_topic_subj_sys_ibms_ms_07_3d9808",
+        "sub_topic_subj_sys_ibms_ms_01_f7c1e8",
+        "sub_topic_subj_sys_ibms_ms_03_8da447",
+        "sub_topic_subj_sys_ibms_ms_03_9df89b",
+        "sub_topic_subj_sys_ibms_ms_10_e13094"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 892,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source"
+      ]
+    },
+    {
+      "id": "pyq_msk_017_skeletal_muscle_contract",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "MSK",
+      "section_heading": "B. MSK — priority",
+      "priority": "A+",
+      "question_pattern": "Skeletal-muscle contraction: sliding filament, cross-bridge, EC coupling, isotonic/isometric",
+      "evidence_text": "2076, 2075, 2074, 2071, 2070, 2069, 2068, 2067, 2066, 2064, 2063, 2056, 2054.",
+      "years": [
+        "2076",
+        "2075",
+        "2074",
+        "2071",
+        "2070",
+        "2069",
+        "2068",
+        "2067",
+        "2066",
+        "2064",
+        "2063",
+        "2056",
+        "2054"
+      ],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Highest-yield MSK physiology cluster: draw cross-bridge cycle and compare contractions.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ms_04_4d4b88",
+        "sub_topic_subj_sys_ibms_ms_01_11d5ff",
+        "sub_topic_subj_sys_ibms_ms_02_aedcac",
+        "sub_topic_subj_sys_ibms_ms_05_281467",
+        "sub_topic_subj_sys_ibms_ms_01_7809f0",
+        "sub_topic_subj_sys_ibms_ms_01_c46318"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 893,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source"
+      ]
+    },
+    {
+      "id": "pyq_msk_018_neuromuscular_junction_m",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "MSK",
+      "section_heading": "B. MSK — priority",
+      "priority": "A+",
+      "question_pattern": "Neuromuscular junction, myasthenia gravis and neuromuscular blockers",
+      "evidence_text": "NMJ/MG: 2079, 2072, 2071, 2070, 2069, 2068, 2065, 2061; relaxants/succinylcholine/pancuronium appear over many years including 2075, 2073-Supp, 2069, 2067, 2066, 2065, 2063, 2062, 2058, 2055.",
+      "years": [
+        "2079",
+        "2072",
+        "2071",
+        "2070",
+        "2069",
+        "2068",
+        "2065",
+        "2061",
+        "2075",
+        "2073-Supp",
+        "2067",
+        "2066",
+        "2063",
+        "2062",
+        "2058",
+        "2055"
+      ],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Prepare sequence of transmission, receptor action, MG basis and blocker reversal.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ms_03_14ceb4",
+        "sub_topic_subj_sys_ibms_ms_08_b1c17d",
+        "sub_topic_subj_sys_ibms_ms_02_a5a78e",
+        "sub_topic_subj_sys_ibms_ms_02_af566b"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 894,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source"
+      ]
+    },
+    {
+      "id": "pyq_msk_019_knee_joint_bursae_and_me",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "MSK",
+      "section_heading": "B. MSK — priority",
+      "priority": "A",
+      "question_pattern": "Knee joint, bursae and meniscal/cruciate injury",
+      "evidence_text": "2076, 2073-Supp, 2071.",
+      "years": [
+        "2076",
+        "2073-Supp",
+        "2071"
+      ],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Know interior, ligaments, bursae and housemaid’s knee.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ms_03_9df89b",
+        "sub_topic_subj_sys_ibms_ms_07_3d9808"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 895,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source"
+      ]
+    },
+    {
+      "id": "pyq_msk_020_peripheral_nerves_plexus",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "MSK",
+      "section_heading": "B. MSK — priority",
+      "priority": "A",
+      "question_pattern": "Peripheral nerves/plexuses and nerve injuries",
+      "evidence_text": "Brachial plexus, winged scapula, Erb palsy, ulnar/radial/common peroneal nerve and foot drop recur across 2075, 2074, 2073, 2070, 2068, 2067, 2065, 2064, 2061 and older years.",
+      "years": [
+        "2075",
+        "2074",
+        "2073",
+        "2070",
+        "2068",
+        "2067",
+        "2065",
+        "2064",
+        "2061"
+      ],
+      "year_uncertain": true,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Make nerve tables: root value, course, motor/sensory supply, lesion and deformity.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ms_03_9df89b"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 896,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source",
+        "ocr_or_year_uncertainty"
+      ]
+    },
+    {
+      "id": "pyq_msk_021_nsaids_aspirin_and_cox_2",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "MSK",
+      "section_heading": "B. MSK — priority",
+      "priority": "A",
+      "question_pattern": "NSAIDs, aspirin and COX-2 inhibitors",
+      "evidence_text": "NSAID/aspirin questions include 2071, 2067, 2066, 2063, 2062, 2061, 2059, 2055, 2053.",
+      "years": [
+        "2071",
+        "2067",
+        "2066",
+        "2063",
+        "2062",
+        "2061",
+        "2059",
+        "2055",
+        "2053"
+      ],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Prepare mechanism, indications, contraindications, ADRs and COX-2 comparison.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ms_03_3617a2",
+        "sub_topic_subj_sys_ibms_ms_05_e0c54a",
+        "sub_topic_subj_sys_ibms_ms_06_9c561f"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 897,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source"
+      ]
+    },
+    {
+      "id": "pyq_msk_022_gout_and_rheumatoid_arth",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "MSK",
+      "section_heading": "B. MSK — priority",
+      "priority": "A",
+      "question_pattern": "Gout and rheumatoid arthritis drugs",
+      "evidence_text": "Colchicine/allopurinol: 2072, 2067, 2064, 2060, 2056, 2054; RA/DMARD and methotrexate: 2079, 2078, 2074, 2073.",
+      "years": [
+        "2072",
+        "2067",
+        "2064",
+        "2060",
+        "2056",
+        "2054",
+        "2079",
+        "2078",
+        "2074",
+        "2073"
+      ],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Prepare gout acute/chronic treatment and methotrexate mechanism/toxicity.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ms_05_e0c54a",
+        "sub_topic_subj_sys_ibms_ms_03_3617a2"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 898,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source"
+      ]
+    },
+    {
+      "id": "pyq_msk_023_deltoid_rotator_cuff_bic",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "MSK",
+      "section_heading": "B. MSK — priority",
+      "priority": "B",
+      "question_pattern": "Deltoid, rotator cuff, biceps, forearm and gluteal muscles",
+      "evidence_text": "Deltoid: 2069, 2067, 2064; rotator cuff: 2064; biceps/anterior forearm: 2067; gluteus maximus: 2061; medius: 2058.",
+      "years": [
+        "2069",
+        "2067",
+        "2064",
+        "2061",
+        "2058"
+      ],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Prepare attachments, nerve supply, actions and clinical tests.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ms_02_896fb2"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 899,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source"
+      ]
+    },
+    {
+      "id": "pyq_msk_024_femoral_triangle_poplite",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "MSK",
+      "section_heading": "B. MSK — priority",
+      "priority": "B",
+      "question_pattern": "Femoral triangle, popliteal fossa and inguinal canal",
+      "evidence_text": "Femoral triangle: 2071, 2062, 2057; popliteal fossa: 2073, 2067, 2064, 2063; inguinal canal appears in 2079 and older years.",
+      "years": [
+        "2071",
+        "2062",
+        "2057",
+        "2073",
+        "2067",
+        "2064",
+        "2063",
+        "2079"
+      ],
+      "year_uncertain": true,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Know boundaries, floor/roof, contents and applied anatomy.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ms_11_e0fb4c"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 900,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source",
+        "ocr_or_year_uncertainty"
+      ]
+    },
+    {
+      "id": "pyq_msk_025_bone_cartilage_histology",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "MSK",
+      "section_heading": "B. MSK — priority",
+      "priority": "B",
+      "question_pattern": "Bone/cartilage histology and ossification",
+      "evidence_text": "Compact bone: 2075, 2074; hyaline cartilage: 2076; elastic cartilage: 2066; Haversian system: 2068; intramembranous ossification: 2062.",
+      "years": [
+        "2075",
+        "2074",
+        "2076",
+        "2066",
+        "2068",
+        "2062"
+      ],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Practise labelled compact-bone and cartilage diagrams.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ms_03_b55495",
+        "topic_subj_sys_ibms_msk_anat_bone_cartilage_muscle_and"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 901,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source"
+      ]
+    },
+    {
+      "id": "pyq_msk_026_bone_tumours_osteomyelit",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "MSK",
+      "section_heading": "B. MSK — priority",
+      "priority": "B",
+      "question_pattern": "Bone tumours, osteomyelitis, arthritis, gout and muscular dystrophy",
+      "evidence_text": "These recur as pathology short notes/integrated questions; exact year labels are uneven in OCR.",
+      "years": [],
+      "year_uncertain": true,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Compare morphology, age/site, gross and microscopy; link clinical features.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ms_04_98fe12",
+        "sub_topic_subj_sys_ibms_ms_05_e0c54a"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 902,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source",
+        "ocr_or_year_uncertainty",
+        "no_explicit_year_label"
+      ]
+    },
+    {
+      "id": "pyq_msk_027_msk_biochemistry_and_msk",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "MSK",
+      "section_heading": "B. MSK — priority",
+      "priority": "C",
+      "question_pattern": "MSK biochemistry and MSK microbiology organism details",
+      "evidence_text": "Explicit syllabus coverage; fewer clearly year-labelled topic repeats in the scanned QB.",
+      "years": [],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Cover calcium/phosphate/vitamin D/PTH and the listed organisms thoroughly.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ms_04_4d4b88",
+        "sub_topic_subj_sys_ibms_ms_04_f7218e",
+        "sub_topic_subj_sys_ibms_ms_06_0be71e"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 903,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source",
+        "no_explicit_year_label"
+      ]
+    },
+    {
+      "id": "pyq_neuro_028_spinal_cord_tracts_and_s",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "Neuro",
+      "section_heading": "C. Neuro — priority",
+      "priority": "A+",
+      "question_pattern": "Spinal-cord tracts and sensory pathways: DCML, spinothalamic, corticospinal",
+      "evidence_text": "Corticospinal/cord sections: 2068, 2062; fine touch/vibration pathway: 2065; pain-temperature pathway: 2061, 2058; pathway questions recur widely.",
+      "years": [
+        "2068",
+        "2062",
+        "2065",
+        "2061",
+        "2058"
+      ],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Draw transverse cord and trace each pathway, decussation, modality and lesion.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ne_01_6f932e",
+        "sub_topic_subj_sys_ibms_ne_01_72a3ae",
+        "sub_topic_subj_sys_ibms_ne_03_e4a69f",
+        "sub_topic_subj_sys_ibms_ne_04_2b6461",
+        "sub_topic_subj_sys_ibms_ne_06_82db91",
+        "sub_topic_subj_sys_ibms_ne_06_b2f18f"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 909,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source"
+      ]
+    },
+    {
+      "id": "pyq_neuro_029_brainstem_cross_sections",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "Neuro",
+      "section_heading": "C. Neuro — priority",
+      "priority": "A+",
+      "question_pattern": "Brainstem cross-sections and medullary/pons syndromes",
+      "evidence_text": "Midbrain: 2079, 2063; medulla motor decussation: 2076; inferior olive: 2073, 2071, 2066; sensory decussation: 2070, 2061; pons facial colliculus: 2072, 2064, 2060, 2054.",
+      "years": [
+        "2079",
+        "2063",
+        "2076",
+        "2073",
+        "2071",
+        "2066",
+        "2070",
+        "2061",
+        "2072",
+        "2064",
+        "2060",
+        "2054"
+      ],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Practise diagram-first answers; label nuclei, tracts and clinical syndrome.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ne_02_62ea4f",
+        "sub_topic_subj_sys_ibms_ne_04_2b6461"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 910,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source"
+      ]
+    },
+    {
+      "id": "pyq_neuro_030_thalamic_nuclei_connecti",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "Neuro",
+      "section_heading": "C. Neuro — priority",
+      "priority": "A",
+      "question_pattern": "Thalamic nuclei, connections and functions",
+      "evidence_text": "2078, 2075, 2073-Supp and 2065.",
+      "years": [
+        "2078",
+        "2075",
+        "2073-Supp",
+        "2065"
+      ],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Use nucleus–afferent–efferent–function–lesion table.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ne_04_5c5e5f",
+        "sub_topic_subj_sys_ibms_ne_05_f18ae2",
+        "sub_topic_subj_sys_ibms_ne_06_2677ed"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 911,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source"
+      ]
+    },
+    {
+      "id": "pyq_neuro_031_internal_capsule_parts_f",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "Neuro",
+      "section_heading": "C. Neuro — priority",
+      "priority": "A",
+      "question_pattern": "Internal capsule: parts, fibres, blood supply and lesion",
+      "evidence_text": "2074, 2061, 2055, 2054.",
+      "years": [
+        "2074",
+        "2061",
+        "2055",
+        "2054"
+      ],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Draw position/parts and map ascending/descending fibres and vascular supply.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ne_02_74fd5e",
+        "sub_topic_subj_sys_ibms_ne_01_5ba495",
+        "sub_topic_subj_sys_ibms_ne_06_2677ed",
+        "sub_topic_subj_sys_ibms_ne_03_ecb1d3",
+        "sub_topic_subj_sys_ibms_ne_04_2b6461"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 912,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source"
+      ]
+    },
+    {
+      "id": "pyq_neuro_032_pain_pathway_central_ana",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "Neuro",
+      "section_heading": "C. Neuro — priority",
+      "priority": "A",
+      "question_pattern": "Pain pathway, central analgesia, referred pain and Brown-Sequard",
+      "evidence_text": "Pain/central analgesia: 2076, 2072, 2069, 2066 and older papers; Brown-Sequard: 2075, 2069.",
+      "years": [
+        "2076",
+        "2072",
+        "2069",
+        "2066",
+        "2075"
+      ],
+      "year_uncertain": true,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Trace lateral spinothalamic pathway; add endogenous analgesia and lesion logic.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ne_07_4c61d2",
+        "sub_topic_subj_sys_ibms_ne_02_5e7b9f"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 913,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source",
+        "ocr_or_year_uncertainty"
+      ]
+    },
+    {
+      "id": "pyq_neuro_033_sensory_receptors_reflex",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "Neuro",
+      "section_heading": "C. Neuro — priority",
+      "priority": "A",
+      "question_pattern": "Sensory receptors, reflex arc, knee jerk and proprioception",
+      "evidence_text": "Sensory receptors: 2078, 2076; deep-tendon/knee jerk: 2075, 2074, 2061; proprioception: 2073, 2065.",
+      "years": [
+        "2078",
+        "2076",
+        "2075",
+        "2074",
+        "2061",
+        "2073",
+        "2065"
+      ],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Prepare classifications, properties, reflex sequence and dorsal-column route.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ne_05_c9a97a",
+        "sub_topic_subj_sys_ibms_ne_01_72a3ae"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 914,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source"
+      ]
+    },
+    {
+      "id": "pyq_neuro_034_hypothalamus_and_basal_g",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "Neuro",
+      "section_heading": "C. Neuro — priority",
+      "priority": "A",
+      "question_pattern": "Hypothalamus and basal ganglia/Parkinson disease",
+      "evidence_text": "Hypothalamus: 2078, 2071, 2068, 2067; Parkinson/basal ganglia: 2071, 2069, 2068, 2062, 2058, 2057.",
+      "years": [
+        "2078",
+        "2071",
+        "2068",
+        "2067",
+        "2069",
+        "2062",
+        "2058",
+        "2057"
+      ],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Prepare nuclei/functions and lesion basis; compare tremors.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ne_06_27b5e5"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 915,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source"
+      ]
+    },
+    {
+      "id": "pyq_neuro_035_visual_pathway_light_dar",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "Neuro",
+      "section_heading": "C. Neuro — priority",
+      "priority": "A",
+      "question_pattern": "Visual pathway, light/dark adaptation, pupil reflex and glaucoma",
+      "evidence_text": "Light/dark adaptation: 2076, 2070, 2066; glaucoma/vision: 2075; pupillary reflex: 2072; visual pathway: 2071 and older years.",
+      "years": [
+        "2076",
+        "2070",
+        "2066",
+        "2075",
+        "2072",
+        "2071"
+      ],
+      "year_uncertain": true,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Draw visual pathway and lesion field defects; prepare reflex pathways and eye disorders.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ne_04_4e7772",
+        "sub_topic_subj_sys_ibms_ne_02_af7299",
+        "sub_topic_subj_sys_ibms_ne_01_5f43d5",
+        "sub_topic_subj_sys_ibms_ne_03_28bc74"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 916,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source",
+        "ocr_or_year_uncertainty"
+      ]
+    },
+    {
+      "id": "pyq_neuro_036_facial_nerve_and_other_c",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "Neuro",
+      "section_heading": "C. Neuro — priority",
+      "priority": "A",
+      "question_pattern": "Facial nerve and other cranial-nerve pathways",
+      "evidence_text": "Facial nerve components/branches/palsy: 2079, 2069, 2067, 2066; abducent nerve: 2076; parotid parasympathetic pathway: 2070, 2066.",
+      "years": [
+        "2079",
+        "2069",
+        "2067",
+        "2066",
+        "2076",
+        "2070"
+      ],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Prepare nuclei, functional components, course, branches and UMN/LMN comparison.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ne_01_5ba495",
+        "sub_topic_subj_sys_ibms_ne_04_b62a30",
+        "topic_subj_sys_ibms_neuro_an_cerebrum_coverings_pathway"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 917,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source"
+      ]
+    },
+    {
+      "id": "pyq_neuro_037_cerebellum_histology_con",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "Neuro",
+      "section_heading": "C. Neuro — priority",
+      "priority": "B",
+      "question_pattern": "Cerebellum: histology, connections, function and lesions",
+      "evidence_text": "Histology: 2068; function: 2064; connections/clinical lesions: 2063 and older years.",
+      "years": [
+        "2068",
+        "2064",
+        "2063"
+      ],
+      "year_uncertain": true,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Prepare cortex layers, peduncles, connections and ipsilateral signs.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ne_04_266f9f",
+        "sub_topic_subj_sys_ibms_ne_06_2677ed"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 918,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source",
+        "ocr_or_year_uncertainty"
+      ]
+    },
+    {
+      "id": "pyq_neuro_038_ear_middle_ear_anatomy_t",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "Neuro",
+      "section_heading": "C. Neuro — priority",
+      "priority": "B",
+      "question_pattern": "Ear: middle-ear anatomy, tympanic membrane, auditory pathway and hearing tests",
+      "evidence_text": "Middle-ear walls/contents: 2076; tympanic membrane: 2074; auditory pathway: 2057, 2055; hearing tests/conduction deafness recur in multiple years.",
+      "years": [
+        "2076",
+        "2074",
+        "2057",
+        "2055"
+      ],
+      "year_uncertain": true,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Prepare impedance matching, pathway and Rinne/Weber interpretation.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ne_05_6e08cd",
+        "sub_topic_subj_sys_ibms_ne_01_5f43d5",
+        "sub_topic_subj_sys_ibms_ne_03_73992c",
+        "sub_topic_subj_sys_ibms_ne_06_fb1d78"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 919,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source",
+        "ocr_or_year_uncertainty"
+      ]
+    },
+    {
+      "id": "pyq_neuro_039_pharyngeal_arch_derivati",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "Neuro",
+      "section_heading": "C. Neuro — priority",
+      "priority": "B",
+      "question_pattern": "Pharyngeal arch derivatives, eye and ear development",
+      "evidence_text": "First pharyngeal arch/cleft/pouch: 2079; arches also 2073, 2072, 2068; cornea histology/visual anatomy recur.",
+      "years": [
+        "2079",
+        "2073",
+        "2072",
+        "2068"
+      ],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Use derivatives tables and developmental anomaly diagrams.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ne_02_0a03ae"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 920,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source"
+      ]
+    },
+    {
+      "id": "pyq_neuro_040_ans_physiology_and_pharm",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "Neuro",
+      "section_heading": "C. Neuro — priority",
+      "priority": "B",
+      "question_pattern": "ANS physiology and pharmacology",
+      "evidence_text": "Repeated short notes/questions on sympathetic/parasympathetic effects, organophosphate poisoning, anticholinergics and receptor drugs.",
+      "years": [],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Prepare comparison table by organ, receptor and drug class.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ne_01_7c8eab",
+        "sub_topic_subj_sys_ibms_ne_03_ce21e9",
+        "sub_topic_subj_sys_ibms_ne_07_4c61d2",
+        "topic_subj_sys_ibms_neuro_ph_eye_ear_taste_and_smell_ph"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 921,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source",
+        "no_explicit_year_label"
+      ]
+    },
+    {
+      "id": "pyq_neuro_041_neuro_pathology_and_micr",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "IBMS",
+      "system_or_unit": "Neuro",
+      "section_heading": "C. Neuro — priority",
+      "priority": "B",
+      "question_pattern": "Neuro pathology and microbiology: meningitis, CNS tumours, rabies, JE and polio",
+      "evidence_text": "Specified clearly in the new syllabus; integrated papers include rabies/JE, meningitis, astrocytoma and schwannoma.",
+      "years": [],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Prepare morphology/pathogenesis/diagnosis and clinical correlation for each organism/tumour.",
+      "linked_node_ids": [
+        "sub_topic_subj_sys_ibms_ne_05_a59630",
+        "topic_subj_sys_ibms_neuro_mi_neuro_microbiology",
+        "topic_subj_sys_ibms_neuro_pa_neuro_pathology"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 922,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source",
+        "no_explicit_year_label"
+      ]
+    },
+    {
+      "id": "pyq_community_medi_042_demographic_transition_t",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "Community Medicine",
+      "system_or_unit": "Community Medicine",
+      "section_heading": "D. Community Medicine — priority by unit",
+      "priority": "A+",
+      "question_pattern": "Demographic transition theory and Malthusian theory",
+      "evidence_text": "Demographic transition appears repeatedly in 2079, 2078, 2072, 2064 and older years; Malthusian theory in 2078, 2062, 2053, 2052.",
+      "years": [
+        "2079",
+        "2078",
+        "2072",
+        "2064",
+        "2062",
+        "2053",
+        "2052"
+      ],
+      "year_uncertain": true,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Prepare stages, assumptions, limitations and application to Nepal.",
+      "linked_node_ids": [
+        "sub_topic_unit_cm_demograp_02_60103d"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 928,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source",
+        "ocr_or_year_uncertainty"
+      ]
+    },
+    {
+      "id": "pyq_community_medi_043_migration_and_migration",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "Community Medicine",
+      "system_or_unit": "Community Medicine",
+      "section_heading": "D. Community Medicine — priority by unit",
+      "priority": "A+",
+      "question_pattern": "Migration and migration rates/determinants",
+      "evidence_text": "Migration definitions/rates/role appear in 2070, 2069, 2068/earlier and 2058–2057 clusters.",
+      "years": [
+        "2070",
+        "2069",
+        "2068",
+        "2058",
+        "2057"
+      ],
+      "year_uncertain": true,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Know terms, formulae, determinants and population effects.",
+      "linked_node_ids": [
+        "sub_topic_unit_cm_demograp_03_e96fe3"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 929,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source",
+        "ocr_or_year_uncertainty"
+      ]
+    },
+    {
+      "id": "pyq_community_medi_044_population_projection_gr",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "Community Medicine",
+      "system_or_unit": "Community Medicine",
+      "section_heading": "D. Community Medicine — priority by unit",
+      "priority": "A",
+      "question_pattern": "Population projection, growth models and doubling time",
+      "evidence_text": "Projection/calculation questions occur in multiple years including 2065, 2063, 2057 and older.",
+      "years": [
+        "2065",
+        "2063",
+        "2057"
+      ],
+      "year_uncertain": true,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Practise arithmetic/geometric/exponential methods and doubling-time calculations.",
+      "linked_node_ids": [
+        "sub_topic_unit_cm_demograp_01_5a0ae7",
+        "topic_unit_cm_demography_population_projection_theo"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 930,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source",
+        "ocr_or_year_uncertainty"
+      ]
+    },
+    {
+      "id": "pyq_community_medi_045_sources_of_demographic_d",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "Community Medicine",
+      "system_or_unit": "Community Medicine",
+      "section_heading": "D. Community Medicine — priority by unit",
+      "priority": "A",
+      "question_pattern": "Sources of demographic data, census and population pyramid",
+      "evidence_text": "Sources/census questions appear in 2065 and older; population pyramid/age structure is also tested.",
+      "years": [
+        "2065"
+      ],
+      "year_uncertain": true,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Know census, registration, sample surveys, merits/limitations and interpretation.",
+      "linked_node_ids": [
+        "sub_topic_unit_cm_demograp_01_c00c74",
+        "topic_unit_cm_demography_sources_of_demographic_dat",
+        "sub_topic_unit_cm_demograp_02_60103d",
+        "sub_topic_unit_cm_epidemio_01_e13235"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 931,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source",
+        "ocr_or_year_uncertainty"
+      ]
+    },
+    {
+      "id": "pyq_community_medi_046_fertility_mortality_and",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "Community Medicine",
+      "system_or_unit": "Community Medicine",
+      "section_heading": "D. Community Medicine — priority by unit",
+      "priority": "A",
+      "question_pattern": "Fertility, mortality and reproductive measures",
+      "evidence_text": "Repeated short notes/calculations include fertility and mortality indicators, NRR, IMR/maternal mortality and standardization.",
+      "years": [],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Memorize definitions, numerators/denominators and interpretation.",
+      "linked_node_ids": [
+        "sub_topic_unit_cm_demograp_04_edcd3a",
+        "topic_unit_cm_demography_fertility_and_reproduction"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 932,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source",
+        "no_explicit_year_label"
+      ]
+    },
+    {
+      "id": "pyq_community_medi_047_epidemiological_study_de",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "Community Medicine",
+      "system_or_unit": "Community Medicine",
+      "section_heading": "D. Community Medicine — priority by unit",
+      "priority": "A+",
+      "question_pattern": "Epidemiological study designs: RCT, cohort and case-control",
+      "evidence_text": "RCT appears in 2079 and 2075; cohort versus case-control is explicitly asked in 2079.",
+      "years": [
+        "2079",
+        "2075"
+      ],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Draw RCT flowchart and compare design, selection, follow-up, bias and measure.",
+      "linked_node_ids": [
+        "sub_topic_unit_cm_epidemio_04_fde11d",
+        "topic_unit_cm_epidemiolo_epidemiological_data_measu"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 933,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source"
+      ]
+    },
+    {
+      "id": "pyq_community_medi_048_levels_of_prevention_scr",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "Community Medicine",
+      "system_or_unit": "Community Medicine",
+      "section_heading": "D. Community Medicine — priority by unit",
+      "priority": "A+",
+      "question_pattern": "Levels of prevention, screening and surveillance",
+      "evidence_text": "Levels of prevention and screening are explicit 2079 patterns and recur in earlier epidemiology papers.",
+      "years": [
+        "2079"
+      ],
+      "year_uncertain": true,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Prepare levels with examples; screening criteria and sensitivity/specificity.",
+      "linked_node_ids": [
+        "sub_topic_unit_cm_epidemio_07_eec4b7"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 934,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source",
+        "ocr_or_year_uncertainty"
+      ]
+    },
+    {
+      "id": "pyq_community_medi_049_sampling_probability_and",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "Community Medicine",
+      "system_or_unit": "Community Medicine",
+      "section_heading": "D. Community Medicine — priority by unit",
+      "priority": "A",
+      "question_pattern": "Sampling, probability and central tendency/biostatistics",
+      "evidence_text": "Sampling and probability appear in multiple years; mean/central tendency and data presentation are in 2079; distribution questions occur in 2076/8.",
+      "years": [
+        "2079",
+        "2076"
+      ],
+      "year_uncertain": true,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Practise numericals and concise interpretation; check official inclusion of biostatistics.",
+      "linked_node_ids": [
+        "sub_topic_cm_biostatistics_01_cf22d7",
+        "sub_topic_cm_biostatistics_03_bed97d"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 935,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source",
+        "ocr_or_year_uncertainty",
+        "syllabus_boundary_cross_reference"
+      ]
+    },
+    {
+      "id": "pyq_community_medi_050_health_education_plannin",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "Community Medicine",
+      "system_or_unit": "Community Medicine",
+      "section_heading": "D. Community Medicine — priority by unit",
+      "priority": "A",
+      "question_pattern": "Health education planning, methods, communication and counselling",
+      "evidence_text": "Recurring across the HPE question section: planning programmes, media, communication, patient counselling, evaluation and PHC/hospital roles.",
+      "years": [],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Prepare stepwise plans, method selection and barrier-removal approaches.",
+      "linked_node_ids": [
+        "sub_topic_unit_cm_health_p_01_ef26ee",
+        "sub_topic_unit_cm_health_p_02_f24e68",
+        "sub_topic_unit_cm_health_p_03_8a1fe1",
+        "sub_topic_unit_cm_health_p_04_f9db6d",
+        "sub_topic_unit_cm_health_p_04_fba7e3",
+        "topic_unit_cm_health_pro_patient_health_education_c"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 936,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source",
+        "no_explicit_year_label"
+      ]
+    },
+    {
+      "id": "pyq_community_medi_051_health_education_versus",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "Community Medicine",
+      "system_or_unit": "Community Medicine",
+      "section_heading": "D. Community Medicine — priority by unit",
+      "priority": "A",
+      "question_pattern": "Health education versus health promotion; Ottawa Charter",
+      "evidence_text": "Direct comparison and charter-related questions appear repeatedly in Community Medicine-II papers.",
+      "years": [],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Memorize definitions, Ottawa action areas and practical examples.",
+      "linked_node_ids": [
+        "sub_topic_unit_cm_health_p_02_cd894f",
+        "sub_topic_unit_cm_health_p_01_a902da",
+        "sub_topic_unit_cm_health_p_03_2b8355",
+        "topic_unit_cm_health_pro_promotion_and_education_in"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 937,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source",
+        "no_explicit_year_label"
+      ]
+    },
+    {
+      "id": "pyq_community_medi_052_doctor_patient_relations",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "Community Medicine",
+      "system_or_unit": "Community Medicine",
+      "section_heading": "D. Community Medicine — priority by unit",
+      "priority": "A",
+      "question_pattern": "Doctor-patient relationship and sociology/culture",
+      "evidence_text": "Doctor-patient role/model, sociology and anthropology applications, culture and health-seeking behaviour recur.",
+      "years": [],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Prepare Parsons, Szasz-Hollender, barriers and personalistic/naturalistic systems.",
+      "linked_node_ids": [
+        "sub_topic_unit_cm_medical_01_ad2ad3",
+        "sub_topic_unit_cm_medical_02_f72966",
+        "topic_unit_cm_medical_so_doctor_patient_relationshi"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 938,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source",
+        "no_explicit_year_label"
+      ]
+    },
+    {
+      "id": "pyq_community_medi_053_environmental_health_air",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "Community Medicine",
+      "system_or_unit": "Community Medicine",
+      "section_heading": "D. Community Medicine — priority by unit",
+      "priority": "A",
+      "question_pattern": "Environmental health: air pollution, water purification and waste management",
+      "evidence_text": "Air pollution/indoor air, water purification, liquid/solid/health-care waste and housing recur in Community papers.",
+      "years": [],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Use source–effect–prevention/management tables and Nepal examples.",
+      "linked_node_ids": [
+        "sub_topic_unit_cm_environm_03_a7151d",
+        "topic_unit_cm_environmen_environmental_health_and_w"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 939,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source",
+        "no_explicit_year_label"
+      ]
+    },
+    {
+      "id": "pyq_community_medi_054_family_health_maternal_i",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "Community Medicine",
+      "system_or_unit": "Community Medicine",
+      "section_heading": "D. Community Medicine — priority by unit",
+      "priority": "A",
+      "question_pattern": "Family health: maternal/infant mortality, immunization and nutrition",
+      "evidence_text": "Institutional delivery/maternal mortality, infant mortality, immunization, undernutrition and micronutrient deficiencies recur.",
+      "years": [],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Know Nepal context, causes, prevention and programme components.",
+      "linked_node_ids": [
+        "sub_topic_unit_cm_demograp_01_415ddd",
+        "sub_topic_unit_cm_family_h_05_0aa4d0"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 940,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source",
+        "no_explicit_year_label"
+      ]
+    },
+    {
+      "id": "pyq_community_medi_055_family_planning_breastfe",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "Community Medicine",
+      "system_or_unit": "Community Medicine",
+      "section_heading": "D. Community Medicine — priority by unit",
+      "priority": "A",
+      "question_pattern": "Family planning, breastfeeding and complementary feeding",
+      "evidence_text": "Contraceptive methods/emergency contraception, breastfeeding and supplementary feeding appear as short notes/questions.",
+      "years": [],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Prepare method classification, indications/contraindications and counselling.",
+      "linked_node_ids": [
+        "sub_topic_unit_cm_family_h_01_c2da85",
+        "sub_topic_unit_cm_family_h_03_4a6773",
+        "sub_topic_unit_cm_family_h_05_a77c2d",
+        "topic_unit_cm_family_hea_family_planning"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 941,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source",
+        "no_explicit_year_label"
+      ]
+    },
+    {
+      "id": "pyq_community_medi_056_occupational_health_ergo",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "Community Medicine",
+      "system_or_unit": "Community Medicine",
+      "section_heading": "D. Community Medicine — priority by unit",
+      "priority": "B",
+      "question_pattern": "Occupational health, ergonomics and medical entomology",
+      "evidence_text": "These are present in the syllabus and appear in selected question clusters, but recurrence is less consistent than major epi/demography/HPE themes.",
+      "years": [],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Cover occupational hazards/diseases, risk assessment and vector control.",
+      "linked_node_ids": [
+        "sub_topic_unit_cm_environm_05_f8e6b9"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 942,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source",
+        "no_explicit_year_label"
+      ]
+    },
+    {
+      "id": "pyq_community_medi_057_food_safety_housing_ecol",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "Community Medicine",
+      "system_or_unit": "Community Medicine",
+      "section_heading": "D. Community Medicine — priority by unit",
+      "priority": "B",
+      "question_pattern": "Food safety, housing, ecology and environmental agencies",
+      "evidence_text": "Food quality/security/adulteration, poor housing and environmental participation are asked in selected papers.",
+      "years": [],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Prepare definitions, examples and practical control measures.",
+      "linked_node_ids": [
+        "topic_unit_cm_environmen_food_ecology_and_environme",
+        "sub_topic_unit_cm_environm_04_fd8a23"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 943,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source",
+        "no_explicit_year_label"
+      ]
+    },
+    {
+      "id": "pyq_community_medi_058_ageing_adolescent_health",
+      "source_type": "grouped_pyq_pattern",
+      "is_original_source": true,
+      "programme": "Community Medicine",
+      "system_or_unit": "Community Medicine",
+      "section_heading": "D. Community Medicine — priority by unit",
+      "priority": "B",
+      "question_pattern": "Ageing, adolescent health and reproductive health",
+      "evidence_text": "Syllabus breadth is substantial; visible question recurrence is less consistent than maternal/child health and family planning.",
+      "years": [],
+      "year_uncertain": false,
+      "marks": null,
+      "marks_note": "Marks not specified in supplied Markdown index.",
+      "study_direction": "Cover essential indicators, problems, rights and preventive services.",
+      "linked_node_ids": [
+        "topic_unit_cm_family_hea_child_adolescent_reproduct",
+        "sub_topic_unit_cm_demograp_04_edcd3a",
+        "topic_unit_cm_demography_fertility_and_reproduction"
+      ],
+      "source_file": "MBBS_First_Year_Master_Syllabus_PYQ_Practical_Index.md",
+      "source_line": 944,
+      "flags": [
+        "grouped_pattern",
+        "marks_not_specified_in_source",
+        "no_explicit_year_label"
+      ]
+    }
+  ]
+}
